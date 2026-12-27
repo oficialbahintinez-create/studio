@@ -4775,6 +4775,14 @@ if (!APP && !matchMedia('(display-mode: standalone)').matches && !navigator.stan
   $('#home').addEventListener('click', e => { if (e.target.closest('[data-ins]')) { e.stopImmediatePropagation(); how(); } else if (e.target.closest('[data-insx]')) { e.stopImmediatePropagation(); off = true; try { localStorage.setItem('naqsh-noinst', '1'); } catch { } bar(); } }, true);
   if (/[?&]ornatish\b/.test(location.search)) { history.replaceState(null, '', location.pathname); how(); } // from the install buttons of the download page
 }
+/* A new version was fetched behind the page: show it at once on the home page, ask first while a design is open */
+if (!APP && navigator.serviceWorker?.controller) {
+  let due = false; const calm = () => !$('#home').hidden && !doc && !document.querySelector('.modal') && !$('#hq')?.value && !$('#hai input')?.value;
+  const go = async () => { try { if (dirty) await save(); } catch { return; } location.reload(); };
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (due) return; due = true; if (calm()) go(); else toast('A new version is ready', 'Update', go); });
+  new MutationObserver(() => { if (due && calm()) setTimeout(() => { if (calm()) go(); }, 600); }).observe($('#home'), { childList: true }); // back from a design
+  const look = () => navigator.serviceWorker.getRegistration().then(r => r?.update()).catch(() => { }); setInterval(look, 36e5); document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); });
+}
 </script>
 </body>
 </html>
