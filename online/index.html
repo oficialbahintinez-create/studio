@@ -256,6 +256,8 @@ html.app{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-s
 .gtc{text-align:center}.gbig{display:inline-grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#ffd267;color:#231436;margin:8px 0 14px}.gbig svg{width:42px;height:42px}.gtc p{color:#e2d6f3;margin:0 0 12px}.gtc h2{margin-bottom:8px}.gtc blockquote{margin:0 0 10px;padding:14px;border-radius:14px;background:#ffffff14;overflow-wrap:anywhere}
 .prp.three b{white-space:nowrap}@media(max-width:520px){.prp.three{gap:7px}.prp.three label{padding:8px 9px;gap:7px}.prp.three input{width:16px;height:16px}.prp.three input:checked{border-width:5px}.prp.three b{font-size:14px}}
 .prm .pseg{margin:14px 0 4px}.prm .pseg button{justify-content:center;min-height:44px}.gul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;color:#e2d6f3}.gul li{display:flex;gap:9px;align-items:flex-start}.gul svg{flex:none;width:18px;height:18px;margin-top:2px;color:#ffd267}
+.gft textarea{display:block;width:100%;min-height:68px;resize:vertical;border:1px solid #ffffff40;border-radius:12px;background:#0f0819;color:#fff;padding:11px 14px;font:inherit;font-size:16px;line-height:1.4}.gft textarea::placeholder{color:#a497b8}#gfc{display:block;margin-top:5px;color:#ffd267;font-weight:600}#gfc:empty{display:none}
+.gft,.gft .prs{color-scheme:dark}
 </style>
 </head>
 <body>
@@ -4952,20 +4954,24 @@ function giftSay(m, title, say) {
 function giftForm() {
   const boss = isBoss(), rad = (l, name) => `<div class="prp ${boss ? 'three' : ''}" role="radiogroup" aria-label="How long">${l.map(([k, n, p, x], j) => `<label><input type="radio" name="${name}" value="${k}" ${j ? '' : 'checked'}><span><b>${n}</b>${boss ? '' : `<small>${p}</small>`}</span>${!boss && x ? `<em>${x}</em>` : ''}</label>`).join('')}</div>`;
   const m = giftWin('Give Premium', `<div class="prs">${giftX()}<p class="prk">${icon('gift')}<span>${boss ? 'Your gifts are free.' : 'Make somebody happy.'}</span></p><h2>Give <i>Bahinza Premium</i></h2>${giftTabs('g')}
-    ${boss ? `<label class="glb" for="gfe">Their e-mail</label><input type="email" id="gfe" required maxlength="200" autocomplete="off" placeholder="friend@example.com"><p class="glb">For how long</p>` : ''}${rad(boss ? GIFT_FOR : PREM.plans, 'gfor')}
+    ${boss ? `<label class="glb" for="gfe">Their e-mail, one or many</label><textarea id="gfe" rows="2" required maxlength="9000" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="friend@example.com, classmate@example.com"></textarea><small id="gfc" role="status"></small><p class="glb">For how long</p>` : ''}${rad(boss ? GIFT_FOR : PREM.plans, 'gfor')}
     ${boss ? `<label class="glb" for="gfm">A few words (optional)</label><input type="text" id="gfm" maxlength="200" autocomplete="off" placeholder="Happy birthday!"><p class="err" role="alert"></p><div id="gfd"></div><h3>Your gifts <span id="gfn"></span></h3><div id="gfl"><p class="glb">Loading…</p></div>` : ''}</div>
     <div class="prf"><button class="btn pri full" ${boss ? '' : 'disabled'}>${boss ? 'Give for free' : 'Coming soon'}</button><p>${boss ? 'Premium opens by itself when they sign in with this e-mail.' + (isOwner() ? '' : ' They will see that the gift is from you.') : 'Payment is not open yet, so gifts cannot be bought today.'}</p></div>`);
   (m.querySelector('#gfe') || m.querySelector('input')).focus(); if (!boss) return m;
+  const box = m.querySelector('#gfe'), mails = () => [...new Set(box.value.toLowerCase().split(/[\s,;<>()"]+/).filter(Boolean))], good = x => /^[^\s@/]+@[^\s@/]+\.[^\s@/]{2,}$/.test(x);
+  const count = () => { const n = mails().filter(good).length; m.querySelector('#gfc').textContent = n > 1 ? n + ' people' : ''; btn.textContent = n > 1 ? `Give to ${n} people for free` : 'Give for free'; box.style.height = 'auto'; box.style.height = Math.min(200, box.scrollHeight + 2) + 'px'; }; box.oninput = count;
   const err = m.querySelector('.err'), btn = m.querySelector('.prf .btn'), fail2 = x => { console.warn('Gift', x?.code, x?.message); err.textContent = /permission/.test(x?.code || x?.message) ? isOwner() ? 'The gift was not accepted. Sign out, sign in again and try once more' : 'Not accepted: this person already has a gift from someone else, or you are not an admin any more' : accErr(x); };
   const list = async () => { try { const S = await accSDK(), c = S.f.collection(S.db, 'gifts'), l = (await S.f.getDocs(isOwner() ? c : S.f.query(c, S.f.where('by', '==', giftMe())))).docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => b.at - a.at); m.querySelector('#gfn').textContent = l.length ? `(${l.length})` : ''; m.querySelector('#gfl').innerHTML = l.map(g => `<div class="grow"><span><b>${esc(g.id)}</b><small>${g.until && g.until < Date.now() ? 'ended' : giftDay(num(g.until))}${g.by && isOwner() ? ', from ' + esc(String(g.by)) : ''}</small></span><button type="button" class="lnk" data-gdel="${esc(g.id)}">Take back</button></div>`).join('') || '<p class="glb">No gifts yet.</p>'; } catch (x) { m.querySelector('#gfl').innerHTML = '<p class="glb">The list did not load.</p>'; console.warn('Gift', x?.code); } };
   list();
   m.querySelector('form').onsubmit = async e => {
-    e.preventDefault(); const to = m.querySelector('#gfe').value.trim().toLowerCase(), k = m.querySelector('[name=gfor]:checked').value, days = GIFT_FOR.find(x => x[0] === k)[2]; err.textContent = ''; if (to === giftMe()) { err.textContent = 'Premium is already on in your own account'; return; } if (to.includes('/')) { err.textContent = 'Check the e-mail address'; return; }
+    e.preventDefault(); const k = m.querySelector('[name=gfor]:checked').value, days = GIFT_FOR.find(x => x[0] === k)[2], all = mails(), wrong = all.filter(x => !good(x)), to = all.filter(x => x !== giftMe()); err.textContent = '';
+    if (wrong.length || !all.length) { err.textContent = 'Check the e-mail address' + (wrong.length ? ': ' + wrong.slice(0, 3).join(', ') : ''); return; } if (!to.length) { err.textContent = 'Premium is already on in your own account'; return; } if (to.length > 200) { err.textContent = 'Up to 200 people at a time'; return; }
     btn.disabled = true; try {
-      const S = await accSDK(), at = Date.now(), until = days ? at + days * 864e5 : 0; await S.f.setDoc(S.f.doc(S.db, 'gifts', to), { until, at, msg: m.querySelector('#gfm').value.trim(), ...(isOwner() ? {} : { by: giftMe() }) });
-      giftSay(m, 'The gift is ready for ' + to, `I gave you Bahinza Premium, ${giftDay(until)}! Sign in with ${to} to open it.`);
-      m.querySelector('#gfe').value = m.querySelector('#gfm').value = ''; list();
-    } catch (x) { fail2(x); } btn.disabled = false;
+      const S = await accSDK(), at = Date.now(), until = days ? at + days * 864e5 : 0, msg = m.querySelector('#gfm').value.trim(), bad = []; let why, done = 0;
+      for (let i = 0; i < to.length; i += 8) { await Promise.all(to.slice(i, i + 8).map(x => S.f.setDoc(S.f.doc(S.db, 'gifts', x), { until, at, msg, ...(isOwner() ? {} : { by: giftMe() }) }).then(() => done++, e => { bad.push(x); why = e; }))); if (to.length > 8) btn.textContent = `${Math.min(i + 8, to.length)} of ${to.length}…`; }
+      if (done) giftSay(m, done > 1 ? `${done} gifts are ready` : 'The gift is ready for ' + to.find(x => !bad.includes(x)), `I gave you Bahinza Premium, ${giftDay(until)}! Sign in with ${to.length > 1 ? 'the e-mail you sent me' : to[0]} to open it.`);
+      box.value = bad.join(', '); if (!bad.length) m.querySelector('#gfm').value = ''; count(); if (done) list(); if (bad.length) { fail2(why); if (to.length > 1) err.textContent = `${bad.length} not given, they are still in the box. ` + err.textContent; }
+    } catch (x) { fail2(x); count(); } btn.disabled = false;
   };
   m.addEventListener('click', async e => { const b = e.target.closest('[data-gdel]'); if (!b) return; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Really take back?'; return; } b.disabled = true; try { const S = await accSDK(); await S.f.deleteDoc(S.f.doc(S.db, 'gifts', b.dataset.gdel)); list(); } catch (x) { fail2(x); b.disabled = false; } });
   return m;
@@ -5035,12 +5041,13 @@ if (!APP && !matchMedia('(display-mode: standalone)').matches && !navigator.stan
   if (/[?&]ornatish\b/.test(location.search)) { history.replaceState(null, '', location.pathname); how(); } // from the install buttons of the download page
 }
 /* A new version was fetched behind the page: show it at once on the home page, ask first while a design is open */
-if (!APP && navigator.serviceWorker?.controller) {
+if (APP || navigator.serviceWorker?.controller) {
   let due = false; const calm = () => !$('#home').hidden && !$('#prem') && !doc && !document.querySelector('.modal') && !document.querySelector('#ace')?.value && !$('#hq')?.value && !$('#hai input')?.value;
-  const go = async () => { try { if (dirty) await save(); } catch { return; } location.reload(); };
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (due) return; due = true; if (calm()) go(); else toast('A new version is ready', 'Update', go); });
+  const go = async () => { try { if (dirty) await save(); } catch { return; } if (APP) APP.fresh(APPK); else location.reload(); };
+  window.appNew = () => { if (due) return; due = true; if (calm()) go(); else toast('A new version is ready', 'Update', go); }; // the Android app calls it itself (Yangi.java)
+  if (!APP) navigator.serviceWorker.addEventListener('controllerchange', appNew);
   new MutationObserver(() => { if (due && calm()) setTimeout(() => { if (calm()) go(); }, 600); }).observe($('#home'), { childList: true }); // back from a design
-  const look = () => navigator.serviceWorker.getRegistration().then(r => r?.update()).catch(() => { }); setInterval(look, 36e5); document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); });
+  if (!APP) { const look = () => navigator.serviceWorker.getRegistration().then(r => r?.update()).catch(() => { }); setInterval(look, 36e5); document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); }); }
 }
 </script>
 </body>
