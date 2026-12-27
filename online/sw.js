@@ -1,5 +1,5 @@
 // Bahinza Studio online: birinchi ochilgandan keyin internetsiz ham ochiladi
-const C = 'bonline-08232ba131', P = 'bpic-1'; // P: rasmlar, yangi versiyada ham saqlanadi
+const C = 'bonline-89093dde58', P = 'bpic-1'; // P: rasmlar, yangi versiyada ham saqlanadi
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest'])).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('bonline-') && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
