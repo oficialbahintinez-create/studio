@@ -208,6 +208,23 @@ html.app{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-s
 .insb{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:10px 14px;border-radius:16px;border:1px solid var(--line);background:var(--pan);color:var(--ink)}.insb img{border-radius:10px;flex:none}.insb>span{flex:1;min-width:0}.insb b,.insb small{display:block}.insb small{color:var(--mut);font-size:13px}
 .inst form{text-align:center;width:400px}.inst form>img{border-radius:18px;margin:0 auto 12px;display:block}.inst h2{margin:0 0 14px}.inst ol{list-style:none;margin:0;padding:0;text-align:left}.inst li{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .inst li>span{flex:none;width:46px;height:46px;border-radius:13px;background:var(--gr);color:#fff;display:grid;place-items:center;font-size:22px}.inst li svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.inst li div b,.inst li div small{display:block}.inst li small{color:var(--mut);font-size:13.5px;line-height:1.4}.inst p{font-size:13.5px;color:var(--mut);text-align:left;margin:10px 0 0}.inst .act{justify-content:center}
+/* Make elements */
+.onq{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1100px){.onq{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mkw{margin-bottom:14px}.mkw button{text-align:left;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--pan);color:var(--ink)}.mkw button:hover{border-color:var(--ac)}.mkw span{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--gr);color:#fff;margin-bottom:8px}.mkw b,.mkw small{display:block}.mkw small{color:var(--mut);font-size:12.5px;line-height:1.35}
+.mk form{width:860px;padding:0;display:flex;flex-direction:column;overflow:hidden;background:var(--pan)}.mh{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 8px}.mk .mh h2{margin:0;font-size:22px}
+.mtabs{display:flex;gap:8px;padding:4px 20px 12px;overflow-x:auto;scrollbar-width:none}.mtabs .chip{flex:none;display:inline-flex;align-items:center;gap:7px}.mtabs svg{width:17px;height:17px}
+.mb{display:grid;grid-template-columns:minmax(0,1fr) 330px;flex:1;min-height:0;border-block:1px solid var(--line)}
+.mv{aspect-ratio:1;max-height:58vh;width:100%;display:grid;place-items:center;overflow:hidden;background:repeating-conic-gradient(#e9e6ef 0 25%,#fff 0 50%) 0 0/24px 24px}.mv>*{max-width:92%;max-height:100%;min-height:0}.mv>img{width:92%;height:92%;object-fit:contain}.mv>canvas{width:auto;height:auto;max-height:92%}.mv.dr>canvas{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;aspect-ratio:1;touch-action:none;cursor:crosshair}.mv p{color:#5b4a78;display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:600;background:#fffc;padding:16px 22px;border-radius:14px;margin:0}.mv p svg{width:34px;height:34px}.mv.busy p svg{animation:mkp 1.2s ease-in-out infinite alternate}@keyframes mkp{to{transform:scale(1.35) rotate(18deg)}}@media(prefers-reduced-motion:reduce){.mv.busy p svg{animation:none}}
+.ms{padding:16px;overflow:auto;max-height:58vh}.ms .chips{margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px}.ms .chip{font-size:13px}.ms textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--pan);color:var(--ink);resize:vertical;margin-bottom:10px;font-size:16px}.ml{display:block;font-weight:600;margin:4px 0 8px}.mn{color:var(--mut);font-size:13px;margin:10px 0 0}
+.mr{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:10px;margin-bottom:10px;font-size:13.5px}.mr input{width:100%}.mcs{display:flex;flex-wrap:wrap;gap:8px 14px;margin-bottom:12px}.mc{display:flex;align-items:center;gap:7px;font-size:13.5px}.mc input{width:38px;height:34px;padding:2px;border:1px solid var(--line);border-radius:9px;background:none}.mt{display:flex;gap:10px;margin-bottom:10px}.mt input[type=text]{flex:1}.mk1{display:flex;gap:8px;align-items:center;margin-bottom:12px}.msw{margin-bottom:12px}.msw .sw{aspect-ratio:1;border:1px solid #0002;border-radius:9px}
+.mf{display:flex;gap:10px;padding:14px 20px}.mf input{flex:1;font-size:16px}
+@media(max-width:820px){.mk{padding:0}.mk form{width:100%;height:100%;max-height:100%;border-radius:0}.mb{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.mv{aspect-ratio:auto;height:38vh}.mv.dr{height:auto;aspect-ratio:1;max-height:50vh}.ms{max-height:none}.mh{padding:12px 16px 6px}.mtabs{padding:4px 16px 10px}.mf{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}}
+/* Premium */
+.crw{position:absolute;right:6px;top:6px;width:22px;height:22px;border-radius:50%;background:#231436;color:#ffd267;display:grid;place-items:center;pointer-events:none;box-shadow:0 1px 4px #0005;z-index:1}.crw svg,.tile .crw svg,.pv .crw svg,.tpl .crw svg{width:13px!important;height:13px!important;margin:0!important;box-shadow:none!important}.pv,.tpl,.mkw button{position:relative}.g4 .crw{right:3px;top:3px;width:17px;height:17px}.g4 .crw svg{width:10px!important;height:10px!important}.mtabs .crw{position:static;width:18px;height:18px}.mtabs .crw svg{width:11px!important;height:11px!important}
+.prbtn{background:#231436;color:#ffd267;border:0;display:inline-flex;align-items:center;gap:7px;font-weight:700}.prbtn:hover{background:#38205a}
+.prm form{width:440px;padding:0;overflow:auto;background:var(--pan)}.prt{position:relative;background:#231436;color:#fff;padding:28px 24px 22px;text-align:center}.prt>span{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#ffd267;color:#231436}.prt>span svg{width:34px;height:34px}.prt h2{margin:12px 0 4px;font-size:26px}.prt p{margin:0;color:#e2d6f3}.prt .icb{position:absolute;right:10px;top:10px;color:#fff}.prt .icb:hover{background:#ffffff22}
+.prm ul{list-style:none;margin:0;padding:18px 24px 4px;display:grid;gap:14px}.prm li{display:flex;gap:13px;align-items:center}.prm li>svg{flex:none;width:24px;height:24px;color:var(--ac)}.prm li b,.prm li small{display:block}.prm li small{color:var(--mut);font-size:13px}.prb{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 24px 0}.prb .btn{justify-content:center}.prm .mn{padding:0 24px 20px;text-align:center}
+@media(max-width:820px){.prbtn span{display:none}}
 </style>
 </head>
 <body>
@@ -1891,7 +1908,7 @@ const artCol = (k, v) => {
   return [g ? q[0] : hs(col[0], v * 43), hs(col[1], v % 2 ? v * 29 : 0), col[2]];
 };
 const ART_V = 12, D3_V = VIEWS * PAL3.length;
-const kName = (k, s) => { const [a, b] = kSeed(s); return k === 'art' ? ART[a]?.n : k === 'flag' ? (FLAGK[a]?.n || '') + ' ' + FFORM[num0(b) % 7][0].toLowerCase() : k === 'app' ? APPS[num0(a) % APPS.length][0] + ' app' : k === 'd3' ? MESH[a]?.[0] + ' 3D' : k === 'vox' ? voxName(a) : k === 'mov' ? MOV[a]?.[0] : ''; };
+const kName = (k, s) => { const [a, b] = kSeed(s); return k === 'art' ? ART[a]?.n : k === 'flag' ? (FLAGK[a]?.n || '') + ' ' + FFORM[num0(b) % 7][0].toLowerCase() : k === 'app' ? APPS[num0(a) % APPS.length][0] + ' app' : k === 'd3' ? MESH[a]?.[0] + ' 3D' : k === 'vox' ? voxName(a) : k === 'mov' ? MOV[a]?.[0] : k === 'pr' ? PRA[a]?.[0] : ''; };
 const voxName = k => /^ch.$/.test(k) ? '3D letter ' + k[2] : k[0].toUpperCase() + k.slice(1) + ' blocks';
 
 /* ---------- Tables ---------- */
@@ -2775,6 +2792,181 @@ const ALL_N = ELEMENT_TOTAL + SCENE_N + MORE_N;
 const ART1 = { tree: 'oak', car: 'sedan', bird: 'parrot', flower: 'sunflower5', person: 'man', boat: 'speedboat', church: 'church5', dog: 'dog', book: 'openbook' };
 function findArt(q) { const w = q.toLowerCase().match(/[a-z]+/g) || []; if (w.length === 1) { const k = ART1[w[0].replace(/s$/, '')]; if (k && ART[k]) return k; } let b = 0, r = null; for (const k in ART) { const n = ART[k].n.toLowerCase().split(/\W+/), l = ART[k].kw.split(' '); let s = 0; for (const x of w) { const y = x.length > 3 ? x.replace(/s$/, '') : x; if (x.length < 3) continue; if (n.includes(x) || n.includes(y)) s += 3 / Math.sqrt(n.length); else if (l.includes(x) || l.includes(y)) s += 1 / (1 + l.indexOf(l.includes(x) ? x : y) * .1); } if (s > b) { b = s; r = k; } } return b >= 1 ? r : null; }
 
+/* Pictures made for the premium templates (Bahinza Studio online). Each is 100 high and 100 × its proportion wide. */
+const PAR = { s: 1, t: .5625, w: 1.77778, a: .707, c: 1.75, v: 1.4145, p: .8, b: 2.66667, i: .70946 }, GOLDS = ['#fff1b8', '#d9a441', '#f7dd8f', '#b87f24'];
+const PRA = (() => {
+  const n1 = v => +v.toFixed(2), DG = 'x1="0" y1="0" x2="1" y2="1"', DN = 'x1="0" y1="0" x2="0" y2="1"';
+  const grad = (id, cs, x = DG) => `<linearGradient id="${id}" ${x}>${cs.map((c, i) => `<stop offset="${n1(i / (cs.length - 1))}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+  const rad = (id, c, o = 1) => `<radialGradient id="${id}"><stop stop-color="${c}" stop-opacity="${o}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`;
+  const gold = () => { const id = gid(); return [grad(id, GOLDS), `url(#${id})`]; }, box = (W, f) => `<path d="M0 0H${W}V100H0Z" fill="${f}"/>`;
+  const leaf = (x, y, r, l, f) => `<path transform="translate(${n1(x)} ${n1(y)}) rotate(${n1(r)})" d="M0 0C${n1(l * .25)} ${n1(-l * .32)} ${n1(l * .75)} ${n1(-l * .28)} ${n1(l)} 0C${n1(l * .75)} ${n1(l * .2)} ${n1(l * .25)} ${n1(l * .22)} 0 0Z" fill="${f}"/>`;
+  return {
+    silk: ['Silk', (W, a, b, c) => {
+      let s = box(W, a);
+      for (let i = 0; i < 9; i++) {
+        const id = gid(), y = 8 + i * 12, k = i % 2 ? 1 : -1, d = `M-4 ${y}C${n1(W * .28)} ${y - 26 * k} ${n1(W * .55)} ${y + 30 * k} ${n1(W + 4)} ${y - 8 * k}`;
+        s += grad(id, [a, b, a, b], 'x1="0" y1="0" x2="1" y2=".3"') + `<path d="${d}V${y + 34}C${n1(W * .6)} ${y + 62} ${n1(W * .3)} ${y + 4} -4 ${y + 30}Z" fill="url(#${id})" opacity=".55"/><path d="${d}" fill="none" stroke="${c}" stroke-width=".18" opacity=".7"/>`;
+      }
+      return s;
+    }],
+    aurora: ['Aurora', (W, a, b, c) => {
+      let s = box(W, a);
+      for (const [x, y, rx, ry, f, o] of [[.1, 12, .7, 60, b, .95], [.95, 25, .6, 55, c, .85], [.6, 98, .75, 50, b, .8], [0, 95, .5, 45, c, .7], [.55, 45, .3, 26, '#ffffff', .18]]) { const id = gid(); s += rad(id, f, o) + `<ellipse cx="${n1(W * x)}" cy="${y}" rx="${n1(Math.max(W, 80) * rx)}" ry="${ry}" fill="url(#${id})"/>`; }
+      return s;
+    }],
+    marble: ['Marble', (W, a, b) => {
+      const r = rng(17), [g, u] = gold(); let s = g + box(W, a);
+      for (let i = 0; i < 16; i++) {
+        let x = r() * W, y = -5, d = `M${n1(x)} ${y}`; while (y < 106) { const nx = x + (r() - .42) * 22, ny = y + 8 + r() * 14; d += `Q${n1(x + (r() - .5) * 14)} ${n1((y + ny) / 2)} ${n1(nx)} ${n1(ny)}`; x = nx; y = ny; }
+        const v = i % 5 === 0; s += `<path d="${d}" fill="none" stroke="${v ? u : b}" stroke-width="${n1(v ? .45 : .3 + r() * 2.6)}" opacity="${v ? .95 : n1(.1 + r() * .22)}" stroke-linecap="round"/>`;
+      }
+      return s;
+    }],
+    dunes: ['Dunes', (W, a, b, c) => {
+      const k = gid(), q = gid(); let s = grad(k, [a, c], DN) + rad(q, '#fff6d6', .9) + box(W, `url(#${k})`) + `<circle cx="${n1(W * .7)}" cy="40" r="26" fill="url(#${q})"/><circle cx="${n1(W * .7)}" cy="40" r="8.5" fill="#fff6d6"/>`;
+      for (let i = 0; i < 5; i++) {
+        const y = 60 + i * 9, z = i % 2 ? .3 : .68, id = gid();
+        s += grad(id, [c, b], 'x1="0" y1="0" x2=".6" y2="1"') + `<path d="M0 ${y + 6}C${n1(W * z * .5)} ${y + 6} ${n1(W * z * .8)} ${y - 9} ${n1(W * z)} ${y - 9}C${n1(W * (z + .1))} ${y - 4} ${n1(W * .9)} ${y + 8} ${W} ${y + (i % 2 ? 2 : 7)}V101H0Z" fill="url(#${id})" opacity="${n1(.6 + i * .1)}"/>`;
+      }
+      return s;
+    }],
+    skyline: ['City at night', (W, a, b, c) => {
+      const r = rng(5), k = gid(); let s = grad(k, [a, b], DN) + box(W, `url(#${k})`);
+      for (let l = 0; l < 3; l++) {
+        let x = -3; while (x < W) {
+          const w = 6 + r() * 7, h = 18 + r() * 26 + (2 - l) * 11, f = ['#ffffff', '#1a1440', '#0b1020'][l];
+          s += `<path d="M${n1(x)} 101V${n1(100 - h)}h${n1(w)}V101Z" fill="${f}" opacity="${[.13, .6, 1][l]}"/>`;
+          if (l === 2) for (let y = 100 - h + 3; y < 98; y += 3.4) for (let i = 0; i < 3; i++) if (r() > .45) s += `<path d="M${n1(x + 1.2 + i * (w - 2) / 3)} ${n1(y)}h${n1((w - 2) / 3 - .9)}v1.7h${n1(-(w - 2) / 3 + .9)}Z" fill="${c}" opacity="${n1(.45 + r() * .55)}"/>`;
+          x += w + (l === 2 ? .8 : 0);
+        }
+      }
+      return s;
+    }],
+    bokeh: ['Golden lights', (W, a, b, c) => {
+      const r = rng(23), q = gid(); let s = rad(q, b, .9) + box(W, a) + `<ellipse cx="${W / 2}" cy="100" rx="${n1(W * .8)}" ry="70" fill="url(#${q})"/>`;
+      for (let i = 0; i < 130; i++) { const e = r() < .5 ? r() * 22 : 86 + r() * 16, x = r() * W, z = r(), R = z > .93 ? 3 + r() * 3.5 : .2 + z * z * 1.3; s += `<circle cx="${n1(x)}" cy="${n1(r() < .1 ? r() * 100 : e)}" r="${n1(R)}" fill="${r() > .3 ? c : '#fff6d8'}" opacity="${n1(z > .93 ? .13 : .3 + r() * .65)}"/>`; }
+      return s;
+    }],
+    frame: ['Deco frame', W => {
+      const [g, u] = gold(), R = (m, k, w) => `<path d="M${m + k} ${m}H${n1(W - m - k)}V${m + k}H${n1(W - m)}V${100 - m - k}H${n1(W - m - k)}V${100 - m}H${m + k}V${100 - m - k}H${m}V${m + k}H${m + k}Z" fill="none" stroke="${u}" stroke-width="${w}"/>`;
+      let s = g + R(3, 5, .55) + R(4.4, 5, .2) + R(1.7, 5, .2);
+      for (const [x, y, a, b] of [[3, 3, 1, 1], [W - 3, 3, -1, 1], [3, 97, 1, -1], [W - 3, 97, -1, -1]]) s += `<g transform="translate(${n1(x)} ${y}) scale(${a} ${b})" fill="none" stroke="${u}" stroke-width=".28">${[2, 3, 4].map(r => `<path d="M0 ${r}A${r} ${r} 0 0 0 ${r} 0"/>`).join('')}<path d="M0 0L3 3"/></g>`;
+      return s;
+    }],
+    rays: ['Sun rays', (W, a) => {
+      const [g, u] = gold(); let s = g;
+      for (let i = -12; i <= 12; i++) { const t = i * 7.2 * Math.PI / 180; s += `<path d="M${W / 2} 100L${n1(W / 2 + Math.sin(t) * 49)} ${n1(100 - Math.cos(t) * (i % 2 ? 76 : 98))}" stroke="${u}" stroke-width="${i % 2 ? .35 : .8}"/>`; }
+      return s + [23, 20, 14].map((r, i) => `<circle cx="${W / 2}" cy="100" r="${r}" fill="${a}" stroke="${u}" stroke-width="${i < 2 ? .35 : .9}"/>`).join('');
+    }],
+    branch: ['Branch', (W, a, b) => {
+      const [g, u] = gold(); let s = g;
+      for (const [bx, by, cx, cy, n] of [[8, 40, 60, 6, 11], [40, 78, 97, 62, 9], [6, 66, 24, 36, 6]]) {
+        let d = '', l = '';
+        for (let i = 0; i <= n; i++) {
+          const t = i / n, x = (1 - t) ** 2 * 2 + 2 * t * (1 - t) * bx + t * t * cx, y = (1 - t) ** 2 * 98 + 2 * t * (1 - t) * by + t * t * cy, an = Math.atan2(2 * (1 - t) * (by - 98) + 2 * t * (cy - by), 2 * (1 - t) * (bx - 2) + 2 * t * (cx - bx)) * 180 / Math.PI, z = 17 - 8 * t;
+          d += (i ? 'L' : 'M') + n1(x) + ' ' + n1(y); if (i) l += leaf(x, y, an - 48, z, i % 3 === 0 ? u : a) + leaf(x, y, an + 46, z, i % 3 === 1 ? u : b); if (i === n) l += leaf(x, y, an, 9, u);
+        }
+        s += `<path d="${d}" fill="none" stroke="${u}" stroke-width=".5"/>` + l;
+      }
+      return `<g transform="translate(0 9) scale(.9)">${s}</g>`;
+    }],
+    girih: ['Star pattern', W => {
+      const [g, u] = gold(), k = 25, c = gid(); let s = '';
+      for (let y = 0; y <= 100; y += k) for (let x = 0; x <= W + k; x += k) {
+        const st = []; for (let i = 0; i < 16; i++) { const t = i * Math.PI / 8, r = i % 2 ? 6.6 : 9.2; st.push(n1(x + Math.cos(t) * r) + ' ' + n1(y + Math.sin(t) * r)); }
+        s += `<path d="M${st.join('L')}Z"/><circle cx="${x}" cy="${y}" r="3"/><path d="M${n1(x + 9.2)} ${y}h${n1(k - 18.4)}M${x} ${n1(y + 9.2)}v${n1(k - 18.4)}M${x + 6.5} ${y + 6.5}l${k - 13} ${k - 13}M${x + 18.5} ${y + 6.5}l${13 - k} ${k - 13}"/>`;
+      }
+      return g + `<clipPath id="${c}"><path d="M0 0H${W}V100H0Z"/></clipPath><g clip-path="url(#${c})" fill="none" stroke="${u}" stroke-width=".35">${s}</g>`;
+    }],
+    orb: ['Glossy ball', (W, a, b, c) => {
+      const i = gid(), j = gid(), h = gid();
+      return `<radialGradient id="${i}" cx=".36" cy=".3" r=".78"><stop stop-color="${c}"/><stop offset=".4" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>${rad(j, '#ffffff', .95)}<radialGradient id="${h}"><stop offset=".84" stop-color="${c}" stop-opacity="0"/><stop offset="1" stop-color="${c}" stop-opacity=".65"/></radialGradient><circle cx="50" cy="50" r="49" fill="url(#${i})"/><circle cx="50" cy="50" r="49" fill="url(#${h})"/><ellipse cx="34" cy="25" rx="17" ry="10" transform="rotate(-32 34 25)" fill="url(#${j})"/>`;
+    }],
+    hoop: ['Glossy ring', (W, a, b, c) => {
+      const i = gid(), j = gid();
+      return grad(i, [c, a, b, a]) + grad(j, [b, a, c]) + `<g transform="rotate(-24 50 50)" fill="none"><ellipse cx="50" cy="50" rx="38" ry="25" stroke="url(#${i})" stroke-width="20"/><ellipse cx="50" cy="51" rx="30" ry="17" stroke="url(#${j})" stroke-width="5" opacity=".8"/><path d="M12 40C18 22 38 14 58 16" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/></g>`;
+    }],
+    phone: ['Phone', (W, a, b, c) => {
+      const i = gid();
+      return grad(i, [a, b]) + `<rect x="1" y="1" width="48" height="98" rx="8" fill="#0b1020"/><rect x="1.4" y="1.4" width="47.2" height="97.2" rx="7.6" fill="none" stroke="#8b93a7" stroke-width=".6"/><rect x="3.2" y="3.2" width="43.6" height="93.6" rx="6" fill="url(#${i})"/><rect x="18" y="5.4" width="14" height="3.4" rx="1.7" fill="#0b1020"/><rect x="7" y="13" width="20" height="3" rx="1.5" fill="#fff"/><rect x="7" y="18" width="13" height="2" rx="1" fill="#fff" opacity=".6"/><rect x="7" y="25" width="36" height="25" rx="4" fill="#fff" opacity=".95"/><path d="M11 45C16 45 17 34 22 36S29 43 33 33L39 30" fill="none" stroke="${a}" stroke-width="1.6" stroke-linecap="round"/><rect x="7" y="54" width="17" height="17" rx="4" fill="#fff" opacity=".28"/><rect x="26" y="54" width="17" height="17" rx="4" fill="${c}"/><circle cx="15.5" cy="62.5" r="4.5" fill="none" stroke="#fff" stroke-width="1.7" stroke-dasharray="20 9"/><path d="M31 64l3 3 5-7" fill="none" stroke="#0b1020" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>${[76, 82].map(y => `<rect x="7" y="${y}" width="36" height="4" rx="2" fill="#fff" opacity=".28"/>`).join('')}<rect x="17" y="92.5" width="16" height="1.2" rx=".6" fill="#fff"/>`;
+    }, .5],
+    rings: ['Wedding rings', () => {
+      const [g, u] = gold(), d = gid();
+      return g + grad(d, ['#ffffff', '#bfe3ff', '#ffffff', '#8fc4ee']) + `<g fill="none"><circle cx="37" cy="62" r="29" stroke="${u}" stroke-width="6"/><circle cx="37" cy="62" r="30.5" stroke="#fff6d6" stroke-width=".8" opacity=".8"/><circle cx="66" cy="66" r="27" stroke="${u}" stroke-width="5"/><circle cx="66" cy="66" r="28.3" stroke="#fff6d6" stroke-width=".7" opacity=".7"/><path d="M50.3 36.2A29 29 0 0 1 66 62" stroke="${u}" stroke-width="6"/></g><path d="M26 18L31 10H44L49 18L37.5 34Z" fill="url(#${d})" stroke="#7fb3dc" stroke-width=".5"/><path d="M26 18H49M31 10L33.5 18L37.5 34L41.5 18L44 10M33.5 18L37.5 10L41.5 18" fill="none" stroke="#7fb3dc" stroke-width=".5"/><path d="M31 28L37.5 35L44 28L42 36H33Z" fill="${u}"/>`;
+    }],
+    perfume: ['Perfume', (W, a, b, c) => {
+      const [g, u] = gold(), i = gid();
+      return g + grad(i, [c, a, b]) + `<rect x="25" y="2" width="20" height="17" rx="2" fill="${u}"/><path d="M28 2V19M42 2V19" stroke="#fff6d6" stroke-width=".7" opacity=".7"/><rect x="29" y="19" width="12" height="6" fill="#b87f24"/><rect x="4" y="25" width="62" height="73" rx="8" fill="url(#${i})" stroke="#ffffff" stroke-opacity=".7" stroke-width=".8"/><rect x="9" y="40" width="52" height="53" rx="5" fill="${b}" opacity=".45"/><path d="M9 32C9 30 10 30 12 30H20L14 93H12C10 93 9 92 9 90Z" fill="#fff" opacity=".4"/><rect x="18" y="52" width="34" height="24" fill="#fffaf0"/><rect x="19.5" y="53.5" width="31" height="21" fill="none" stroke="${u}" stroke-width=".6"/><path d="M27 66C27 59 35 58 35 64C35 58 43 59 43 66C43 70 35 72 35 72S27 70 27 66Z" fill="none" stroke="${u}" stroke-width=".9"/>`;
+    }, .7],
+    coffee: ['Coffee cup', (W, a, b, c) => {
+      const i = gid(), j = gid();
+      return grad(i, ['#ffffff', a, b], 'x1="0" y1="0" x2="1" y2=".4"') + grad(j, ['#7b4a2b', '#3a1f12']) + `<ellipse cx="46" cy="90" rx="44" ry="8" fill="${b}"/><ellipse cx="46" cy="87.5" rx="44" ry="8" fill="${a}"/><ellipse cx="46" cy="87" rx="26" ry="4" fill="${b}" opacity=".7"/><path d="M76 52C96 48 98 74 72 74" fill="none" stroke="${a}" stroke-width="6"/><path d="M14 44H80C80 70 72 87 60 88H34C22 87 14 70 14 44Z" fill="url(#${i})"/><ellipse cx="47" cy="44" rx="33" ry="8" fill="#fff"/><ellipse cx="47" cy="44.6" rx="29.5" ry="6.3" fill="url(#${j})"/><path d="M47 49C37 45 39 40.5 44 41.5C46 42 47 43.5 47 43.5S48 42 50 41.5C55 40.5 57 45 47 49Z" fill="#f3dcc0"/>${[34, 47, 60].map((x, q) => `<path d="M${x} 33C${x - 6} 26 ${x + 6} 20 ${x} ${q === 1 ? 4 : 11}" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>`).join('')}`;
+    }],
+    laurel: ['Laurel', () => {
+      const [g, u] = gold(); let t = '';
+      for (let i = 0; i < 11; i++) { const q = 100 + i * 14.5, a = q * Math.PI / 180, x = 50 + Math.cos(a) * 40, y = 50 + Math.sin(a) * 40; t += leaf(x, y, q + 56, 13 - i * .35, u) + leaf(x, y, q + 124, 11 - i * .3, u); }
+      t += `<path d="M43 89.4A40 40 0 0 1 38 11.8" fill="none" stroke="${u}" stroke-width=".9"/>`; return g + t + `<g transform="translate(100) scale(-1 1)">${t}</g>`;
+    }],
+    moon: ['Crescent', () => {
+      const [g, u] = gold(); let st = ''; for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, r = i % 2 ? 4.2 : 10; st += (i ? 'L' : 'M') + n1(72 + Math.cos(a) * r) + ' ' + n1(38 + Math.sin(a) * r); }
+      return g + `<path d="M62 6A46 46 0 1 0 92 70A38 38 0 1 1 62 6Z" fill="${u}"/><path d="${st}Z" fill="${u}"/>`;
+    }],
+  };
+})();
+K5.pr = { n: 'Premium art', ar: s => { const [k, v] = kSeed(s); return PRA[k]?.[2] || PAR[v] || 1; }, d(s, c) { const [k] = kSeed(s), W = K5.pr.ar(s), cl = gid(); return Object.hasOwn(PRA, k) ? `<clipPath id="${cl}"><path d="M-1 -1H${W * 100 + 1}V101H-1Z"/></clipPath><g clip-path="url(#${cl})">${PRA[k][1](Math.round(W * 1e4) / 100, ...c)}</g>` : ''; } };
+
+/* Premium templates (Bahinza Studio online), spread between the free ones */
+{
+  const vk = varyK; varyK = e => { if (e.k !== 'pr') return vk(e); const i = PAL3.findIndex(p => p[0] === e.c[0]); e.c = [...PAL3[(i + 1) % PAL3.length]]; };
+  const GT = 'lg:18:' + GOLDS.join(':'), Se = { ff: 'Georgia' }, Gb = { ff: 'Gabriola' }, Lf = { al: 'left' }, W8 = { wt: 800 }, W6 = { wt: 600 }, It = { ...Se, fi: 1 }, AB = { ff: 'Arial Black' };
+  const A = (k, x, y, w, c = ['#111827', '#374151', '#ffffff'], o = {}) => Gn('pr', k, x, y, w, c, o), V = z => SIZES.find(s => s.k === z);
+  const full = (z, k, a, c, o = {}) => { const s = V(z); return A(k + ':' + a, 0, 0, Math.max(s.w, s.h * PAR[a]) + 2, c, { lock: 1, ...o }); };
+  const btn = (x, y, w, h, s, f, c, fs = h * .4) => [S('rect', x, y, w, h, f, { rx: h / 2 }), T(x, y + h / 2 - fs * .62, w, s, fs, { wt: 700, f: c })];
+  const list = [
+    ['App launch', 'post', 'app mobile startup technology launch', [['#1b1147', [full('post', 'aurora', 's', ['#1b1147', '#4983ff', '#c026d3']), A('hoop', -110, 700, 480, ['#7c8bff', '#4a1fb8', '#e9d5ff']), A('orb', 890, 80, 230, ['#ff8fd0', '#9b1fae', '#ffe3f5']), A('phone', 570, 150, 400, ['#4983ff', '#910093', '#c6ff7a']),
+      T(76, 170, 480, 'Your day, sorted.', 112, { ...Lf, ...W8, f: '#ffffff', lh: 1.02 }), T(80, 560, 420, 'Plans, notes and reminders in one calm place.', 36, { ...Lf, f: '#ded9ff', lh: 1.4 })]]]],
+    ['Royal wedding', 'invite', 'wedding marriage invitation gold emerald', [['#0b3b31', [full('invite', 'silk', 'a', ['#0b3b31', '#14574a', '#d9a441']), A('frame:i', 0, 0, 1050), A('rings', 385, 190, 280), T(125, 520, 800, 'TOGETHER WITH THEIR FAMILIES', 26, { f: '#e9dcb8', ls: 6 }),
+      T(75, 590, 900, 'Malika', 170, { ...Gb, f: GT, lh: 1 }), T(75, 755, 900, 'and', 48, { ...It, f: '#e9dcb8' }), T(75, 815, 900, 'Jasur', 170, { ...Gb, f: GT, lh: 1 }), L(425, 1010, 200, '#d9a441', 3), T(125, 1045, 800, 'Saturday, 12 June', 46, { ...Se, f: '#fff8e4' }), T(125, 1110, 800, 'at six in the evening', 34, { ...It, f: '#e9dcb8' }), T(125, 1200, 800, 'Registan Hall, Samarkand', 36, { ...Se, f: '#fff8e4' })]]]],
+    ['Perfume launch', 'post', 'beauty perfume product cosmetics', [['#f3d9d5', [full('post', 'silk', 's', ['#f0cfcb', '#fbe9e4', '#ffffff']), S('circle', 480, 210, 640, 640, '#ffffff', { o: .45 }), A('perfume', 610, 190, 420, ['#f2a7a0', '#b4545c', '#ffe9e4']),
+      T(80, 170, 520, 'NEW FRAGRANCE', 28, { ...Lf, ...W6, f: '#8c3a44', ls: 7 }), T(76, 230, 540, 'Rose de Nuit', 128, { ...Se, ...Lf, f: '#5c1f2a', lh: 1 }), T(80, 620, 440, 'Damask rose, warm amber and a trace of vanilla.', 36, { ...Lf, f: '#7a3b45', lh: 1.4 }), ...btn(80, 850, 300, 88, 'Discover', '#5c1f2a', '#ffffff')]]]],
+    ['Startup pitch', 'prez', 'pitch deck startup investor business presentation', [
+      ['#0f0b2e', [full('prez', 'aurora', 'w', ['#0f0b2e', '#4983ff', '#910093']), A('hoop', 1210, 190, 700, ['#6f8dff', '#3b1fa8', '#f0dcff']), T(130, 330, 1080, 'Orbit', 250, { ...Lf, ...W8, f: '#ffffff', lh: 1 }), T(140, 620, 900, 'Delivery that plans itself', 60, { ...Lf, f: '#d9d5ff' }), T(140, 900, 900, 'Investor presentation · 2027', 32, { ...Lf, f: '#d3cdf7' })]],
+      ['#ffffff', [S('rect', 0, 0, 760, 1080, '#0f0b2e'), A('orb', 110, 520, 460, ['#4983ff', '#2a0f7a', '#dfe8ff']), T(110, 150, 600, 'The problem', 96, { ...Lf, ...W8, f: '#ffffff', lh: 1.02 }), T(860, 160, 920, 'Drivers lose two hours a day to bad routes', 64, { ...Lf, wt: 700, f: '#17123d', lh: 1.15 }), T(860, 470, 900, 'Orders arrive in any order, routes are planned by hand and customers wait without news.', 40, { ...Lf, f: '#4a4668', lh: 1.45 }),
+        T(860, 760, 360, '2 h', 130, { ...Lf, ...W8, f: '#7c28b3' }), T(860, 940, 360, 'lost per driver', 30, { ...Lf, f: '#4a4668' }), T(1260, 760, 520, '1 in 5', 130, { ...Lf, ...W8, f: '#2f6be6' }), T(1260, 940, 400, 'orders arrive late', 30, { ...Lf, f: '#4a4668' })]],
+      ['#f5f3ff', [T(130, 120, 1200, 'How it works', 96, { ...Lf, ...W8, f: '#17123d' }), ...[['1', 'Connect', 'Orders come in from the shop by themselves', '#2f6be6'], ['2', 'Plan', 'Orbit finds the shortest order of stops', '#7c28b3'], ['3', 'Deliver', 'Customers follow the driver on a map', '#910093']].flatMap(([n, a, b, c], i) => [S('rect', 130 + i * 570, 350, 520, 520, '#ffffff', { rx: 36 }), S('circle', 180 + i * 570, 400, 110, 110, c), T(180 + i * 570, 415, 110, n, 60, { ...W8, f: '#ffffff' }), T(180 + i * 570, 560, 420, a, 58, { ...Lf, ...W8, f: '#17123d' }), T(180 + i * 570, 660, 420, b, 34, { ...Lf, f: '#4a4668', lh: 1.4 })])]],
+      ['#0f0b2e', [full('prez', 'aurora', 'w', ['#0f0b2e', '#910093', '#4983ff']), T(160, 380, 1600, 'Let us move together', 140, { ...W8, f: '#ffffff', lh: 1.05 }), T(260, 600, 1400, 'hello@orbit.example · +998 90 000 00 00', 44, { f: '#e3dfff' })]]]],
+    ['Golden birthday', 'post', 'birthday party gold black', [['#0d0b12', [full('post', 'bokeh', 's', ['#0d0b12', '#4a3413', '#f3cf73']), A('laurel', 290, 130, 500), T(290, 255, 500, '30', 220, { ...Se, wt: 700, f: GT, lh: 1 }), T(60, 660, 960, 'Happy Birthday', 150, { ...Gb, f: GT, lh: 1 }), T(140, 850, 800, 'Dilshod, may this year shine the brightest', 38, { ...It, f: '#f6ead0', lh: 1.35 })]]]],
+    ['Slow coffee', 'story', 'cafe coffee shop menu', [['#e9d3b8', [S('circle', -140, 640, 1360, 1360, '#7b4a2b'), S('circle', -60, 720, 1200, 1200, '#5d3520'), A('coffee', 190, 860, 720, ['#f6eadb', '#d9bfa0', '#fff3e0']), T(80, 150, 920, 'Slow mornings,', 118, { ...Se, f: '#4a2817', lh: 1 }), T(80, 280, 920, 'good coffee', 118, { ...It, f: '#8a4a22', lh: 1 }), T(140, 440, 800, 'Freshly roasted beans, every day from 8 am', 40, { f: '#5b3825', lh: 1.35 }), ...btn(340, 1690, 400, 104, 'Find us', '#f6eadb', '#4a2817')]]]],
+    ['Midnight card', 'card', 'business card dark elegant', [['#0a0f24', [full('card', 'silk', 'c', ['#0a0f24', '#24306b', '#8ea2ff']), A('orb', 760, 90, 420, ['#4983ff', '#1a1050', '#cfe0ff']), T(70, 190, 680, 'Bekzod Rahimov', 72, { ...Lf, wt: 700, f: '#ffffff' }), T(72, 285, 600, 'Software engineer', 32, { ...Lf, f: '#b9c6ff' }), T(72, 430, 660, '+998 90 000 00 00   ·   bekzod.example', 27, { ...Lf, f: '#dfe5ff' })]]]],
+    ['Skyline apartments', 'post', 'real estate apartment property city', [['#141b3c', [full('post', 'skyline', 's', ['#1a1f4d', '#c65f58', '#ffd98a']), T(80, 90, 700, 'NOW SELLING', 30, { ...Lf, ...W6, f: '#ffd98a', ls: 8 }), T(76, 140, 900, 'Live above the city', 128, { ...Lf, ...W8, f: '#ffffff', lh: 1 }), T(80, 420, 640, '2 and 3 room apartments with a view from every window', 38, { ...Lf, f: '#f1effb', lh: 1.35 }), ...btn(80, 935, 430, 92, 'Book a viewing', '#ffd98a', '#141b3c')]]]],
+    ['Gala night', 'poster', 'gala party art deco gatsby event', [['#0c1220', [full('poster', 'silk', 'a', ['#0c1220', '#17223c', '#0c1220']), A('rays', 327, 1000, 1080, ['#0c1220', '#17223c', '#ffffff']), A('frame:a', 0, 0, 1754), T(200, 260, 1354, 'AN EVENING OF MUSIC AND LIGHT', 50, { f: '#efdca6', ls: 12 }), T(130, 340, 1494, 'GALA', 420, { ...Se, f: GT, lh: 1, ls: 20 }), T(130, 760, 1494, 'NIGHT', 250, { ...Se, f: GT, lh: 1, ls: 30 }),
+      T(277, 2130, 1200, '31 December · 8 pm', 78, { ...Se, f: '#fff6dc' }), T(277, 2240, 1200, 'Grand Hall · Black tie', 48, { ...It, f: '#efdca6' })]]]],
+    ['Private sale', 'igp', 'sale discount shop fashion red', [['#7a0f1f', [full('igp', 'silk', 'p', ['#7a0f1f', '#c0243c', '#ffb3a8']), T(90, 130, 900, 'PRIVATE SALE', 44, { ...W6, f: '#ffe3dc', ls: 16 }), T(20, 260, 1040, '-40%', 380, { ...Se, wt: 700, f: '#ffffff', lh: 1 }), T(140, 720, 800, 'on the whole winter collection', 52, { ...It, f: '#ffe9e2' }), L(440, 850, 200, '#ffb3a8', 4), T(140, 890, 800, 'This weekend only, in store and online', 38, { f: '#ffe3dc' }), ...btn(330, 1080, 420, 110, 'Shop now', '#ffffff', '#7a0f1f')]]]],
+    ['Grand certificate', 'cert', 'certificate award diploma', [['#fffdf6', [A('girih:v', 0, 0, 1756, undefined, { o: .3, lock: 1 }), S('rect', 110, 110, 1534, 1020, '#fffdf6', { o: .94 }), A('frame:v', 0, 0, 1754), A('laurel', 757, 120, 240), S('star5', 827, 187, 100, 100, '#d9a441'), T(277, 385, 1200, 'Certificate', 150, { ...Se, f: '#1d2a44', lh: 1 }), T(277, 555, 1200, 'OF EXCELLENCE', 34, { f: '#8a6414', ls: 16 }), T(277, 640, 1200, 'Madina Yusupova', 120, { ...Gb, f: '#1d2a44', lh: 1 }), L(577, 790, 600, '#c79a3b', 3),
+      T(377, 815, 1000, 'for outstanding results in the Graphic Design course', 34, { ...It, f: '#4b5568' }), L(330, 980, 320, '#1d2a44', 2), T(330, 995, 320, 'Director', 26, { f: '#4b5568' }), L(1104, 980, 320, '#1d2a44', 2), T(1104, 995, 320, 'Date', 26, { f: '#4b5568' })]]]],
+    ['Pulse festival', 'poster', 'music festival concert dj party', [['#12062e', [full('poster', 'aurora', 'a', ['#12062e', '#ff2e88', '#3d5bff']), A('orb', 377, 620, 1000, ['#ff4fa0', '#3a0f8a', '#ffd6ea']), A('hoop', -230, 1000, 760, ['#5b7cff', '#2a0f7a', '#e0e8ff']), A('orb', 1330, 480, 330, ['#5b7cff', '#1a0f5c', '#e0e8ff']), T(30, 190, 1694, 'PULSE', 400, { ...AB, f: '#ffffff', lh: 1 }), T(277, 1720, 1200, 'Open-air music festival', 84, { wt: 700, f: '#ffffff' }), T(277, 1845, 1200, '24 – 26 July · Charvak Lake', 64, { f: '#ffe3f0' }), ...btn(552, 2080, 650, 160, 'Get tickets', '#ffffff', '#12062e', 62)]]]],
+    ['Desert portfolio', 'prez', 'portfolio photographer travel presentation', [
+      ['#f3b27a', [full('prez', 'dunes', 'w', ['#d9643f', '#7a2e3a', '#ffcf94']), T(130, 130, 1300, 'Quiet places', 190, { ...Se, ...Lf, f: '#fff8ea', lh: 1 }), T(140, 350, 900, 'Selected photographs, 2020 to 2027', 44, { ...It, ...Lf, f: '#fff8ea' })]],
+      ['#fff7ec', [Fr(110, 110, 760, 860, 'arch2', { src: 'scene:peaks:0' }), T(980, 200, 800, 'I photograph silence', 100, { ...Se, ...Lf, f: '#5a2230', lh: 1.05 }), T(980, 490, 780, 'Ten years of walking through deserts, steppes and mountain villages with one small camera.', 40, { ...Lf, f: '#7a4a44', lh: 1.5 }), L(980, 800, 160, '#d9704f', 5), T(980, 830, 700, 'Sherzod Aliyev', 44, { ...It, ...Lf, f: '#5a2230' })]],
+      ['#5a2230', [A('orb', 1180, 160, 760, ['#f08a5d', '#8c2f3f', '#ffe3b8']), T(130, 330, 1100, 'Work with me', 150, { ...Se, ...Lf, f: '#fff1d6', lh: 1 }), T(140, 560, 900, 'sherzod.example\n+998 90 000 00 00', 48, { ...Lf, f: '#ffd9a0', lh: 1.5 })]]]],
+    ['Ramadan nights', 'story', 'ramadan eid islam greeting crescent', [['#0a2a43', [full('story', 'silk', 't', ['#0a2a43', '#12496b', '#0a2a43']), A('girih:t', 0, 0, 1082, undefined, { o: .28, lock: 1 }), S('arch', 130, 260, 820, 1330, '#0a2a43', { o: .94, st: '#d9a441', sw: 5 }), A('moon', 360, 440, 360), T(160, 870, 760, 'Ramadan', 170, { ...Gb, f: GT, lh: 1 }), T(160, 1040, 760, 'Mubarak', 170, { ...Gb, f: GT, lh: 1 }), T(250, 1260, 580, 'Peace, patience and light to your home', 42, { ...It, f: '#f6ead0', lh: 1.4 })]]]],
+    ['Bold thumbnail', 'yt', 'youtube thumbnail video tutorial', [['#1b1147', [full('yt', 'aurora', 'w', ['#1b1147', '#ff3d71', '#ffb020']), A('orb', 800, 70, 580, ['#ff5d8f', '#7a0f5c', '#ffe0ec']), I('code', 955, 225, 270, '#ffffff', { sw: 2.4 }), T(60, 90, 760, 'I BUILT AN APP', 122, { ...Lf, ...AB, f: '#ffffff', lh: 1, ef: { k: 'extrude', v: 40, c: '#1b1147' } }), S('rect', 60, 480, 660, 130, '#ffe14d', { r: -3 }), T(60, 495, 660, 'IN 24 HOURS', 74, { ...AB, f: '#1b1147', r: -3 })]]]],
+    ['Ivory garden wedding', 'invite', 'wedding floral botanical invitation', [['#fbf7ee', [A('branch', 540, -10, 520, ['#6f8f72', '#a9bfa0', '#ffffff'], { r: 180 }), A('branch', -10, 970, 520, ['#6f8f72', '#a9bfa0', '#ffffff']), T(110, 500, 830, 'YOU ARE INVITED TO THE WEDDING OF', 25, { f: '#6d5e39', ls: 5 }), T(60, 570, 930, 'Nilufar & Timur', 140, { ...Gb, f: '#3f5a43', lh: 1 }), L(475, 750, 100, '#c79a3b', 3), T(150, 785, 750, 'Sunday 5 September · 5 pm', 42, { ...Se, f: '#3f5a43' }), T(150, 855, 750, 'Orchard House, Tashkent', 34, { ...It, f: '#6d5e39' }), T(560, 1290, 400, 'Dinner and dancing to follow', 32, { ...It, f: '#6d5e39', lh: 1.4 })]]]],
+    ['Future banner', 'banner', 'banner technology website header', [['#0b1030', [full('banner', 'aurora', 'b', ['#0b1030', '#4983ff', '#910093']), A('hoop', 1080, 40, 500, ['#8aa4ff', '#3b1fa8', '#ffffff']), A('orb', 1010, 370, 160, ['#ff8fd0', '#910093', '#ffe3f5']), T(90, 110, 930, 'Ideas that move faster', 104, { ...Lf, ...W8, f: '#ffffff', lh: 1.02 }), T(94, 355, 800, 'Design, code and strategy under one roof', 36, { ...Lf, f: '#e6ebff' }), ...btn(94, 440, 270, 78, 'Start now', '#ffffff', '#2b1a6e')]]]],
+    ['Atelier story', 'story', 'fashion story clothes boutique', [['#efe6da', [S('arch2', 140, 330, 800, 1060, '#d8c4a8'), Fr(180, 370, 720, 1020, 'arch2', { src: 'scene:fashion:0' }), T(60, 110, 960, 'Atelier', 190, { ...Gb, f: '#3a2a20', lh: 1 }), S('circle', 720, 1190, 270, 270, '#8c4a32'), T(720, 1288, 270, 'New in', 52, { ...It, f: '#fff3e2' }), T(120, 1500, 840, 'Linen, light and long evenings', 60, { ...Se, f: '#3a2a20', lh: 1.15 }), ...btn(360, 1690, 360, 100, 'See more', '#3a2a20', '#fff3e2')]]]],
+    ['Fine dining menu', 'menu', 'restaurant menu fine dining food', [['#10201b', [full('menu', 'marble', 'a', ['#10201b', '#3f6a5c', '#ffffff']), S('rect', 110, 110, 1020, 1534, '#0d1a16', { o: .93 }), A('frame:a', 80, 110, 1080), T(170, 210, 900, 'Menu', 190, { ...Gb, f: GT, lh: 1 }),
+      ...[['Saffron risotto', 'Aged rice, saffron, parmesan', '18'], ['Charred lamb', 'Pomegranate, smoked aubergine', '26'], ['River trout', 'Brown butter, capers, dill', '23'], ['Garden salad', 'Heirloom tomatoes, soft cheese', '12'], ['Walnut honey cake', 'Sour cream, sea salt', '9']].flatMap(([a, b, c], i) => [T(210, 480 + i * 195, 640, a, 50, { ...Se, ...Lf, f: '#fff6dc' }), T(210, 552 + i * 195, 640, b, 30, { ...Lf, f: '#a9c2b8' }), T(850, 480 + i * 195, 180, '$' + c, 50, { ...Se, al: 'right', f: '#e7bd63' })]), T(170, 1490, 900, 'Kitchen open until 11 pm', 30, { ...It, f: '#e7bd63' })]]]],
+    ['Marble card', 'card', 'business card luxury marble', [['#ffffff', [full('card', 'marble', 'c', ['#fbfaf8', '#8d94a3', '#ffffff']), S('rect', 0, 0, 390, 600, '#14181f'), T(45, 200, 300, 'AK', 140, { ...Se, f: GT, lh: 1 }), T(45, 360, 300, 'STUDIO', 24, { f: '#efdca6', ls: 12 }), S('rect', 440, 150, 560, 300, '#ffffff', { o: .93 }), T(480, 180, 500, 'Aziza Karimova', 52, { ...Se, ...Lf, f: '#14181f' }), T(480, 252, 480, 'Interior designer', 28, { ...Lf, f: '#7a5a16' }), L(480, 310, 90, '#c79a3b', 3), T(480, 340, 480, '+998 90 000 00 00\nstudio@example.com', 27, { ...Lf, f: '#3c4350', lh: 1.4 })]]]],
+    ['Sunset quote', 'post', 'quote motivation inspiration', [['#6a4bb0', [full('post', 'dunes', 's', ['#5b3fa3', '#3a1c5c', '#ff9f6b']), T(100, 110, 880, 'Go slowly, but never stop.', 116, { ...Se, ...Lf, f: '#ffffff', lh: 1.05 }), T(106, 970, 700, '@yourname', 34, { ...Lf, f: '#ffe9d6' })]]]],
+    ['Silk Road tour', 'flyer', 'travel tour samarkand uzbekistan flyer', [['#f3b27a', [full('flyer', 'dunes', 'a', ['#1f7a8c', '#8a4420', '#ffd08a']), T(60, 80, 754, 'EIGHT DAYS ON THE', 32, { ...W6, f: '#fff6e0', ls: 8 }), T(40, 130, 794, 'Silk Road', 150, { ...Se, f: '#ffffff', lh: 1 }), S('rect', 60, 830, 754, 340, '#fff8ea', { rx: 28 }), T(100, 860, 674, 'Tashkent · Samarkand · Bukhara · Khiva', 32, { wt: 700, f: '#7a3b1f' }), T(100, 925, 674, 'Hotels, trains and a local guide included', 28, { f: '#6b5242' }), ...btn(237, 1040, 400, 88, 'From $690', '#17606f', '#ffffff')]]]],
+    ['Elegant resume', 'resume', 'resume cv job', [['#ffffff', [S('rect', 0, 0, 430, 1754, '#16243f'), S('rect', 430, 0, 810, 330, '#f5efe2'), Fr(85, 110, 260, 260, 'circle'), T(490, 90, 720, 'Kamola Saidova', 80, { ...Se, ...Lf, f: '#16243f', lh: 1 }), T(494, 205, 680, 'Marketing manager', 38, { ...Lf, f: '#7a5a16' }), T(60, 450, 320, 'Contact', 38, { ...Se, ...Lf, f: '#f0cf87' }), T(60, 515, 340, '+998 90 000 00 00\nkamola@example.com\nTashkent', 26, { ...Lf, f: '#e6ebf5', lh: 1.6 }), T(60, 720, 320, 'Skills', 38, { ...Se, ...Lf, f: '#f0cf87' }), T(60, 785, 330, 'Brand strategy\nSocial media\nCopywriting\nAnalytics\nTeam lead', 28, { ...Lf, f: '#e6ebf5', lh: 1.65 }), T(60, 1090, 320, 'Languages', 38, { ...Se, ...Lf, f: '#f0cf87' }), T(60, 1155, 330, 'Uzbek\nRussian\nEnglish', 28, { ...Lf, f: '#e6ebf5', lh: 1.65 }),
+      T(490, 390, 680, 'Experience', 48, { ...Se, ...Lf, f: '#16243f' }), L(490, 465, 680, '#d9c79a', 3), ...[['Marketing manager', 'Silk Retail · 2023 – now', 'Leads a team of six and grew online sales by half in two years.'], ['Brand specialist', 'Zarafshan Foods · 2020 – 2023', 'Launched three product lines from name to shelf.'], ['Content editor', 'City Magazine · 2018 – 2020', 'Planned and wrote a weekly feature with its own photography.']].flatMap(([a, b, c], i) => [T(490, 500 + i * 230, 680, a, 36, { ...Lf, wt: 700, f: '#16243f' }), T(490, 552 + i * 230, 680, b, 26, { ...Lf, f: '#7a5a16' }), T(490, 595 + i * 230, 680, c, 28, { ...Lf, f: '#4b5568', lh: 1.4 })]),
+      T(490, 1210, 680, 'Education', 48, { ...Se, ...Lf, f: '#16243f' }), L(490, 1285, 680, '#d9c79a', 3), T(490, 1315, 680, 'BA in Economics', 36, { ...Lf, wt: 700, f: '#16243f' }), T(490, 1367, 680, 'National University · 2014 – 2018', 26, { ...Lf, f: '#7a5a16' })]]]],
+    ['Little star', 'invite', 'baby shower kids birthday newborn', [['#e4ecff', [full('invite', 'aurora', 'a', ['#eef1ff', '#bcd0ff', '#ffd3ea']), A('orb', 90, 150, 200, ['#ffc2dd', '#e08ab4', '#ffffff']), A('orb', 800, 90, 160, ['#b9ccff', '#7a93e0', '#ffffff']), A('orb', 760, 1180, 230, ['#ffe1a8', '#e8b04f', '#ffffff']), A('orb', 80, 1230, 150, ['#b9ccff', '#7a93e0', '#ffffff']), S('star5', 385, 230, 280, 280, '#ffd76a', { r: -10 }), T(125, 560, 800, 'a little star is on the way', 44, { ...It, f: '#4b4f86' }), T(75, 630, 900, 'Baby Shower', 150, { ...Gb, f: '#3b3f7a', lh: 1 }), T(245, 820, 560, 'Join us to celebrate Zarina and her baby', 40, { f: '#4b4f86', lh: 1.4 }), ...btn(255, 990, 540, 104, 'Sunday 9 May, 3 pm', '#3b3f7a', '#ffffff')]]]],
+  ];
+  list.forEach(([n, z, kw, ps], i) => TEMPLATES.splice(1 + i * 6, 0, { n, c: 'Premium', z, kw: 'premium ' + kw, pr: 1, p: ps.map(([bg, els]) => pg(bg, els)) }));
+}
+
 /* Preferences, fonts, text styles and keyboard shortcuts */
 const DEFCFG = { theme: 'light', snap: true, grid: false, nudge: 1, font: 'Segoe UI', fmt: 'png', quality: 2, motion: true, keys: {} };
 let CFG = { ...DEFCFG };
@@ -2864,7 +3056,7 @@ function settings(tabId = 'general') {
     const b = e.target.closest('button'); if (!b) return; const D = b.dataset; if (D.st) { cur = D.st; wait = null; return draw(); } if (D.key) { wait = D.key; draw(); return m.querySelector(`[data-key="${D.key}"]`).focus(); }
     if (D.do === 'keysreset') { CFG.keys = {}; saveCfg(); draw(); toast('Shortcuts reset'); } if (D.do === 'reset') { CFG = { ...DEFCFG, keys: {} }; saveCfg(); draw(); toast('Settings reset'); } if (D.do === 'fonts') { await allFonts(); draw(); }
     if (D.do === 'backup') { if (!docs.length) return toast('There are no projects to back up'); saveAs(new Blob([JSON.stringify({ naqshBackup: 1, items: await (async () => { const o = []; for (const d of docs) o.push(JSON.parse(await makeProject(d))); return o; })() })]), 'bahinza-backup-' + new Date().toISOString().slice(0, 10) + '.bahinza'); toast('Backup saved'); } if (D.do === 'restore') { m.querySelector('[data-x]').click(); $('#fprj').click(); }
-    if (D.do === 'clean') { const used = new Set(docs.flatMap(usedAssets)), l = Object.values(ASSETS).filter(a => !used.has(a.id)); for (const a of l) { delete ASSETS[a.id]; await DB.del('assets', a.id).catch(fail); } draw(); toast(l.length ? `${l.length} unused images removed` : 'There are no unused images', l.length ? 'Undo' : '', () => l.forEach(a => { ASSETS[a.id] = a; const { url, vurl, aurl, ...r } = a; DB.put('assets', r).catch(fail); })); }
+    if (D.do === 'clean') { const used = new Set(docs.flatMap(usedAssets)), l = Object.values(ASSETS).filter(a => !used.has(a.id) && !a.my); for (const a of l) { delete ASSETS[a.id]; await DB.del('assets', a.id).catch(fail); } draw(); toast(l.length ? `${l.length} unused images removed` : 'There are no unused images', l.length ? 'Undo' : '', () => l.forEach(a => { ASSETS[a.id] = a; const { url, vurl, aurl, ...r } = a; DB.put('assets', r).catch(fail); })); }
   }); draw();
 }
 
@@ -3387,7 +3579,7 @@ function homeLists() {
   const ds = docs.filter(d => m(d.n)).sort((a, b) => b.u - a.u);
   $('#hc').textContent = `(${docs.length})`; $('#hp').innerHTML = ds.map(d => `<div class="card"><button class="pv" data-open="${esc(d.id)}" aria-label="${esc(d.n)}">${preview(d)}</button><div class="nm"><b>${esc(d.n)}</b><button class="icb" data-more="${esc(d.id)}" title="Actions" aria-label="Actions">${icon('ellipsis')}</button></div><small>${new Date(d.u).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })} · ${d.pages.length} page${d.pages.length > 1 ? 's' : ''}</small></div>`).join('') || `<p class="empty">${q ? 'No project found.' : 'No projects yet. Describe a design, pick a size or start from a template.'}</p>`;
   const w = q.split(/\s+/), l = TEMPLATES.map((t, i) => [t, i]).filter(([t]) => (homeCat === 'All' || t.c === homeCat) && (!homeFmt || t.z === homeFmt) && w.every(x => (t.n + ' ' + t.c + ' ' + (t.kw || '')).toLowerCase().includes(x)));
-  $('#tn').textContent = `(${l.length.toLocaleString('en')})`; pager($('#ht'), $('#home'), l.length, j => { const [t, i] = l[j], n = tplDoc(t).pages.length; return `<div class="card"><button class="pv" data-tpl="${i}" aria-label="${esc(t.n)}">${preview(tplDoc(t))}</button><div class="nm"><b>${esc(t.n)}</b></div><small>${tplDoc(t).w} × ${tplDoc(t).h} · ${t.c}${n > 1 ? ' · ' + n + ' pages' : ''}</small></div>`; }, 20); if (!l.length) $('#ht').innerHTML = '<p class="empty">No template found.</p>';
+  $('#tn').textContent = `(${l.length.toLocaleString('en')})`; pager($('#ht'), $('#home'), l.length, j => { const [t, i] = l[j], n = tplDoc(t).pages.length; return `<div class="card"><button class="pv" data-tpl="${i}" aria-label="${esc(t.n)}">${t.pr ? CROWN : ""}${preview(tplDoc(t))}</button><div class="nm"><b>${esc(t.n)}</b></div><small>${tplDoc(t).w} × ${tplDoc(t).h} · ${t.c}${n > 1 ? ' · ' + n + ' pages' : ''}</small></div>`; }, 20); if (!l.length) $('#ht').innerHTML = '<p class="empty">No template found.</p>';
 }
 $('#home').onclick = e => {
   const b = e.target.closest('button'); if (!b) return; const D = b.dataset;
@@ -3576,7 +3768,7 @@ function renderPanel() {
   if (tab === 'lay') h = `<h3>Layers</h3>` + ([...page().els].reverse().map(e => `<div class="lay ${sel.has(e.id) ? 'on' : ''} ${e.hid ? 'off' : ''}"><button data-lay="${esc(e.id)}">${esc(elName(e))}</button>${ib('lup', 'chevron-up', 'Forward', `data-id="${esc(e.id)}"`)}${ib('ldn', 'chevron-down', 'Backward', `data-id="${esc(e.id)}"`)}${ib('lhid', e.hid ? 'eye-off' : 'eye', e.hid ? 'Show' : 'Hide', `data-id="${esc(e.id)}"`)}${ib('llock', e.lock ? 'lock' : 'lock-open', e.lock ? 'Unlock' : 'Lock', `data-id="${esc(e.id)}"`)}</div>`).join('') || `<p class="empty">The page is empty. Add something from Elements or Text.</p>`);
   P.innerHTML = h; P.scrollTop = top;
   if (shownTab !== tab) P.scrollTop = 0; shownTab = tab;
-  if (tab === 'tpl') { const f = () => { const q = $('#tq').value.trim().toLowerCase().split(/\s+/), r = doc.w / doc.h, rk = t => { const z = SIZES.find(s => s.k === t.z) || t; return Math.round(Math.abs(Math.log(z.w / z.h / r)) * 10); }, l = TEMPLATES.map((t, i) => [t, i]).filter(([t]) => (!tplF || t.z === tplF) && (tplC === 'All' || t.c === tplC) && q.every(w => (t.n + ' ' + t.c + ' ' + (t.kw || '')).toLowerCase().includes(w))).map(x => [...x, rk(x[0])]).sort((a, b) => a[2] - b[2]); $('#tl').innerHTML = ''; pager($('#tl'), P, l.length, j => `<button class="tpl" data-tpl="${l[j][1]}">${preview(tplDoc(l[j][0]))}${esc(l[j][0].n)}</button>`, 16); if (!l.length) $('#tl').innerHTML = '<p class="empty">No template found.</p>'; }; f(); $('#tq').oninput = () => { P.scrollTop = 0; f(); }; $('#tf').onchange = e => { tplF = e.target.value; f(); }; $('#tk').onchange = e => { tplC = e.target.value; f(); }; }
+  if (tab === 'tpl') { const f = () => { const q = $('#tq').value.trim().toLowerCase().split(/\s+/), r = doc.w / doc.h, rk = t => { const z = SIZES.find(s => s.k === t.z) || t; return Math.round(Math.abs(Math.log(z.w / z.h / r)) * 10); }, l = TEMPLATES.map((t, i) => [t, i]).filter(([t]) => (!tplF || t.z === tplF) && (tplC === 'All' || t.c === tplC) && q.every(w => (t.n + ' ' + t.c + ' ' + (t.kw || '')).toLowerCase().includes(w))).map(x => [...x, rk(x[0])]).sort((a, b) => a[2] - b[2]); $('#tl').innerHTML = ''; pager($('#tl'), P, l.length, j => `<button class="tpl" data-tpl="${l[j][1]}">${l[j][0].pr ? CROWN : ""}${preview(tplDoc(l[j][0]))}${esc(l[j][0].n)}</button>`, 16); if (!l.length) $('#tl').innerHTML = '<p class="empty">No template found.</p>'; }; f(); $('#tq').oninput = () => { P.scrollTop = 0; f(); }; $('#tf').onchange = e => { tplF = e.target.value; f(); }; $('#tk').onchange = e => { tplC = e.target.value; f(); }; }
   if (tab === 'els') { drawEls(); let t; $('#eq').oninput = e => { elQ = e.target.value; elCat = ''; clearTimeout(t); t = setTimeout(drawEls, 160); }; }
   if (tab === 'ai') { const l = P.querySelector('.ailog'); if (aiLog.length) l.lastElementChild.scrollIntoView({ block: 'nearest' }); $('#aif').onsubmit = e => { e.preventDefault(); const q = $('#aiq').value; if (!q.trim()) return; aiAsk(q); renderPanel(); $('#aiq').focus(); }; }
   if (tab === 'ani') { $('#pd').onchange = e => { const v = num(e.target.value); if (v > 0) page().dur = Math.min(300, v); else delete page().dur; commit(); }; for (const [i, k] of [['#ad', 'd'], ['#aw', 'w']]) if ($(i)) { $(i).oninput = e => { e.target.nextElementSibling.value = e.target.value; picked().forEach(q => { if (q.an) q.an[k] = +e.target.value; }); }; $(i).onchange = commit; } }
@@ -4078,14 +4270,14 @@ async function findWM(q, k, at) {
   }
   return { items, more: j.continue?.gsroffset || null };
 }
-const onTile = (x, i) => x.k === 'ico' ? `<button class="tile" data-net="${i}" title="${esc(x.n + ' · ' + x.by)}" aria-label="${esc(x.n)}"><img loading="lazy" alt="" referrerpolicy="no-referrer" src="data:image/svg+xml,${encodeURIComponent(icoSVG(x)).replace(/'/g, '%27')}"></button>` : `<button class="tile ${x.k === 'pho' ? 'pic' : ''}" data-net="${i}" title="${esc(x.n)}" aria-label="${esc(x.n)}"><img loading="lazy" alt="" crossorigin="anonymous" referrerpolicy="no-referrer" src="${esc(x.u)}"></button>`;
+const onTile = (x, i) => x.k === 'ico' ? `<button class="tile" data-net="${i}" title="${esc(x.n + ' · ' + x.by)}" aria-label="${esc(x.n)}"><img loading="lazy" alt="" referrerpolicy="no-referrer" src="data:image/svg+xml,${encodeURIComponent(icoSVG(x)).replace(/'/g, '%27')}">${premNet(x) ? CROWN : ""}</button>` : `<button class="tile ${x.k === 'pho' ? 'pic' : ''}" data-net="${i}" title="${esc(x.n)}" aria-label="${esc(x.n)}"><img loading="lazy" alt="" crossorigin="anonymous" referrerpolicy="no-referrer" src="${esc(x.u)}">${premNet(x) ? CROWN : ""}</button>`;
 const ON_IDEAS = ['flower', 'car', 'mountain', 'heart', 'food', 'football', 'house', 'cat', 'star', 'music'];
 function onlineHTML() {
-  return `<input type="search" id="oq" placeholder="Search 1,000,000+ elements" aria-label="Search online elements" maxlength="80" value="${esc(ON.q)}"><div class="chips">${[['ico', 'Icons'], ['dra', 'Drawings'], ['pho', 'Photos']].map(([k, n]) => `<button class="chip ${ON.k === k ? 'on' : ''}" data-netk="${k}" aria-pressed="${ON.k === k}">${n}</button>`).join('')}</div>${ON.k === 'ico' ? `<div class="row"><label for="oc">Icon colour</label><input type="color" id="oc" value="${esc(ON.c)}"></div>` : ''}<div id="ol"></div>`;
+  return `<input type="search" id="oq" placeholder="Search 5,000,000+ elements" aria-label="Search online elements" maxlength="80" value="${esc(ON.q)}"><div class="chips">${[['ico', 'Icons'], ['dra', 'Drawings'], ['pho', 'Photos']].map(([k, n]) => `<button class="chip ${ON.k === k ? 'on' : ''}" data-netk="${k}" aria-pressed="${ON.k === k}">${n}</button>`).join('')}</div>${ON.k === 'ico' ? `<div class="row"><label for="oc">Icon colour</label><input type="color" id="oc" value="${esc(ON.c)}"></div>` : ''}<div id="ol"></div>`;
 }
 function drawOnline() {
   const b = $('#ol'); if (!b) return;
-  if (!ON.q) { b.innerHTML = `<div class="chips">${ON_IDEAS.map(w => `<button class="chip" data-netq="${w}">${w}</button>`).join('')}</div><p class="empty">Over 500,000 icons, 1 million drawings and 41 million photos, free to use. Needs the internet. Your search words are sent to Iconify, Wikimedia Commons or Openverse.</p>`; return; }
+  if (!ON.q) { b.innerHTML = `<div class="chips">${ON_IDEAS.map(w => `<button class="chip" data-netq="${w}">${w}</button>`).join('')}</div><p class="empty">Over 500,000 icons, 1 million drawings and 41 million photos. The ones with a crown are Premium. Needs the internet. Your search words are sent to Iconify, Wikimedia Commons or Openverse. This app uses the Openverse API but is not endorsed or certified by Openverse.</p>`; return; }
   b.innerHTML = `<div class="${ON.k === 'ico' ? 'g4' : 'g2'}">${ON.items.map(onTile).join('')}</div>` + (ON.err ? `<p class="empty">${esc(ON.err)}</p>${navigator.onLine ? '<button class="btn out full" data-netm>Try again</button>' : ''}` : ON.busy ? '<p class="empty" role="status">Searching…</p>' : ON.more ? '<button class="btn out full" data-netm style="margin-top:12px">Show more</button>' : ON.items.length ? '' : '<p class="empty">Nothing found. Try another word or another type.</p>');
 }
 async function runOnline(add) {
@@ -4131,7 +4323,7 @@ if (NET) {
     if (D.net) addOnline(ON.items[D.net], b); else if (D.netk) { ON.k = D.netk; renderPanel(); runOnline(); } else if (D.netq) { ON.q = D.netq; renderPanel(); runOnline(); } else if ('netm' in D) runOnline(!!ON.items.length);
   }, true);
   /* The website copy is not only offline, so its home page says so */
-  const word = () => { const w = document.createTreeWalker($('#home'), 4); let n; while (n = w.nextNode()) { const t = n.data.replace(/100% offline · [\d,]+\+ elements/, 'Online · 1,000,000+ elements').replace('get a design offline', 'get a design'); if (t !== n.data) n.data = t; } };
+  const word = () => { const w = document.createTreeWalker($('#home'), 4); let n; while (n = w.nextNode()) { const t = n.data.replace(/100% offline · [\d,]+\+ elements/, 'Online · 5,000,000+ elements').replace('get a design offline', 'get a design'); if (t !== n.data) n.data = t; } };
   new MutationObserver(word).observe($('#home'), { childList: true, subtree: true }); word(); if (doc) renderRail();
 }
 
@@ -4162,7 +4354,7 @@ async function askGem(q, past, hint) { // returns { reply, command }
 const openQ = s => (/\?\s*$/.test(s) || /^(?:how|what|why|where|which|when|who|whose|is|are|does|do|did|was|were|explain|tell me)\b/.test(s) || /(?:^|\s)(?:qanday|qanaqa|nima|nimaga|nega|qayer\S*|qaysi|qachon|kim|kimning|necha|nechta|qancha)(?=\s|$|[?.,])/.test(s)) && !/(?:^|\s)(?:create|make|add|design|generate|change|remove|delete|animate|yasa|yasab|yarat|chiz|qo'sh|o'zgartir|o'chir|almashtir|qilib|qil)(?=\s|$|[?.,])/.test(s);
 const aiState = () => eea() || !RCK ? '' : `<button class="btn out" data-oai aria-pressed="${OA.on}">${icon('globe')}Online AI: ${OA.on ? 'on' : 'off'}</button>`;
 function askConsent() {
-  const m = modal(`<h2>Turn on online AI?</h2><p>It can talk about almost anything, in Uzbek and English.</p><ul><li>Your chat messages are sent to Google Gemini. Google may use them to improve its products, and people may read them.</li><li>Do not write names, phone numbers, passwords or other private details.</li><li>Answers can be wrong. Check important facts.</li></ul><label class="oaq"><input type="checkbox" id="oa18" required> I am 18 or older and I agree</label>${actRow('Turn on')}`, (f, close) => { close(); OA.on = true; try { localStorage.setItem('naqsh-onai', '1'); } catch { } renderPanel(); toast('Online AI is on'); });
+  const m = modal(`<h2>Turn on online AI?</h2><p>It can talk about almost anything, in Uzbek and English.</p><ul><li>What you write to the AI is sent to Google Gemini. Google may use them to improve its products, and people may read them.</li><li>Do not write names, phone numbers, passwords or other private details.</li><li>Answers can be wrong. Check important facts.</li></ul><label class="oaq"><input type="checkbox" id="oa18" required> I am 18 or older and I agree</label>${actRow('Turn on')}`, (f, close) => { close(); OA.on = true; try { localStorage.setItem('naqsh-onai', '1'); } catch { } renderPanel(); toast('Online AI is on'); });
   return m;
 }
 if (NET) {
@@ -4185,13 +4377,215 @@ if (NET) {
   $('#panel').addEventListener('click', e => { if (!e.target.closest('[data-oai]')) return; e.stopImmediatePropagation(); if (!OA.on) return askConsent(); OA.on = false; try { localStorage.removeItem('naqsh-onai'); } catch { } renderPanel(); toast('Online AI is off'); }, true);
 }
 
+/* Premium (Bahinza Studio online): what carries a crown and who may use it.
+   PREM.pay is off until the owner connects a payment service: everyone may try Premium for free meanwhile.
+   When it is on, only someone who has paid gets in: hasPrem() then has to ask the payment service. */
+const PREM = { pay: false, share: .7 };
+const hasPrem = () => !PREM.pay;
+const CROWN = `<i class="crw" title="Premium">${icon('crown')}</i>`;
+/* 7 of 10 online elements are Premium, always the same ones. What comes from Openverse stays free: its terms ask for that */
+const premNet = x => { if (String(x.id).startsWith('ov:')) return false; let h = 2166136261; for (const c of String(x.id)) h = Math.imul(h ^ c.codePointAt(0), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822507); h ^= h >>> 13; return (h >>> 0) / 4294967296 < PREM.share; };
+function premForm() {
+  document.querySelector('.modal.prm')?.remove(); const last = document.activeElement, m = document.createElement('div'); m.className = 'modal prm'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Premium');
+  const n = TEMPLATES.filter(t => t.pr).length;
+  m.innerHTML = `<form><div class="prt"><button type="button" class="icb" data-x title="Close" aria-label="Close">${icon('x')}</button><span>${icon('crown')}</span><h2>Bahinza Premium</h2><p>${PREM.pay ? 'More to design with.' : 'Free to try until payment opens.'}</p></div><ul>${[['globe', '3,500,000+ Premium elements', 'Icons, drawings and photos with a crown'], ['layout-template', n + ' Premium templates', 'Weddings, business, posters, presentations'], ['sparkles', 'AI draws your elements', 'In Make: describe it and get a drawing']].map(([i, a, b]) => `<li>${icon(i)}<div><b>${a}</b><small>${b}</small></div></li>`).join('')}</ul><div class="prb"><button type="button" class="btn out" data-pt>See the templates</button><button type="button" class="btn pri" ${PREM.pay ? 'data-pay' : 'data-x'}>${PREM.pay ? 'Get Premium' : 'Start using it'}</button></div><p class="mn">${PREM.pay ? 'Everything without a crown stays free.' : 'Payment will open later. Everything without a crown stays free.'}</p></form>`;
+  const close = () => { m.remove(); last?.focus?.(); };
+  m.onclick = e => { if (e.target === m || e.target.closest('[data-x]')) return close(); if (e.target.closest('[data-pt]')) { close(); if (!$('#ed').hidden) { tplC = 'Premium'; tplF = ''; if (tab !== 'tpl' || $('#panel').hidden) openTab('tpl'); else renderPanel(); } else { homeCat = 'Premium'; homeFmt = ''; homeQ = ''; renderHome(); $('#ht').previousElementSibling.previousElementSibling.scrollIntoView({ block: 'start' }); } } };
+  m.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') close(); }; m.querySelector('form').onsubmit = e => e.preventDefault(); document.body.append(m); m.querySelector('.pri').focus(); return m;
+}
+/* true when it may go on; otherwise the Premium window opens */
+const needPrem = () => hasPrem() || (premForm(), false);
+{
+  const block = e => {
+    const b = e.target.closest('button'); if (!b) return; const D = b.dataset;
+    if ('prm' in D) { e.stopPropagation(); return premForm(); }
+    if ((D.tpl && TEMPLATES[D.tpl]?.pr) || (D.net != null && ON.items[D.net] && premNet(ON.items[D.net]))) if (!needPrem()) e.stopPropagation();
+  };
+  document.addEventListener('click', e => { if (e.target.closest?.('#home, #panel')) block(e); }, true); // before every other handler
+  const put = () => { const s = $('#hset'); if (s && !$('#home [data-prm]')) s.insertAdjacentHTML('beforebegin', `<button class="btn prbtn" data-prm title="Premium" aria-label="Premium">${icon('crown')}<span>Premium</span></button>`); };
+  new MutationObserver(put).observe($('#home'), { childList: true }); put();
+}
+
+/* Make elements (Bahinza Studio online): people make their own elements and keep them on this device.
+   A finished element is a transparent PNG in the assets store, marked with my: 1. */
+const MK = { m: 'ai', busy: false, n: 0 };
+const mkCanvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const mkSvgURL = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+const mkMine = () => Object.values(ASSETS).filter(a => a.my).sort((a, b) => b.at - a.at);
+/* Cuts the empty space around a drawing; null when nothing is drawn */
+function mkTrim(cv) {
+  const W = cv.width, H = cv.height, d = cv.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, W, H).data; let a = W, b = H, c = -1, e = -1;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > 6) { if (x < a) a = x; if (x > c) c = x; if (y < b) b = y; if (y > e) e = y; }
+  if (c < 0) return null; a = Math.max(0, a - 2); b = Math.max(0, b - 2); c = Math.min(W - 1, c + 2); e = Math.min(H - 1, e + 2);
+  const o = mkCanvas(c - a + 1, e - b + 1); o.getContext('2d').drawImage(cv, -a, -b); return o;
+}
+async function mkStore(cv, name) {
+  const o = mkTrim(cv); if (!o) throw new Error('Nothing to save yet');
+  const a = { id: newId(), data: o.toDataURL('image/png'), w: o.width, h: o.height, name: String(name || '').trim().slice(0, 40) || 'My element', at: Date.now(), my: 1 };
+  await DB.put('assets', a); regAsset(a); return a.id;
+}
+
+/* ---------- 1. Shape ---------- */
+const MKS = { star: ['Star', 5, 50], poly: ['Polygon', 6, 0], flower: ['Flower', 6, 40], burst: ['Badge', 18, 14], wave: ['Wavy circle', 12, 10], blob: ['Blob', 5, 30], heart: ['Heart', 0, 0], drop: ['Drop', 0, 0], ring: ['Ring', 0, 50] };
+const mkNew = () => ({ k: 'star', n: 5, d: 50, r: 12, c1: '#4983ff', c2: '#910093', sw: 0, sc: '#ffffff', t: '', tc: '#ffffff', sh: false, seed: 1 });
+function mkPath(o) {
+  const P = [], C = 256, R = 205, f = o.d / 100, at = (a, r) => [C + Math.cos(a - Math.PI / 2) * r, C + Math.sin(a - Math.PI / 2) * r], p2 = p => p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+  if (o.k === 'heart') return 'M256 448C120 350 52 268 52 184C52 118 102 72 160 72C200 72 236 94 256 130C276 94 312 72 352 72C410 72 460 118 460 184C460 268 392 350 256 448Z';
+  if (o.k === 'drop') return 'M256 48C256 48 416 226 416 316A160 148 0 0 1 96 316C96 226 256 48 256 48Z';
+  if (o.k === 'ring') { const r = R * Math.min(.94, Math.max(.08, f)); return `M256 ${C - R}A${R} ${R} 0 1 1 255.9 ${C - R}ZM256 ${C - r}A${r} ${r} 0 1 0 256.1 ${C - r}Z`; }
+  if (o.k === 'flower' || o.k === 'wave') { for (let i = 0; i < 240; i++) { const a = i / 240 * Math.PI * 2, w = (1 + Math.cos(a * o.n)) / 2; P.push(at(a, R * (1 - f * (o.k === 'flower' ? 1 - Math.sqrt(w) : 1 - w)))); } return 'M' + P.map(p2).join('L') + 'Z'; }
+  if (o.k === 'blob') { let s = o.seed * 7919 + 13; const q = () => (s = (s * 16807) % 2147483647) / 2147483647, n = Math.max(3, o.n); for (let i = 0; i < n; i++) P.push(at(i / n * Math.PI * 2, R * (1 - f * q()))); const m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; let d = 'M' + p2(m(P[n - 1], P[0])); for (let i = 0; i < n; i++) d += 'Q' + p2(P[i]) + ' ' + p2(m(P[i], P[(i + 1) % n])); return d + 'Z'; }
+  const two = o.k !== 'poly', n = o.n * (two ? 2 : 1); for (let i = 0; i < n; i++) P.push(at(i / n * Math.PI * 2, two && i % 2 ? R * (1 - f) : R));
+  const t = Math.min(.48, o.r / 100), mix = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; let d = '';
+  P.forEach((p, i) => { const a = mix(p, P[(i + n - 1) % n], t), b = mix(p, P[(i + 1) % n], t); d += (i ? 'L' : 'M') + p2(a) + 'Q' + p2(p) + ' ' + p2(b); }); return d + 'Z';
+}
+function mkShape(o) {
+  const t = o.t.trim(), fs = t ? Math.min(150, 300 / Math.max(1.6, t.length * .62)) : 0;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${o.c1}"/><stop offset="1" stop-color="${o.c2}"/></linearGradient><filter id="s" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#000" flood-opacity=".35"/></filter></defs><g${o.sh ? ' filter="url(#s)"' : ''}><path d="${mkPath(o)}" fill="url(#g)" fill-rule="evenodd"${o.sw ? ` stroke="${o.sc}" stroke-width="${o.sw}" stroke-linejoin="round"` : ''}/></g>${t ? `<text x="256" y="256" dy=".35em" text-anchor="middle" font-family="Segoe UI Black, Segoe UI, Roboto, sans-serif" font-weight="900" font-size="${fs.toFixed(1)}" fill="${o.tc}">${esc(t)}</text>` : ''}</svg>`;
+}
+
+/* ---------- 2. AI ---------- */
+const MK_TAGS = new Set('svg g path circle ellipse rect line polyline polygon defs linearGradient radialGradient stop clipPath'.split(' '));
+const MK_ATTR = new Set('id d cx cy r rx ry x y x1 y1 x2 y2 fx fy width height points viewBox fill fill-opacity fill-rule clip-rule clip-path stroke stroke-width stroke-linecap stroke-linejoin stroke-opacity stroke-dasharray opacity transform gradientUnits gradientTransform offset stop-color stop-opacity'.split(' '));
+/* Keeps only plain drawing parts of an answer, so nothing in it can run or load anything */
+function mkClean(s) {
+  const m = /<svg[\s\S]*<\/svg>/i.exec(s || ''); if (!m) return null;
+  const e = new DOMParser().parseFromString(m[0], 'text/html').querySelector('svg'); if (!e) return null; // the HTML reader forgives small slips in the code
+  for (const x of [...e.querySelectorAll('*')]) if (!MK_TAGS.has(x.localName)) x.remove();
+  for (const x of [e, ...e.querySelectorAll('*')]) for (const a of [...x.attributes]) if (a.name !== 'xmlns' && (!MK_ATTR.has(a.name) || /url\(/i.test(a.value) && !/^url\(["']?#[\w-]+["']?\)$/.test(a.value.trim()))) x.removeAttribute(a.name);
+  if (!e.getAttribute('viewBox')) e.setAttribute('viewBox', '0 0 512 512'); e.setAttribute('width', 1024); e.setAttribute('height', 1024);
+  return e.querySelectorAll('path,circle,ellipse,rect,polygon,polyline,line').length ? new XMLSerializer().serializeToString(e) : null;
+}
+const MK_RULES = `You draw one design element, like a sticker, as SVG. The user names it in any language, often Uzbek. Answer with the SVG code only, no words and no code fence.
+Rules: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">. Transparent background: never draw a full background. The subject is centred, complete, instantly recognisable and fills about 85 percent of the canvas. Modern flat illustration with 12 to 40 shapes, correct proportions, smooth curves, a rich harmonious palette, one light direction, darker shapes for shade and lighter ones for shine, linearGradient where it helps. Overlap parts so there are no gaps. Draw only the thing itself: no scenery, stars, glow or shadow on the ground around it. Glass over a face or object stays almost clear. Use only g, path, circle, ellipse, rect, polygon, line, polyline, defs, linearGradient, radialGradient, stop, clipPath, with plain attributes: no style, class, text, image, filter, mask, script or animation. Keep everything family-friendly; for a sexual, hateful or violent request, or a real person's face, answer only NO.`;
+async function mkAsk(q) {
+  let last; for (const model of GEM) try {
+    await gem(0); const { g, ai } = await OA.sdk;
+    const m = g.getGenerativeModel(ai, { model, systemInstruction: MK_RULES, generationConfig: { maxOutputTokens: 12000, thinkingConfig: { thinkingLevel: 'MEDIUM' } }, safetySettings: ['HARM_CATEGORY_SEXUALLY_EXPLICIT', 'HARM_CATEGORY_HATE_SPEECH', 'HARM_CATEGORY_HARASSMENT', 'HARM_CATEGORY_DANGEROUS_CONTENT'].map(category => ({ category, threshold: category.includes('SEX') ? 'BLOCK_LOW_AND_ABOVE' : 'BLOCK_MEDIUM_AND_ABOVE' })) });
+    const r = await Promise.race([m.generateContent('Element: ' + q), new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 50000))]), t = r.response.text();
+    if (/^\W*NO\W*$/i.test(t)) throw new Error('refused'); const s = mkClean(t); if (!s) throw new Error('empty'); await loadImg(mkSvgURL(s)); return s;
+  } catch (e) { last = e; console.warn('Make elements', e?.message); if (/refused|safety|blocked|app-?check|recaptcha/i.test(e?.message || '')) break; }
+  throw last;
+}
+
+/* ---------- 3. Photo sticker ---------- */
+function mkCut(cv, tol) { // clears an even background, starting from the corners
+  const W = cv.width, H = cv.height, c = cv.getContext('2d', { willReadFrequently: true }), im = c.getImageData(0, 0, W, H), d = im.data, seen = new Uint8Array(W * H), q = [];
+  for (const s of [0, W - 1, W * (H - 1), W * H - 1]) { if (seen[s]) continue; const [r, g, b] = [d[s * 4], d[s * 4 + 1], d[s * 4 + 2]]; seen[s] = 1; q.push(s); while (q.length) { const i = q.pop(), x = i % W; for (const n of [x ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) if (n >= 0 && n < W * H && !seen[n] && Math.hypot(d[n * 4] - r, d[n * 4 + 1] - g, d[n * 4 + 2] - b) < tol) { seen[n] = 1; q.push(n); } } }
+  for (let i = 0; i < seen.length; i++) if (seen[i]) d[i * 4 + 3] = 0; else { const x = i % W; if ((x && seen[i - 1]) || (x < W - 1 && seen[i + 1]) || seen[i - W] || seen[i + W]) d[i * 4 + 3] *= .55; }
+  c.putImageData(im, 0, 0); return cv;
+}
+function mkSticker(img, o) {
+  const k = 900 / Math.max(img.naturalWidth, img.naturalHeight), w = Math.max(1, Math.round(img.naturalWidth * k)), h = Math.max(1, Math.round(img.naturalHeight * k)); let a = mkCanvas(w, h); a.getContext('2d').drawImage(img, 0, 0, w, h);
+  if (o.tol) mkCut(a, o.tol);
+  if (o.mask !== 'none') { const s = Math.min(w, h), b = mkCanvas(s, s), c = b.getContext('2d'), sh = { circle: null, heart: { ...mkNew(), k: 'heart' }, star: { ...mkNew(), k: 'star', r: 22, d: 42 }, flower: { ...mkNew(), k: 'flower', n: 8, d: 24 } }[o.mask]; c.save(); if (sh) { c.scale(s / 420, s / 420); c.translate(-46, -46); c.clip(new Path2D(mkPath(sh))); c.setTransform(1, 0, 0, 1, 0, 0); } else { c.beginPath(); c.arc(s / 2, s / 2, s / 2, 0, 7); c.clip(); } c.drawImage(a, (s - w) / 2, (s - h) / 2); c.restore(); a = b; }
+  const p = o.out + 6, W = a.width + p * 2, H = a.height + p * 2, r = mkCanvas(W, H), x = r.getContext('2d');
+  if (o.out) { const m = mkCanvas(a.width, a.height), y = m.getContext('2d'); y.drawImage(a, 0, 0); y.globalCompositeOperation = 'source-in'; y.fillStyle = o.oc; y.fillRect(0, 0, m.width, m.height); for (let i = 0; i < 40; i++) { const t = i / 40 * Math.PI * 2; x.drawImage(m, p + Math.cos(t) * o.out, p + Math.sin(t) * o.out); } x.drawImage(m, p, p); }
+  x.drawImage(a, p, p); return r;
+}
+
+/* ---------- The window ---------- */
+function makeForm(mode) {
+  if (mode) MK.m = mode; const aiOK = RCK && !eea(); if (MK.m === 'ai' && !aiOK) MK.m = 'shape';
+  const last = document.activeElement, m = document.createElement('div'); m.className = 'modal mk'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Make an element');
+  let S = mkNew(), svg = '', aiQ = '', img = null, ph = { tol: 0, mask: 'none', out: 14, oc: '#ffffff' }, dr = { c: '#7c28b3', w: 26, k: 'pen', sym: 1 }, undo = [], note = ''; const pad = mkCanvas(1024, 1024), pc = pad.getContext('2d', { willReadFrequently: true });
+  const $m = q => m.querySelector(q), rng = (id, n, a, b, v) => `<label class="mr"><span>${n}</span><input type="range" id="${id}" min="${a}" max="${b}" value="${v}"></label>`, clr = (id, n, v) => `<label class="mc"><input type="color" id="${id}" value="${v}"><span>${n}</span></label>`;
+  const close = () => { MK.n++; MK.busy = false; m.remove(); last?.focus?.(); };
+  const side = () => {
+    const D = MKS[S.k];
+    if (MK.m === 'ai') return `<label class="ml" for="mkq">What should the AI draw?</label><textarea id="mkq" rows="3" maxlength="200" placeholder="A red apple with a leaf">${esc(aiQ)}</textarea><div class="chips">${['Kulayotgan quyosh', 'Rocket', 'Kosmonavt mushuk', 'Birthday cake', 'Samarqand gumbazi'].map(x => `<button type="button" class="chip" data-mq="${x}">${x}</button>`).join('')}</div><button type="button" class="btn pri full" data-mai ${MK.busy ? 'disabled' : ''}>${icon('sparkles')}${MK.busy ? 'Drawing…' : svg ? 'Draw again' : 'Draw it'}</button><p class="mn" role="status">${esc(note) || 'Write in Uzbek or English. The AI can make mistakes: draw again if it looks wrong.'}</p>`;
+    if (MK.m === 'shape') return `<div class="chips">${Object.entries(MKS).map(([k, v]) => `<button type="button" class="chip ${S.k === k ? 'on' : ''}" aria-pressed="${S.k === k}" data-ms="${k}">${v[0]}</button>`).join('')}</div>${D[1] ? rng('mkn', S.k === 'poly' ? 'Sides' : 'Points', 3, S.k === 'burst' || S.k === 'wave' ? 40 : 14, S.n) : ''}${D[2] ? rng('mkd', S.k === 'ring' ? 'Hole' : 'Depth', 4, 80, S.d) : ''}${['star', 'poly', 'burst'].includes(S.k) ? rng('mkr', 'Round corners', 0, 48, S.r) : ''}<div class="mcs">${clr('mk1', 'Colour 1', S.c1)}${clr('mk2', 'Colour 2', S.c2)}${clr('mk3', 'Border', S.sc)}</div>${rng('mkw', 'Border width', 0, 40, S.sw)}<div class="mt"><input type="text" id="mkt" maxlength="14" placeholder="Text inside" aria-label="Text inside" value="${esc(S.t)}">${clr('mk4', 'Text', S.tc)}</div><label class="mk1"><input type="checkbox" id="mks" ${S.sh ? 'checked' : ''}> Shadow</label><button type="button" class="btn out full" data-mrnd>${icon('dices')}Surprise me</button>`;
+    if (MK.m === 'draw') return `<div class="chips">${[['pen', 'Brush'], ['mark', 'Marker'], ['erase', 'Eraser']].map(([k, n]) => `<button type="button" class="chip ${dr.k === k ? 'on' : ''}" aria-pressed="${dr.k === k}" data-mt="${k}">${n}</button>`).join('')}</div>${rng('mkb', 'Size', 4, 120, dr.w)}<div class="mcs">${clr('mkc', 'Colour', dr.c)}</div><div class="g6 msw">${['#111827', '#ffffff', '#ef4444', '#f59e0b', '#22c55e', '#06b6d4', '#4983ff', '#7c28b3', '#910093', '#ec4899', '#8b5e3c', '#facc15'].map(c => `<button type="button" class="sw" data-mc="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}</div><label class="ml">Mirror</label><div class="chips">${[[1, 'Off'], [2, 'Left and right'], [4, '×4'], [6, '×6'], [8, '×8']].map(([k, n]) => `<button type="button" class="chip ${dr.sym === k ? 'on' : ''}" aria-pressed="${dr.sym === k}" data-mm="${k}">${n}</button>`).join('')}</div><div class="g2"><button type="button" class="btn out" data-mundo ${undo.length ? '' : 'disabled'}>${icon('undo-2')}Undo</button><button type="button" class="btn out" data-mclr>${icon('trash-2')}Clear</button></div>`;
+    return `<button type="button" class="btn pri full" data-mup>${icon('upload')}${img ? 'Choose another photo' : 'Choose a photo'}</button><input type="file" id="mkf" accept="image/*" hidden>${img ? `${rng('mpt', 'Remove background', 0, 140, ph.tol)}<label class="ml">Cut out</label><div class="chips">${[['none', 'As it is'], ['circle', 'Circle'], ['heart', 'Heart'], ['star', 'Star'], ['flower', 'Flower']].map(([k, n]) => `<button type="button" class="chip ${ph.mask === k ? 'on' : ''}" aria-pressed="${ph.mask === k}" data-mp="${k}">${n}</button>`).join('')}</div>${rng('mpo', 'Outline', 0, 50, ph.out)}<div class="mcs">${clr('mpc', 'Outline colour', ph.oc)}</div>` : '<p class="mn">The photo stays on this device. Removing the background works best when it is one even colour.</p>'}`;
+  };
+  const view = () => {
+    const v = $m('.mv'); v.classList.toggle('dr', MK.m === 'draw'); if (MK.m === 'draw') { if (v.firstChild !== pad) v.replaceChildren(pad); return; }
+    if (MK.m === 'photo' && img) { v.replaceChildren(mkSticker(img, ph)); return; }
+    const s = MK.m === 'shape' ? mkShape(S) : MK.m === 'ai' ? svg : ''; if (s) { const i = new Image(); i.alt = 'Preview'; i.src = mkSvgURL(s); v.replaceChildren(i); } else v.innerHTML = `<p>${icon(MK.m === 'ai' ? 'sparkles' : 'image-plus')}${MK.busy ? 'Drawing your element…' : 'Your element appears here'}</p>`;
+    v.classList.toggle('busy', MK.busy);
+  };
+  const paint = () => { m.querySelectorAll('[data-mode]').forEach(b => { const on = b.dataset.mode === MK.m; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); $m('.ms').innerHTML = side(); view(); };
+  m.innerHTML = `<form><div class="mh"><h2>Make an element</h2><button type="button" class="icb" data-x title="Close" aria-label="Close">${icon('x')}</button></div><div class="mtabs">${[...(aiOK ? [['ai', 'sparkles', 'AI']] : []), ['shape', 'shapes', 'Shape'], ['draw', 'brush', 'Draw'], ['photo', 'sticker', 'Photo sticker']].map(([k, i, n]) => `<button type="button" class="chip" data-mode="${k}">${icon(i)}${n}${k === 'ai' ? CROWN : ''}</button>`).join('')}</div><div class="mb"><div class="mv"></div><div class="ms"></div></div><div class="mf"><input type="text" id="mkname" maxlength="40" placeholder="Name" aria-label="Name of the element"><button class="btn pri">${icon('save')}Save</button></div></form>`;
+  document.body.append(m); paint(); $m('[data-x]').focus();
+  const ai = async () => {
+    aiQ = $m('#mkq').value.trim(); if (!aiQ) return $m('#mkq').focus(); if (unsafe(aiQ)) { note = 'This cannot be drawn here. Try another idea.'; return paint(); }
+    if (!needPrem()) return; if (!navigator.onLine) { note = 'You are offline. The other tabs still work.'; return paint(); }
+    if (!OA.on) return askConsent();
+    const n = ++MK.n; MK.busy = true; note = ''; svg = ''; paint();
+    try { const s = await mkAsk(aiQ); if (n !== MK.n) return; svg = s; if (!$m('#mkname').value) $m('#mkname').value = aiQ.slice(0, 40); }
+    catch (e) { if (n !== MK.n) return; note = /429|quota|exhaust|rate/i.test(e?.message || '') ? 'The AI has reached its limit for now. Try later, or use Shape and Draw.' : /refused|safety|blocked/i.test(e?.message || '') ? 'The AI cannot draw this. Try another idea.' : 'The AI did not answer. Try again.'; }
+    MK.busy = false; if (MK.m === 'ai') paint();
+  };
+  m.onpointerdown = e => { m._d = e.target === m; }; m.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') close(); if (e.key === 'Enter' && e.target.id === 'mkq' && !e.shiftKey) { e.preventDefault(); if (!MK.busy) ai(); } if (MK.m === 'draw' && (e.ctrlKey || e.metaKey) && e.code === 'KeyZ' && e.target.id !== 'mkname') { e.preventDefault(); back(); } };
+  const back = () => { const u = undo.pop(); if (u) { pc.putImageData(u, 0, 0); paint(); } };
+  m.onclick = e => {
+    const b = e.target.closest('button'), D = b?.dataset; if (!b) return;
+    if ('x' in D) return close();
+    if (D.mode) { MK.m = D.mode; return paint(); }
+    if (D.mq) { $m('#mkq').value = D.mq; if (!MK.busy) ai(); } else if ('mai' in D) ai();
+    else if (D.ms) { S.k = D.ms; if (MKS[S.k][1]) S.n = MKS[S.k][1]; if (MKS[S.k][2]) S.d = MKS[S.k][2]; paint(); }
+    else if ('mrnd' in D) { const r = (a, z) => a + Math.floor(Math.random() * (z - a + 1)), h = r(0, 359), c = (x, l) => hslHex(x % 360, 78, l), ks = Object.keys(MKS), k = ks[r(0, ks.length - 1)], big = k === 'burst' || k === 'wave'; S = { ...S, k, n: r(k === 'blob' ? 4 : 3, big ? 30 : 11), d: big ? r(6, 24) : r(20, 60), r: r(0, 40), c1: c(h, 60), c2: c(h + r(30, 120), 42), sw: r(0, 2) ? 0 : r(8, 24), sh: !r(0, 2), seed: r(1, 9999) }; paint(); }
+    else if (D.mt) { dr.k = D.mt; paint(); } else if (D.mc) { dr.c = D.mc; if (dr.k === 'erase') dr.k = 'pen'; paint(); } else if (D.mm) { dr.sym = +D.mm; paint(); }
+    else if ('mundo' in D) back(); else if ('mclr' in D) { undo.push(pc.getImageData(0, 0, 1024, 1024)); if (undo.length > 12) undo.shift(); pc.clearRect(0, 0, 1024, 1024); paint(); }
+    else if ('mup' in D) $m('#mkf').click(); else if (D.mp) { ph.mask = D.mp; paint(); }
+  };
+  let wt; m.oninput = e => {
+    const i = e.target.id, v = e.target.value; if (i === 'mkq') { aiQ = v; return; }
+    const K = { mkn: ['n', 1], mkd: ['d', 1], mkr: ['r', 1], mkw: ['sw', 1], mk1: ['c1'], mk2: ['c2'], mk3: ['sc'], mk4: ['tc'], mkt: ['t'] }[i]; if (K) { S[K[0]] = K[1] ? +v : v; if (i === 'mk3' && !S.sw) { S.sw = 14; $m('#mkw').value = 14; } return view(); }
+    if (i === 'mks') { S.sh = e.target.checked; return view(); } if (i === 'mkb') dr.w = +v; if (i === 'mkc') { dr.c = v; if (dr.k === 'erase') dr.k = 'pen'; }
+    if (i === 'mpt') ph.tol = +v; if (i === 'mpo') ph.out = +v; if (i === 'mpc') ph.oc = v; if (i.startsWith('mp')) { clearTimeout(wt); wt = setTimeout(view, 60); }
+  };
+  m.onchange = async e => { if (e.target.id !== 'mkf') return; const f = e.target.files[0]; if (!f) return; try { img = await loadImg(await readData(f)); if (!$m('#mkname').value) $m('#mkname').value = f.name.replace(/\.\w+$/, '').slice(0, 40); } catch (x) { fail(x); } paint(); };
+  /* Drawing, with mirrored copies of each stroke */
+  let p0 = null, pid = null; const pos = e => { const r = pad.getBoundingClientRect(), k = Math.min(r.width, r.height) / 1024; return [(e.clientX - r.x - r.width / 2) / k + 512, (e.clientY - r.y - r.height / 2) / k + 512]; };
+  const seg = (a, b) => { pc.save(); pc.lineCap = 'round'; pc.lineJoin = 'round'; pc.lineWidth = dr.w; pc.strokeStyle = dr.c; pc.globalAlpha = dr.k === 'mark' ? .28 : 1; if (dr.k === 'erase') pc.globalCompositeOperation = 'destination-out'; const n = dr.sym > 2 ? dr.sym : 1; for (let i = 0; i < n; i++) for (const fl of dr.sym > 1 ? [1, -1] : [1]) { pc.setTransform(1, 0, 0, 1, 512, 512); pc.rotate(i / n * Math.PI * 2); pc.scale(fl, 1); pc.beginPath(); pc.moveTo(a[0] - 512, a[1] - 512); pc.lineTo(b[0] - 512 + (a[0] === b[0] && a[1] === b[1] ? .01 : 0), b[1] - 512); pc.stroke(); } pc.restore(); };
+  pad.onpointerdown = e => { if (pid != null || e.button) return; e.preventDefault(); pid = e.pointerId; try { pad.setPointerCapture(pid); } catch { } undo.push(pc.getImageData(0, 0, 1024, 1024)); if (undo.length > 12) undo.shift(); p0 = pos(e); seg(p0, p0); };
+  pad.onpointermove = e => { if (e.pointerId !== pid) return; for (const c of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) { const p = pos(c); if (Math.hypot(p[0] - p0[0], p[1] - p0[1]) < 2) continue; seg(p0, p); p0 = p; } };
+  pad.onpointerup = pad.onpointercancel = e => { if (e.pointerId === pid) { pid = null; const u = $m('[data-mundo]'); if (u) u.disabled = false; } };
+  m.querySelector('form').onsubmit = async e => {
+    e.preventDefault(); const b = $m('.mf .btn'); b.disabled = true;
+    try {
+      let cv; if (MK.m === 'draw') cv = pad; else if (MK.m === 'photo') { if (!img) throw new Error('Choose a photo first'); cv = mkSticker(img, ph); } else { const s = MK.m === 'shape' ? mkShape(S) : svg; if (!s) throw new Error('Let the AI draw something first'); const i = await loadImg(mkSvgURL(s)); cv = mkCanvas(1024, 1024); cv.getContext('2d').drawImage(i, 0, 0, 1024, 1024); }
+      const id = await mkStore(cv, $m('#mkname').value || (MK.m === 'shape' ? MKS[S.k][0] : '')); close(); if (doc) { sel.clear(); mkAdd(id); } toast('Saved in My elements');
+    } catch (x) { toast(x.message || 'Could not save the element'); b.disabled = false; }
+  };
+  return m;
+}
+const hslHex = (h, s, l) => { s /= 100; l /= 100; const f = n => { const k = (n + h / 30) % 12, a = s * Math.min(l, 1 - l); return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }; return '#' + f(0) + f(8) + f(4); };
+function mkAdd(id) { const a = asset(id), k = Math.min(doc.w, doc.h) * .4 / Math.max(a.w, a.h); addEl({ t: 'image', src: id, w: a.w * k, h: a.h * k }); if (tab === 'mk' && !$('#panel').hidden) renderPanel(); else renderRail(); }
+/* What is selected on the page becomes one element */
+async function mkFromSel() {
+  const l = picked().filter(e => !e.hid && e.t !== 'audio'); if (!l.length) return toast('Select something on the page first');
+  try { const b = bounds(l), s = Math.min(4, Math.max(.2, 1024 / Math.max(b.w, b.h)), 4000 / Math.max(doc.w, doc.h)), f = await rasterize(doc, { ...page(), els: l }, s, 'image/png', true), i = await loadImg(URL.createObjectURL(new Blob([f.bytes], { type: 'image/png' }))), cv = mkCanvas(i.naturalWidth, i.naturalHeight); cv.getContext('2d').drawImage(i, 0, 0); URL.revokeObjectURL(i.src); await mkStore(cv, l.length === 1 ? elName(l[0]) : 'My element'); renderPanel(); toast('Saved in My elements'); }
+  catch (x) { fail(x); }
+}
+function mkHTML() {
+  const l = mkMine(), n = doc ? picked().length : 0, aiOK = RCK && !eea();
+  return `<h3>Make your own element</h3><div class="g2 mkw">${[...(aiOK ? [['ai', 'sparkles', 'AI draws it', 'Describe it in words']] : []), ['shape', 'shapes', 'Shape', 'Stars, badges, blobs'], ['draw', 'brush', 'Draw', 'By hand, with mirrors'], ['photo', 'sticker', 'Photo sticker', 'From your picture']].map(([k, i, a, b]) => `<button data-mk="${k}"><span>${icon(i)}</span><b>${a}</b><small>${b}</small>${k === 'ai' ? CROWN : ''}</button>`).join('')}</div>
+  <button class="btn out full" data-mksel ${n ? '' : 'disabled'}>${icon('group')}Save the selection as an element</button><p class="hint2">${n ? n + ' selected on the page' : 'Select things on the page to join them into one element'}</p>
+  <h3>My elements${l.length ? ` (${l.length})` : ''}</h3>${l.length ? `<div class="g2">${l.map(a => `<div class="up"><button class="tile" style="width:100%" data-mkadd="${esc(a.id)}" title="${esc(a.name)}" aria-label="${esc(a.name)}"><img loading="lazy" alt="" src="${a.url}"></button><button class="del" data-mkmore="${esc(a.id)}" title="Actions" aria-label="Actions for ${esc(a.name)}">${icon('ellipsis')}</button></div>`).join('')}</div>` : '<p class="empty">Nothing here yet. What you make is kept on this device.</p>'}`;
+}
+if (NET) {
+  const all = Object.entries(TABS), at = all.findIndex(([k]) => k === 'net') + 1; for (const [k] of all) delete TABS[k]; for (const [k, v] of [...all.slice(0, at), ['mk', ['hammer', 'Make']], ...all.slice(at)]) TABS[k] = v;
+  const base = renderPanel; renderPanel = function () { if (tab !== 'mk') return base(); const P = $('#panel'), top = shownTab === 'mk' ? P.scrollTop : 0; if (P._pg) P.removeEventListener('scroll', P._pg); P.innerHTML = mkHTML(); shownTab = 'mk'; P.scrollTop = top; };
+  $('#panel').addEventListener('click', e => {
+    const b = e.target.closest('button'), D = b?.dataset; if (!b || tab !== 'mk') return; e.stopImmediatePropagation();
+    if (D.mk) makeForm(D.mk); else if ('mksel' in D) mkFromSel(); else if (D.mkadd) { sel.clear(); mkAdd(D.mkadd); }
+    else if (D.mkmore) { const a = ASSETS[D.mkmore], put = () => { const { url, vurl, aurl, ...r } = a; return DB.put('assets', r).catch(fail); }; menu(b, [['pencil', 'Rename', () => nameForm(a.name, n => { a.name = n; put(); renderPanel(); })], ['download', 'Download PNG', () => saveAs(dataToBlob(a.data), a.name.replace(/[\\/:*?"<>|]+/g, ' ').trim() + '.png')], ['trash-2', 'Delete', async () => {
+      if (docs.some(d => d.pages.some(p => p.els.some(q => q.src === a.id)))) return toast('This element is used in a project. Remove it there first.');
+      delete ASSETS[a.id]; await DB.del('assets', a.id).catch(fail); renderPanel(); toast('Element deleted', 'Undo', () => { ASSETS[a.id] = a; put(); if (doc) renderPanel(); }); }]]); }
+  }, true);
+  const rf = refresh; refresh = function () { const r = rf.apply(this, arguments); const b = tab === 'mk' && $('[data-mksel]'); if (b) { const n = picked().length; b.disabled = !n; b.nextElementSibling.textContent = n ? n + ' selected on the page' : 'Select things on the page to join them into one element'; } return r; };
+  if (doc) renderRail();
+}
+
 /* Only in Bahinza Studio online: shortcuts on the home page and the opening picture */
 {
   const go = k => { if (k === 'tpl') return $('#ht').previousElementSibling.previousElementSibling.scrollIntoView({ behavior: 'smooth' }); create({ n: 'Untitled design', w: 1080, h: 1080, dpi: 96, pages: [] }); openTab(k); if (k === 'ai' && !OA.on && RCK && !eea()) askConsent(); };
   const put = () => {
     const s = $('#home .start'); if (!s || $('.onq')) return;
     const w = $('.logo small svg'); if (w) w.outerHTML = icon('globe');
-    s.insertAdjacentHTML('beforebegin', `<div class="onq">${[['net', 'globe', 'Online elements', '1,000,000+ icons, drawings and photos'], ['ai', 'sparkles', 'Ask the AI', 'Talk about anything, or get a design'], ['tpl', 'layout-template', 'Templates', TEMPLATES.length.toLocaleString('en') + ' ready designs']].map(([k, i, n, d]) => `<button data-onq="${k}"><span>${icon(i)}</span><span><b>${n}</b><small>${d}</small></span></button>`).join('')}</div>`);
+    s.insertAdjacentHTML('beforebegin', `<div class="onq">${[['net', 'globe', 'Online elements', '5,000,000+ icons, drawings and photos'], ['ai', 'sparkles', 'Ask the AI', 'Talk about anything, or get a design'], ['mk', 'hammer', 'Make elements', 'With AI, by hand or from a photo'], ['tpl', 'layout-template', 'Templates', TEMPLATES.length.toLocaleString('en') + ' ready designs']].map(([k, i, n, d]) => `<button data-onq="${k}"><span>${icon(i)}</span><span><b>${n}</b><small>${d}</small></span></button>`).join('')}</div>`);
   };
   const h0 = aiHTML; aiHTML = function () { let h = h0(); if (!OA.on && RCK && !eea()) h = h.replace('btn out" data-oai', 'btn pri" data-oai').replace('Online AI: off', 'Turn on online AI').replace('I work without internet.', 'Turn on online AI above to talk about any subject.'); return h; };
   new MutationObserver(put).observe($('#home'), { childList: true }); put();
