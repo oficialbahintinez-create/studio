@@ -70,7 +70,7 @@ footer{background:var(--pale);font-size:15px;color:var(--mut)}footer>div{padding
   <section class="w sec"><div class="facts">
     <div><b>3 167</b><span>tayyor shablon</span></div><div><b>1 000 000+</b><span>element onlayn ilovada, 145 000 tasi internetsiz ham</span></div><div><b>PNG, PDF, MP4</b><span>va yana 6 xil fayl</span></div><div><b>0 so‘m</b><span>hisob ochish ham kerak emas</span></div>
   </div></section>
-  <section class="w sec on" id="online"><div class="onl"><img src="img/online-512.png" width="512" height="512" alt="Bahinza online belgisi"><div><h2>Yangi: Bahinza Studio online</h2><p>Alohida ilova. 1 000 000+ onlayn element va deyarli har qanday mavzuda gaplashadigan AI, o‘zbekcha ham. Internet kerak.</p><div class="btns"><a class="b" href="online/">Brauzerda ochish<small>iPhone, Android va kompyuter</small></a><a class="b o" href="bahinza-studio-online.apk" download>Android uchun yuklab olish<small>APK, 10 MB, Android 8 va yangisi</small></a></div></div></div></section>
+  <section class="w sec on" id="online"><div class="onl"><img src="img/online-512.png" width="512" height="512" alt="Bahinza online belgisi"><div><h2>Yangi: Bahinza Studio online</h2><p>Alohida ilova. 1 000 000+ onlayn element va deyarli har qanday mavzuda gaplashadigan AI, o‘zbekcha ham. Internet kerak.</p><div class="btns" id="onb"><a class="b" data-os="android" href="bahinza-studio-online.apk" download>Android uchun yuklab olish<small>APK, 10 MB, Android 8 va yangisi</small></a><a class="b o" data-os="ios" href="online/?ornatish">iPhone’ga o‘rnatish<small>Safari orqali, 3 qadam</small></a><a class="b o" data-os="win" href="bahinza-studio-online-windows.zip" download>Windows uchun yuklab olish<small>ZIP, Edge yoki Chrome bilan</small></a><a class="b o" href="online/">Brauzerda ochish<small>O‘rnatmasdan</small></a></div></div></div></section>
   <section class="w sec tp"><h2>Shablonlardan bir nechtasi</h2><div class="wall"><div><img src="img/t3.webp" alt="Konsert plakati" loading="lazy"><img src="img/t8.webp" alt="Novvoyxona posti" loading="lazy"></div><div><img src="img/t2.webp" alt="Yoga darsi storisi" loading="lazy"><img src="img/t5.webp" alt="O‘yin turniri muqovasi" loading="lazy"></div><div><img src="img/t7.webp" alt="To‘y taklifnomasi" loading="lazy"><img src="img/t1.webp" alt="Qahvaxona posti" loading="lazy"></div><div><img src="img/t4.webp" alt="Samarqand sayohati posti" loading="lazy"><img src="img/t6.webp" alt="Futbol o‘yini posti" loading="lazy"></div></div></section>
   <section class="w sec"><div class="two">
     <div class="ph2"><img src="img/telefon-ai.webp" width="760" height="1600" alt="AI yordamchi qahvaxona uchun olti xil dizayn taklif qilmoqda" loading="lazy"></div>
@@ -79,7 +79,7 @@ footer{background:var(--pale);font-size:15px;color:var(--mut)}footer>div{padding
   </div></section>
   <section class="w sec in" id="ornatish"><h2>Qanday o‘rnatiladi</h2><div class="cols">
     <div><h3>Android</h3><ol><li><b>bahinza-studio.apk</b> faylini yuklab oling va oching.</li><li>Telefon ruxsat so‘rasa, <b>Sozlamalar</b> ni bosib, shu brauzerga ilova o‘rnatishga ruxsat bering.</li><li><b>O‘rnatish</b> ni bosing. Belgi ekranda paydo bo‘ladi.</li></ol><a class="b" href="bahinza-studio.apk" download>APK yuklab olish</a></div>
-    <div><h3>iPhone va iPad</h3><ol><li>Quyidagi tugmani <b>Safari</b> da oching. Birinchi marta 12 MB yuklanadi.</li><li>Ulashish belgisini, keyin <b>Bosh ekranga qo‘shish</b> ni bosing.</li><li>Shundan keyin ilova belgidan ochiladi.</li></ol><a class="b o" href="ilova/">Safari’da ochish</a></div>
+    <div><h3>iPhone va iPad</h3><ol><li>Quyidagi tugmani <b>Safari</b> da oching. Birinchi marta 12 MB yuklanadi.</li><li>Ulashish belgisini, keyin <b>Add to Home Screen</b> (На экран «Домой») ni bosing.</li><li>Shundan keyin ilova belgidan ochiladi.</li></ol><a class="b o" href="ilova/">Safari’da ochish</a></div>
     <div><h3>Windows</h3><ol><li>ZIP faylni yuklab oling va <b>papkaga chiqaring</b>.</li><li><b>Bahinza Studio.bat</b> ni ikki marta bosing.</li><li>Ilova Edge yoki Chrome orqali alohida oynada ochiladi.</li></ol><a class="b o" href="bahinza-studio-windows.zip" download>ZIP yuklab olish</a></div>
   </div></section>
   <section class="w sec"><div class="faq"><h2>Savollar</h2>
@@ -94,8 +94,8 @@ footer{background:var(--pale);font-size:15px;color:var(--mut)}footer>div{padding
 <footer class="w"><div><span>Bahinza Studio 3.0</span><a href="#ornatish">O‘rnatish yo‘riqnomasi</a></div></footer>
 <script>
 { // qurilmaga mos tugma birinchi va asosiy bo'ladi
-  const u = navigator.userAgent, os = /Android/i.test(u) ? 'android' : /iPhone|iPad|iPod/i.test(u) || /Mac/.test(u) && navigator.maxTouchPoints > 1 ? 'ios' : /Windows/i.test(u) ? 'win' : 'android', box = document.getElementById('btns');
-  const me = box.querySelector(`[data-os=${os}]`); for (const a of box.children) a.classList.toggle('o', a !== me); box.prepend(me);
+  const u = navigator.userAgent, os = /Android/i.test(u) ? 'android' : /iPhone|iPad|iPod/i.test(u) || /Mac/.test(u) && navigator.maxTouchPoints > 1 ? 'ios' : /Windows/i.test(u) ? 'win' : 'android', go = box => { const me = box.querySelector(`[data-os=${os}]`); for (const a of box.children) a.classList.toggle('o', a !== me); box.prepend(me); };
+  go(document.getElementById('btns')); go(document.getElementById('onb'));
 }
 </script>
 </body>

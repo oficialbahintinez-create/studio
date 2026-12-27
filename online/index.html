@@ -205,6 +205,9 @@ html.app{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-s
 #splash img{width:min(72vmin,380px);height:auto}#splash.off{opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#splash{transition:none}}
 @media(max-width:820px){.onq{gap:8px}.onq button{flex-direction:column;align-items:flex-start;gap:9px;padding:12px}.onq b{font-size:14px}.onq small{display:none}}
+.insb{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:10px 14px;border-radius:16px;border:1px solid var(--line);background:var(--pan);color:var(--ink)}.insb img{border-radius:10px;flex:none}.insb>span{flex:1;min-width:0}.insb b,.insb small{display:block}.insb small{color:var(--mut);font-size:13px}
+.inst form{text-align:center;width:400px}.inst form>img{border-radius:18px;margin:0 auto 12px;display:block}.inst h2{margin:0 0 14px}.inst ol{list-style:none;margin:0;padding:0;text-align:left}.inst li{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.inst li>span{flex:none;width:46px;height:46px;border-radius:13px;background:var(--gr);color:#fff;display:grid;place-items:center;font-size:22px}.inst li svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.inst li div b,.inst li div small{display:block}.inst li small{color:var(--mut);font-size:13.5px;line-height:1.4}.inst p{font-size:13.5px;color:var(--mut);text-align:left;margin:10px 0 0}.inst .act{justify-content:center}
 </style>
 </head>
 <body>
@@ -4195,6 +4198,31 @@ if (NET) {
   $('#home').addEventListener('click', e => { const b = e.target.closest('[data-onq]'); if (b) { e.stopImmediatePropagation(); go(b.dataset.onq); } }, true);
   const sp = $('#splash'), end = () => { if (sp.classList.contains('off')) return; sp.classList.add('off'); setTimeout(() => sp.remove(), 400); };
   const t0 = performance.now(), w = setInterval(() => { if ($('#home .start') && performance.now() - t0 > 350) { clearInterval(w); end(); } }, 60); setTimeout(() => { clearInterval(w); end(); }, 6000);
+}
+/* Installing the web copy: Chrome and Edge have their own install window, an iPhone needs three taps in Safari */
+if (!APP && !matchMedia('(display-mode: standalone)').matches && !navigator.standalone) {
+  const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1), DROID = /Android/.test(navigator.userAgent);
+  let ev = null, off = false; try { off = localStorage.getItem('naqsh-noinst') === '1'; } catch { }
+  const share = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/></svg>', plus = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+  const step = (i, a, b) => `<li><span>${i}</span><div><b>${a}</b><small>${b}</small></div></li>`;
+  const how = () => {
+    document.querySelector('.modal.inst')?.remove(); const d = document.createElement('div'); d.className = 'modal inst'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Install');
+    d.innerHTML = `<form><img src="icon-192.png" width="72" height="72" alt=""><h2>${IOS ? "iPhone'ga o‘rnatish" : 'Ilovani o‘rnatish'}</h2><ol>${IOS
+      ? step(share, 'Ulashish belgisini bosing', 'Safari’da ekran pastida yoki ⋯ ichida (Share, Поделиться)') + step(plus, 'Add to Home Screen ni tanlang', 'Ruschada: На экран «Домой». Ko‘rinmasa, ro‘yxatni pastga suring') + step('<b>B</b>', 'Add (Добавить) ni bosing', 'Bahinza online belgisi ekranda paydo bo‘ladi')
+      : ev ? step(plus, 'O‘rnatish tugmasini bosing', 'Brauzer so‘raganda yana bir marta tasdiqlang') + step('<b>B</b>', 'Tayyor', 'Ilova o‘z belgisidan alohida oynada ochiladi')
+        : step(plus, DROID ? 'Brauzer menyusini (⋮) oching' : 'Chrome yoki Edge’da oching', DROID ? '“Install app” yoki “Bosh ekranga qo‘shish” ni tanlang' : 'Manzil qatorining o‘ng tomonidagi o‘rnatish belgisini bosing') + step('<b>B</b>', 'O‘rnatish ni tasdiqlang', 'Ilova o‘z belgisidan alohida oynada ochiladi')}</ol>${IOS ? '<p>Telegram yoki Instagram ichida ochilgan bo‘lsa, avval linkni nusxalab, Safari’da oching.</p>' : ''}<div class="act"><button type="button" class="btn" data-x>Yopish</button>${IOS ? '<button type="button" class="btn pri" data-cp>Linkni nusxalash</button>' : ev ? '<button type="button" class="btn pri" data-go>O‘rnatish</button>' : ''}</div></form>`;
+    d.onclick = async e => { if (e.target === d || e.target.closest('[data-x]')) d.remove(); else if (e.target.closest('[data-go]') && ev) { d.remove(); const v = ev; ev = null; v.prompt(); bar(); } else if (e.target.closest('[data-cp]')) { try { await navigator.clipboard.writeText(location.origin + location.pathname); toast('Link nusxalandi'); } catch { toast(location.origin + location.pathname); } } };
+    d.onkeydown = e => { if (e.key === 'Escape') { e.stopPropagation(); d.remove(); } }; document.body.append(d); d.querySelector('.act .btn:last-child').focus();
+  };
+  const bar = () => {
+    const q = $('.onq'), b = $('.insb'); if (off || !(ev || IOS)) return b?.remove(); if (!q || b) return;
+    q.insertAdjacentHTML('afterend', `<div class="insb"><img src="icon-192.png" width="40" height="40" alt=""><span><b>Install the app</b><small>Opens from its own icon</small></span><button class="btn pri" data-ins>Install</button><button class="icb" data-insx title="Close" aria-label="Close">${icon('x')}</button></div>`);
+  };
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ev = e; bar(); const m = document.querySelector('.modal.inst'); if (m) how(); });
+  addEventListener('appinstalled', () => { ev = null; bar(); document.querySelector('.modal.inst')?.remove(); });
+  new MutationObserver(bar).observe($('#home'), { childList: true }); bar();
+  $('#home').addEventListener('click', e => { if (e.target.closest('[data-ins]')) { e.stopImmediatePropagation(); how(); } else if (e.target.closest('[data-insx]')) { e.stopImmediatePropagation(); off = true; try { localStorage.setItem('naqsh-noinst', '1'); } catch { } bar(); } }, true);
+  if (/[?&]ornatish\b/.test(location.search)) { history.replaceState(null, '', location.pathname); how(); } // from the install buttons of the download page
 }
 </script>
 </body>
