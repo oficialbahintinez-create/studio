@@ -245,6 +245,8 @@ html.app{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-s
 .pbar{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:10px;margin-bottom:14px}.pbar input,.pbar select,#pbody>input{height:46px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--pan);color:var(--ink);font-size:16px;width:100%}#pbody>input{margin-bottom:14px}.pn{margin:0 0 14px;color:var(--mut)}#prem .g4{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}#prem .g2{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}#prem .row{max-width:320px}
 @media(max-width:820px){.phero{padding:max(14px,env(safe-area-inset-top)) 16px 16px;gap:12px}.phero h1{font-size:23px}.phero .pseg{width:100%}.pbar{grid-template-columns:minmax(0,1fr) 130px}#prem .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#prem .chip{flex:none}#prem .g4{grid-template-columns:repeat(4,1fr)}#prem .g2{grid-template-columns:1fr 1fr}}
 #panel .pseg svg{display:none}@media(max-width:820px){.phero h1{font-size:20px;gap:8px}.phero h1 svg{width:22px;height:22px}.phero>div:nth-child(2){min-width:0}}
+.pel section{margin-bottom:22px}.pel h3{margin:0 0 10px;font-size:16px}.pel h3 span{color:var(--mut);font-weight:500;font-size:13px;margin-left:4px}.pend{text-align:center;padding:4px 0 24px}#prem .pel .g2 .tile{aspect-ratio:4/3}.pel section{content-visibility:auto;contain-intrinsic-size:auto 300px}
+[data-theme=dark] :is(#ol,.pel) .tile{background:#e6e9f5}[data-theme=dark] :is(#ol,.pel) .tile:hover{background:#ffffff}
 </style>
 </head>
 <body>
@@ -4510,15 +4512,48 @@ const needPrem = () => hasPrem() || (premForm(), false);
 }
 
 /* The Premium section: its templates and its elements in one place, on the home page and as a tab in the editor */
-const PV = { t: 'tpl', c: 'All', f: '', q: '' };
+const PV = { t: 'tpl', c: 'All', f: '', q: '', k: 'all', eq: '' };
 const premAll = (() => { let l; return () => l ||= TEMPLATES.map((t, i) => [t, i, (t.n + ' ' + t.c + ' ' + (t.kw || '')).toLowerCase()]).filter(x => x[0].pr); })();
 const premList = () => { const w = PV.q.trim().toLowerCase().split(/\s+/); return premAll().filter(([t, , s]) => (PV.c === 'All' || t.c === PV.c) && (!PV.f || t.z === PV.f) && w.every(x => s.includes(x))); };
 const premCats = () => ['All', ...new Set(premAll().map(x => x[0].c))].sort((a, b) => (b === 'All') - (a === 'All') || (b === 'Studio picks') - (a === 'Studio picks') || a.localeCompare(b));
 const premFmts = () => { const h = new Set(premAll().map(x => x[0].z)); return SIZES.filter(s => h.has(s.k)); };
 const premSeg = () => `<div class="pseg" role="group" aria-label="Premium">${[['tpl', 'layout-template', 'Templates', '10,000+'], ['els', 'shapes', 'Elements', '3,500,000+']].map(([k, i, n, c]) => `<button data-pseg="${k}" class="${PV.t === k ? 'on' : ''}" aria-pressed="${PV.t === k}">${icon(i)}<span>${n}<small>${c}</small></span></button>`).join('')}</div>`;
 /* The online library shows either its free part or its Premium part */
-function premNetOn(v) { if (!!ON.pr === v) return; ON.pr = v; ON.items = []; ON.more = null; runOnline(); }
-function premSearch(root) { let t; const q = root.querySelector('#oq'); q.oninput = e => { ON.q = e.target.value.trim(); clearTimeout(t); t = setTimeout(runOnline, ON.k === 'ico' ? 450 : 800); }; const c = root.querySelector('#oc'); if (c) c.onchange = e => { ON.c = e.target.value; drawOnline(); }; }
+function premNetOn(v) { if (!!ON.pr === v) return; ON.pr = v; ON.n++; ON.busy = false; ON.err = ''; ON.items = []; ON.more = null; PE.key = null; if (!v) runOnline(); }
+/* Premium elements are on show at once, subject after subject; more come while the page is scrolled. A search uses the same list */
+const PE = { key: null, jobs: [], secs: [], n: 0, wm: 0, ic: 0, fail: 0, rest: 0, err: '', eye: null }, PKN = { ico: 'Icons', dra: 'Drawings', pho: 'Photos' };
+const PWORDS = 'flower car mountain food house cat star music tree heart bird coffee sun plane book fish camera ship cake butterfly city horse fruit guitar moon train bread dog bicycle rose computer castle football leaf elephant phone bridge pizza rocket sea gift lion clock tractor umbrella bee globe piano mushroom crown forest bus chess lighthouse apple owl snow key tiger lamp boat cheese desert rainbow turtle map chair waterfall tea penguin medal garden truck carrot shell microscope drum tent fox sunflower robot balloon hat window violin fire frog candle ball bag anchor feather pencil'.split(' ');
+const premElsHTML = () => `<input type="search" id="oq" placeholder="Search 3,500,000+ Premium elements" aria-label="Search Premium elements" maxlength="80" value="${esc(PV.eq)}"><div class="chips">${[['all', 'All'], ...Object.entries(PKN)].map(([k, n]) => `<button class="chip ${PV.k === k ? 'on' : ''}" data-netk="${k}" aria-pressed="${PV.k === k}">${n}</button>`).join('')}</div>${PV.k === 'all' || PV.k === 'ico' ? `<div class="row"><label for="oc">Icon colour</label><input type="color" id="oc" value="${esc(ON.c)}"></div>` : ''}<div id="pe" class="pel"></div><div id="pend" class="pend" role="status"></div>`;
+const premSec = s => `<section><h3>${esc(s.w[0].toUpperCase() + s.w.slice(1))} <span>${PKN[s.k]}</span></h3><div class="${s.k === 'ico' ? 'g4' : 'g2'}">${s.l.map(i => onTile(ON.items[i], i)).join('')}</div></section>`;
+function premEnd() { const e = $('#pend'); if (e) e.innerHTML = PE.err ? `<p class="empty">${esc(PE.err)}</p>${PE.stop ? '' : '<button class="btn out" data-netm>Try again</button>'}` : PE.jobs.length + PE.wm + PE.ic ? `<p class="empty">${PE.rest > Date.now() ? 'The picture library is busy. Trying again…' : 'Loading more…'}</p>` : PE.secs.length ? '<p class="empty">That is everything for this search.</p>' : '<p class="empty">Nothing found. Try another word or another type.</p>'; }
+function premEls(root) {
+  const key = PV.k + '|' + PV.eq;
+  if (PE.key !== key) {
+    PE.key = key; PE.n++; PE.wm = PE.ic = PE.fail = PE.rest = 0; PE.err = ''; PE.stop = false; PE.secs = []; ON.n++; ON.items = []; const ks = PV.k === 'all' ? ['ico', 'pho', 'dra'] : [PV.k], q = (langOf(PV.eq) === 'uz' ? toEnglish(PV.eq) : PV.eq).replace(/["\\]|\w+:|(^|\s)[-!~]+/g, ' ').replace(/\s+/g, ' ').trim();
+    PE.have = new Set(); PE.jobs = (q ? [q] : PWORDS).flatMap(w => ks.map(k => ({ w, k, at: 0 }))); if (unsafe(PV.eq) || unsafe(q)) { PE.jobs = []; PE.stop = true; PE.err = 'This search is not available. Try another word.'; }
+  }
+  $('#pe').innerHTML = PE.secs.map(premSec).join(''); premEnd();
+  PE.eye?.disconnect(); PE.eye = new IntersectionObserver(l => { PE.near = l.at(-1).isIntersecting; if (PE.near) premMore(); }, { root, rootMargin: '900px' }); PE.eye.observe($('#pend'));
+}
+/* Icons and pictures come from different libraries, so a slow answer of one never holds up the other */
+async function premJob(j, n) {
+  const wm = j.k !== 'ico'; PE[wm ? 'wm' : 'ic']++; let r = null;
+  try { if (!wm) r = await findOnline(j.w, 'ico', j.at); else { const key = ['wm', j.k, j.at, j.w].join('|'); r = OCACHE.get(key); if (!r) { r = await findWM(j.w, j.k, j.at); if (OCACHE.size > 60) OCACHE.delete(OCACHE.keys().next().value); OCACHE.set(key, r); } } } catch { }
+  if (n !== PE.n) return; PE[wm ? 'wm' : 'ic']--;
+  if (!r) { if (wm) PE.rest = Date.now() + 4000; if ((j.bad = (j.bad || 0) + 1) < 4) PE.jobs.unshift(j); if (++PE.fail > 4) PE.err = 'The online library did not answer. Try again in a moment.'; }
+  else {
+    PE.fail = 0; if (r.more) PE.jobs.push({ w: j.w, k: j.k, at: r.more }); const l = r.items.filter(x => premNet(x) && !PE.have.has(x.id)).map(x => { PE.have.add(x.id); return ON.items.push(x) - 1; });
+    if (l.length) { const s = { w: j.w, k: j.k, l }; PE.secs.push(s); $('#pe')?.insertAdjacentHTML('beforeend', premSec(s)); }
+  }
+  premEnd(); const e = $('#pend'); if (e && PE.eye) { PE.eye.unobserve(e); PE.eye.observe(e); } // looks again whether the end is still near
+}
+function premMore() {
+  if (PE.err || !$('#pe')) return; const n = PE.n;
+  if (!navigator.onLine) { PE.err = 'You are offline. Premium elements need the internet.'; return premEnd(); }
+  const wait = PE.rest - Date.now(); for (let i = 0; i < PE.jobs.length && PE.wm + PE.ic < 4;) { const j = PE.jobs[i]; if (j.k === 'ico' ? PE.ic < 2 : PE.wm < 2 && wait <= 0) { PE.jobs.splice(i, 1); premJob(j, n); } else i++; }
+  if (wait > 0 && !PE.t) PE.t = setTimeout(() => { PE.t = 0; if (PE.near) premMore(); }, wait + 50);
+}
+function premSearch(root, scr) { let t; const q = root.querySelector('#oq'); q.oninput = e => { PV.eq = e.target.value.trim(); clearTimeout(t); t = setTimeout(() => premEls(scr), 600); }; const c = root.querySelector('#oc'); if (c) c.onchange = e => { ON.c = e.target.value; $('#pe').innerHTML = PE.secs.map(premSec).join(''); }; premEls(scr); }
 function premCard(l, j, home) { const [t, i] = l[j], d = tplDoc(t); return home ? `<div class="card"><button class="pv" data-tpl="${i}" aria-label="${esc(t.n)}">${t.pr ? CROWN : ""}${preview(d)}</button><div class="nm"><b>${esc(t.n)}</b></div><small>${fmtOf(t.z)?.n || ''}${d.pages.length > 1 ? ' · ' + d.pages.length + ' pages' : ''}</small></div>` : `<button class="tpl" data-tpl="${i}">${CROWN}${preview(d)}${esc(t.n)}</button>`; }
 function premHome() {
   const H = $('#home'); if (H._pg) H.removeEventListener('scroll', H._pg); $('#panel').innerHTML = ''; shownTab = '';
@@ -4527,7 +4562,7 @@ function premHome() {
 }
 function premBody() {
   const b = $('#pbody'), H = $('#home'); if (!b) return; document.querySelectorAll('#prem [data-pseg]').forEach(x => { x.classList.toggle('on', x.dataset.pseg === PV.t); x.setAttribute('aria-pressed', x.dataset.pseg === PV.t); }); if (H._pg) H.removeEventListener('scroll', H._pg);
-  if (PV.t === 'els') { premNetOn(true); b.innerHTML = onlineHTML(); drawOnline(); return premSearch(b); }
+  if (PV.t === 'els') { premNetOn(true); b.innerHTML = premElsHTML(); return premSearch(b, H); }
   b.innerHTML = `<div class="pbar"><input type="search" id="pq" placeholder="Search 10,000+ Premium templates" aria-label="Search Premium templates" value="${esc(PV.q)}"><select id="pf" aria-label="Format"><option value="">All formats</option>${premFmts().map(s => `<option value="${s.k}" ${s.k === PV.f ? 'selected' : ''}>${s.n}</option>`).join('')}</select></div><div class="chips">${premCats().map(c => `<button class="chip ${c === PV.c ? 'on' : ''}" data-pcat="${esc(c)}">${esc(c)}</button>`).join('')}</div><p class="pn" id="pn"></p><div class="cards" id="pl"></div>`;
   const f = () => { const l = premList(); $('#pn').textContent = l.length.toLocaleString('en') + ' templates'; $('#pl').innerHTML = ''; pager($('#pl'), H, l.length, j => premCard(l, j, true), 8); if (!l.length) $('#pl').innerHTML = '<p class="empty">No template found.</p>'; };
   f(); let t; $('#pq').oninput = e => { PV.q = e.target.value; clearTimeout(t); t = setTimeout(f, 180); }; $('#pf').onchange = e => { PV.f = e.target.value; f(); };
@@ -4535,19 +4570,19 @@ function premBody() {
 if (NET) {
   const rest = Object.entries(TABS).slice(3); for (const [k] of rest) delete TABS[k]; TABS.prem = ['crown', 'Premium']; for (const [k, v] of rest) TABS[k] = v;
   const base = renderPanel; renderPanel = function () {
-    if (tab === 'net') premNetOn(false); if (tab !== 'prem') return base();
+    if ($('#prem')) $('#home').innerHTML = ''; if (tab === 'net') premNetOn(false); if (tab !== 'prem') return base();
     const P = $('#panel'), top = shownTab === 'prem' ? P.scrollTop : 0, keep = document.activeElement?.id; if (P._pg) P.removeEventListener('scroll', P._pg); shownTab = 'prem';
-    if (PV.t === 'els') { premNetOn(true); P.innerHTML = premSeg() + onlineHTML(); drawOnline(); premSearch(P); P.scrollTop = top; if (keep === 'oq') $('#oq').focus(); return; }
+    if (PV.t === 'els') { premNetOn(true); P.innerHTML = premSeg() + premElsHTML(); premSearch(P, P); P.scrollTop = top; if (keep === 'oq') $('#oq').focus(); return; }
     P.innerHTML = premSeg() + `<input type="search" id="pq" placeholder="Search Premium templates" aria-label="Search Premium templates" value="${esc(PV.q)}"><div class="row"><select id="pf" aria-label="Format" style="flex:1"><option value="">All formats</option>${premFmts().map(s => `<option value="${s.k}" ${s.k === PV.f ? 'selected' : ''}>${s.n}</option>`).join('')}</select><select id="pk" aria-label="Topic" style="flex:1">${premCats().map(c => `<option value="${esc(c)}" ${c === PV.c ? 'selected' : ''}>${c === 'All' ? 'All topics' : esc(c)}</option>`).join('')}</select></div><div class="g2" id="pl"></div>`;
     const f = () => { const r = doc.w / doc.h, rk = t => { const s = fmtOf(t.z); return Math.round(Math.abs(Math.log(s.w / s.h / r)) * 10); }, l = premList().map(x => [...x, rk(x[0])]).sort((a, b) => a[3] - b[3]); $('#pl').innerHTML = ''; pager($('#pl'), P, l.length, j => premCard(l, j), 8); if (!l.length) $('#pl').innerHTML = '<p class="empty">No template found.</p>'; };
     f(); P.scrollTop = top; let t; $('#pq').oninput = e => { PV.q = e.target.value; clearTimeout(t); t = setTimeout(() => { P.scrollTop = 0; f(); }, 180); }; $('#pf').onchange = e => { PV.f = e.target.value; f(); }; $('#pk').onchange = e => { PV.c = e.target.value; f(); };
   };
   const act = home => e => {
     const b = e.target.closest('button'), D = b?.dataset; if (!b || (home ? !$('#prem') : tab !== 'prem')) return; const again = () => home ? premBody() : renderPanel(), has = k => k in D;
-    if (!['pback', 'pseg', 'pcat', 'net', 'netk', 'netq', 'netm'].some(has)) return; e.stopImmediatePropagation();
+    if (!['pback', 'pseg', 'pcat', 'net', 'netk', 'netm'].some(has)) return; e.stopImmediatePropagation();
     if (has('pback')) return renderHome(); if (D.pseg) { PV.t = D.pseg; return again(); }
     if (D.pcat) { PV.c = D.pcat; return premBody(); }
-    if (D.netk) { ON.k = D.netk; again(); return runOnline(); } if (D.netq) { ON.q = D.netq; again(); return runOnline(); } if (has('netm')) return runOnline(!!ON.items.length);
+    if (D.netk) { PV.k = D.netk; return again(); } if (has('netm')) { PE.err = ''; PE.fail = PE.rest = 0; premEnd(); return premMore(); }
     const x = ON.items[D.net]; if (!x) return; if (home) { create({ n: 'Untitled design', w: 1080, h: 1080, dpi: 96, pages: [] }); openTab('prem'); addOnline(x); } else addOnline(x, b);
   };
   $('#home').addEventListener('click', act(true), true); $('#panel').addEventListener('click', act(false), true); if (doc) renderRail();
