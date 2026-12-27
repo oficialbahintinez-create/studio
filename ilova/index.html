@@ -4003,6 +4003,117 @@ if (APP) {
   new MutationObserver(bars).observe(document.documentElement, { attributes: true }); new MutationObserver(bars).observe($('#ed'), { attributes: true }); bars();
   document.addEventListener('visibilitychange', () => { if (document.hidden) { hearA?.pause(); if (doc && dirty) save(); } });
 }
+
+/* Online library: free icons (Iconify) and public-domain pictures (Wikimedia Commons).
+   Only in the website copy; the desktop and Android apps stay fully offline. What is added is stored on the device like an upload. */
+const NET = !!document.querySelector('link[rel=manifest]');
+const ON = { q: '', k: 'ico', c: '#132a2f', n: 0, items: [], more: null, busy: false, err: '' };
+/* Libraries whose licence asks for no credit line in the design */
+const FREE_LIC = new Set(['Apache-2.0', 'MIT', 'ISC', 'CC0-1.0', 'Unlicense', 'BSD-3-Clause', 'OFL-1.1']);
+/* Family-safe: words refused in a search, and used to drop results by title, description and category */
+const UNSAFE = /\b(nud(e|es|ity|ism|ist|ists)|naked|topless|bottomless|undress\w*|erotic\w*|porn\w*|hentai|sex|sexy|sexual\w*|intercourse|masturbat\w*|orgasm\w*|genital\w*|penis\w*|vagina\w*|vulva\w*|clitor\w*|scrot\w*|testic\w*|breasts?|nipples?|boobs?|buttocks?|bikinis?|lingerie|underwear|panties|thongs?|strippers?|striptease|bdsm|fetish\w*|bondage|prostitut\w*|brothels?|bathers?|odalisques?|venus|aphrodite|nymphs?|gore|corpses?|cadavers?|autops\w*|beheading|execution\w*|mutilat\w*|swastikas?|yalang'?och\w*|yalong'?och\w*|seks\w*|pornogra\w*|fohisha\w*|akt|aktfoto\w*|desnud\w*|голы\w*|секс\w*|порно\w*|эрот\w*)\b/i;
+const unsafe = s => UNSAFE.test(String(s).replace(/[_-]+/g, ' ').replace(/[‘’ʻʼ`]/g, "'")) || /(секс|порно|эрот|обнаж)/i.test(s);
+/* Old statues and myth scenes are often undressed although nothing in their text says so */
+const UNSAFE_ART = /sculpt|statue|figurine|mytholog|hercules|heracles|apollo|cupid|\beros\b|\btorso|wrestlers|adam and eve|three graces|male figure|female figure|human anatomy/i;
+const WM_NOT = ' -nude -nudity -naked -topless -erotic -erotica -sex -sexual -porn -pornography -bikini -lingerie -breasts -genital -corpse';
+async function netJSON(u, tries = 2) {
+  for (let i = 0; ; i++) {
+    try { const r = await fetch(u, { signal: AbortSignal.timeout(15000), referrerPolicy: 'no-referrer', credentials: 'omit' }); if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json(); if (j.error) throw new Error(j.error.code); return j; }
+    catch (e) { if (i >= tries - 1) throw e; await new Promise(r => setTimeout(r, 1500 * 2 ** i)); }
+  }
+}
+const ICO = 'https://api.iconify.design/', WMA = 'https://commons.wikimedia.org/w/api.php?format=json&origin=*&';
+const OCACHE = new Map(); // results of this visit, so a repeated search asks nobody
+async function findOnline(q, k, at) { // returns { items, more }
+  const key = [k, at || 0, q.toLowerCase()].join('|'); if (OCACHE.has(key)) return OCACHE.get(key);
+  let r; if (k === 'ico') r = await findIco(q, at); else try { if (at && String(at).startsWith('v')) throw 0; r = await findWM(q, k, at); } catch { r = await findOV(q, k, at); }
+  if (OCACHE.size > 60) OCACHE.delete(OCACHE.keys().next().value); OCACHE.set(key, r); return r;
+}
+/* Reserve when Wikimedia is busy: Openverse, CC0 and public domain, its mature results stay off. Guests get few searches a day there */
+async function findOV(q, k, at) {
+  const n = +String(at || '').slice(1) || 1, j = await netJSON('https://api.openverse.org/v1/images/?' + new URLSearchParams({ q, license: 'cc0,pdm', page_size: 20, page: n, mature: 'false', category: k === 'pho' ? 'photograph' : 'illustration' }), 1);
+  return { items: (j.results || []).filter(x => !x.mature && !unsafe([x.title, ...(x.tags || []).map(t => t.name)].join(' ')) && !UNSAFE_ART.test(x.title)).map(x => ({ k, id: 'ov:' + x.id, n: String(x.title || q), u: x.filetype === 'svg' && /^https:\/\/upload\.wikimedia\.org\//.test(x.url) ? x.url : `https://api.openverse.org/v1/images/${x.id}/thumb/` })), more: n < j.page_count ? 'v' + (n + 1) : null };
+}
+/* Icons come as one small file per icon set, 40 icons at a time, so the library is asked as little as possible */
+const ICO_L = new Map();
+async function findIco(q, at) {
+  let l = ICO_L.get(q);
+  if (!l) { const j = await netJSON(`${ICO}search?limit=999&query=${encodeURIComponent(q)}`), C = j.collections || {}; l = (j.icons || []).filter(i => !unsafe(i) && FREE_LIC.has(C[i.split(':')[0]]?.license?.spdx)).map(i => ({ k: 'ico', id: i, n: i.split(':')[1].replace(/-/g, ' '), col: !!C[i.split(':')[0]].palette, by: C[i.split(':')[0]].name })); if (ICO_L.size > 40) ICO_L.clear(); ICO_L.set(q, l); }
+  const from = +at || 0, part = l.slice(from, from + 40), sets = {}; for (const x of part) (sets[x.id.split(':')[0]] ||= []).push(x);
+  const done = await Promise.allSettled(Object.entries(sets).map(async ([p, xs]) => {
+    const j = await netJSON(`${ICO}${p}.json?icons=${xs.map(x => x.id.split(':')[1]).sort().join(',')}`);
+    for (const x of xs) { const n = x.id.split(':')[1], al = j.aliases?.[n], g = j.icons?.[n] || (al && !al.rotate && !al.hFlip && !al.vFlip ? { ...j.icons?.[al.parent], ...al } : null); if (g?.body) x.g = { b: g.body, w: g.width || j.width || 16, h: g.height || j.height || 16, l: g.left ?? j.left ?? 0, t: g.top ?? j.top ?? 0 }; }
+  }));
+  if (part.length && done.every(d => d.status === 'rejected')) throw done[0].reason;
+  return { items: part.filter(x => x.g), more: from + 40 < l.length ? from + 40 : null };
+}
+const icoSVG = (x, big) => { const k = big ? 1024 / Math.max(x.g.w, x.g.h) : 1; return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${x.g.w * k}" height="${x.g.h * k}" viewBox="${x.g.l} ${x.g.t} ${x.g.w} ${x.g.h}">${x.g.b.replace(/currentColor/g, ON.c)}</svg>`; };
+async function findWM(q, k, at) {
+  const p = new URLSearchParams({ action: 'query', generator: 'search', gsrsearch: `${q} haslicense:unrestricted filetype:${k === 'pho' ? 'bitmap' : 'drawing'}${WM_NOT}`, gsrnamespace: 6, gsrlimit: 40, gsroffset: at || 0, prop: 'imageinfo', iiprop: 'url|extmetadata|size|mime', iiurlwidth: 330, iiextmetadatafilter: 'License|Categories|ImageDescription|ObjectName' });
+  const j = await netJSON(WMA + p), l = Object.values(j.query?.pages || {}).sort((a, b) => a.index - b.index), items = [];
+  for (const x of l) {
+    const i = x.imageinfo?.[0], m = i?.extmetadata || {}; if (!i?.thumburl || !/^image\/(jpeg|png|svg\+xml|webp)$/.test(i.mime) || !/^(cc0|pd|cc-zero|public)/i.test(m.License?.value || '')) continue;
+    const n = x.title.replace(/^File:|\.\w+$/g, ''); if (unsafe([n, m.Categories?.value, m.ImageDescription?.value, m.ObjectName?.value].join(' ')) || UNSAFE_ART.test(n + ' ' + m.Categories?.value)) continue;
+    items.push({ k, id: x.title, n, u: i.thumburl });
+  }
+  return { items, more: j.continue?.gsroffset || null };
+}
+const onTile = (x, i) => x.k === 'ico' ? `<button class="tile" data-net="${i}" title="${esc(x.n + ' · ' + x.by)}" aria-label="${esc(x.n)}"><img loading="lazy" alt="" referrerpolicy="no-referrer" src="data:image/svg+xml,${encodeURIComponent(icoSVG(x)).replace(/'/g, '%27')}"></button>` : `<button class="tile ${x.k === 'pho' ? 'pic' : ''}" data-net="${i}" title="${esc(x.n)}" aria-label="${esc(x.n)}"><img loading="lazy" alt="" crossorigin="anonymous" referrerpolicy="no-referrer" src="${esc(x.u)}"></button>`;
+const ON_IDEAS = ['flower', 'car', 'mountain', 'heart', 'food', 'football', 'house', 'cat', 'star', 'music'];
+function onlineHTML() {
+  return `<input type="search" id="oq" placeholder="Search 1,000,000+ elements" aria-label="Search online elements" maxlength="80" value="${esc(ON.q)}"><div class="chips">${[['ico', 'Icons'], ['dra', 'Drawings'], ['pho', 'Photos']].map(([k, n]) => `<button class="chip ${ON.k === k ? 'on' : ''}" data-netk="${k}" aria-pressed="${ON.k === k}">${n}</button>`).join('')}</div>${ON.k === 'ico' ? `<div class="row"><label for="oc">Icon colour</label><input type="color" id="oc" value="${esc(ON.c)}"></div>` : ''}<div id="ol"></div>`;
+}
+function drawOnline() {
+  const b = $('#ol'); if (!b) return;
+  if (!ON.q) { b.innerHTML = `<div class="chips">${ON_IDEAS.map(w => `<button class="chip" data-netq="${w}">${w}</button>`).join('')}</div><p class="empty">Over 500,000 icons, 1 million drawings and 41 million photos, free to use. Needs the internet. Your search words are sent to Iconify, Wikimedia Commons or Openverse.</p>`; return; }
+  b.innerHTML = `<div class="${ON.k === 'ico' ? 'g4' : 'g2'}">${ON.items.map(onTile).join('')}</div>` + (ON.err ? `<p class="empty">${esc(ON.err)}</p>${navigator.onLine ? '<button class="btn out full" data-netm>Try again</button>' : ''}` : ON.busy ? '<p class="empty" role="status">Searching…</p>' : ON.more ? '<button class="btn out full" data-netm style="margin-top:12px">Show more</button>' : ON.items.length ? '' : '<p class="empty">Nothing found. Try another word or another type.</p>');
+}
+async function runOnline(add) {
+  const n = ++ON.n; if (!add) { ON.items = []; ON.more = null; } ON.err = ''; ON.busy = false; if (!ON.q) return drawOnline();
+  const q = (langOf(ON.q) === 'uz' ? toEnglish(ON.q) : ON.q).replace(/["\\]|\w+:|(^|\s)[-!~]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (unsafe(ON.q) || unsafe(q)) { ON.err = 'This search is not available. Try another word.'; return drawOnline(); }
+  if (!navigator.onLine) { ON.err = 'You are offline. Everything in Elements still works.'; return drawOnline(); }
+  ON.busy = true; drawOnline();
+  try { const r = await findOnline(q, ON.k, add ? ON.more : 0); if (n !== ON.n) return; const have = new Set(ON.items.map(x => x.id)); ON.items.push(...r.items.filter(x => !have.has(x.id))); ON.more = r.more; }
+  catch { if (n !== ON.n) return; ON.err = 'The online library did not answer. Try again in a moment.'; }
+  ON.busy = false; drawOnline();
+}
+/* A small vector drawing is enlarged before it becomes a picture */
+async function bigSVG(f) {
+  const d = new DOMParser().parseFromString(await f.text(), 'image/svg+xml'), e = d.documentElement; if (e.nodeName !== 'svg') return f;
+  const v = (e.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number), w = parseFloat(e.getAttribute('width')), h = parseFloat(e.getAttribute('height')), W = v[2] > 0 ? v[2] : w || 300, H = v[3] > 0 ? v[3] : h || 150, k = 1200 / Math.max(W, H);
+  if (!(v[2] > 0)) e.setAttribute('viewBox', `0 0 ${W} ${H}`); e.setAttribute('width', Math.max(1, Math.round(W * k))); e.setAttribute('height', Math.max(1, Math.round(H * k)));
+  return new Blob([new XMLSerializer().serializeToString(d)], { type: 'image/svg+xml' });
+}
+async function addOnline(x, b) {
+  if (b) b.disabled = true; const D = doc, pg = page(); toast('Adding…');
+  try {
+    let u = x.id, f;
+    if (x.k === 'ico') f = new Blob([icoSVG(x, true)], { type: 'image/svg+xml' });
+    else if (x.id.startsWith('ov:')) u = x.u + (x.u.endsWith('/thumb/') ? '?full_size=true' : ''); else { const j = await netJSON(WMA + new URLSearchParams({ action: 'query', titles: x.id, prop: 'imageinfo', iiprop: 'url|size|mime', iiurlwidth: 1280 }), 3), i = Object.values(j.query.pages)[0].imageinfo[0]; u = i.mime !== 'image/svg+xml' && i.width <= 1280 ? i.url : i.thumburl; }
+    if (!f) { const r = await fetch(u, { signal: AbortSignal.timeout(40000), referrerPolicy: 'no-referrer', credentials: 'omit' }); if (!r.ok) throw 0; f = await r.blob(); if (f.type.startsWith('image/svg')) f = await bigSVG(f); } if (!/^image\//.test(f.type) || f.size > 3e7) throw 0;
+    const id = await importImage(new File([f], x.n.slice(0, 80), { type: f.type })); if (doc !== D || page() !== pg) return toast('Saved in Uploads');
+    const one = picked().length === 1 && picked()[0].t === 'image' && !picked()[0].src; if (!one) sel.clear(); placeImage(id);
+    if (x.k === 'ico' && !one) { const e = picked()[0], m = Math.min(doc.w, doc.h) * .24, cx = e.x + e.w / 2, cy = e.y + e.h / 2, k = m / Math.max(e.w, e.h); e.w *= k; e.h *= k; e.x = cx - e.w / 2; e.y = cy - e.h / 2; commit(); }
+    if (small()) { $('#panel').hidden = true; renderRail(); } toast('Added. It is also in Uploads.');
+  } catch { toast('Could not download this element. Try again.'); } finally { if (b) b.disabled = false; }
+}
+if (NET) {
+  const rest = Object.entries(TABS).slice(2); for (const [k] of rest) delete TABS[k]; TABS.net = ['globe', 'Online']; for (const [k, v] of rest) TABS[k] = v;
+  const base = renderPanel; renderPanel = function () {
+    if (tab !== 'net') return base(); const P = $('#panel'), top = shownTab === 'net' ? P.scrollTop : 0, keep = document.activeElement?.id === 'oq'; if (P._pg) P.removeEventListener('scroll', P._pg);
+    P.innerHTML = onlineHTML(); drawOnline(); shownTab = 'net'; P.scrollTop = top; let t; if (keep) $('#oq').focus();
+    $('#oq').oninput = e => { ON.q = e.target.value.trim(); clearTimeout(t); t = setTimeout(runOnline, ON.k === 'ico' ? 450 : 800); };
+    if ($('#oc')) $('#oc').onchange = e => { ON.c = e.target.value; drawOnline(); };
+  };
+  $('#panel').addEventListener('click', e => {
+    const b = e.target.closest('button'), D = b?.dataset; if (!b || tab !== 'net') return; e.stopImmediatePropagation();
+    if (D.net) addOnline(ON.items[D.net], b); else if (D.netk) { ON.k = D.netk; renderPanel(); runOnline(); } else if (D.netq) { ON.q = D.netq; renderPanel(); runOnline(); } else if ('netm' in D) runOnline(!!ON.items.length);
+  }, true);
+  /* The website copy is not only offline, so its home page says so */
+  const word = () => { const w = document.createTreeWalker($('#home'), 4); let n; while (n = w.nextNode()) { const t = n.data.replace(/100% offline · [\d,]+\+ elements/, 'Online · 1,000,000+ elements').replace('get a design offline', 'get a design'); if (t !== n.data) n.data = t; } };
+  new MutationObserver(word).observe($('#home'), { childList: true, subtree: true }); word(); if (doc) renderRail();
+}
 </script>
 </body>
 </html>
