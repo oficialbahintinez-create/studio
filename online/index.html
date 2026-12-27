@@ -255,6 +255,7 @@ html.app{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-s
 .grow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #ffffff1f}.grow span{flex:1;min-width:0}.grow b,.grow small{display:block;overflow-wrap:anywhere}.grow small{color:#cfc3df}.grow .lnk{color:#ffb4b4;min-height:32px;flex:none}.gok{display:flex;gap:11px;margin-top:14px;padding:14px;border-radius:14px;background:#ffd2671f;border:1px solid #ffd26780}.gok>svg{flex:none;width:22px;height:22px;color:#ffd267}.gok b,.gok small{display:block;overflow-wrap:anywhere}.gok small{color:#e2d6f3}.gok p{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.gok .btn{background:#ffffff1f;color:#fff;border:0;text-decoration:none}.gok .btn:hover{background:#ffffff38}
 .gtc{text-align:center}.gbig{display:inline-grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#ffd267;color:#231436;margin:8px 0 14px}.gbig svg{width:42px;height:42px}.gtc p{color:#e2d6f3;margin:0 0 12px}.gtc h2{margin-bottom:8px}.gtc blockquote{margin:0 0 10px;padding:14px;border-radius:14px;background:#ffffff14;overflow-wrap:anywhere}
 .prp.three b{white-space:nowrap}@media(max-width:520px){.prp.three{gap:7px}.prp.three label{padding:8px 9px;gap:7px}.prp.three input{width:16px;height:16px}.prp.three input:checked{border-width:5px}.prp.three b{font-size:14px}}
+.prm .pseg{margin:14px 0 4px}.prm .pseg button{justify-content:center;min-height:44px}.gul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;color:#e2d6f3}.gul li{display:flex;gap:9px;align-items:flex-start}.gul svg{flex:none;width:18px;height:18px;margin-top:2px;color:#ffd267}
 </style>
 </head>
 <body>
@@ -4897,11 +4898,12 @@ function accGate() {
 }
 function accInfo() {
   const m = modal(`<div class="shead"><h2>Account</h2><button type="button" class="icb" data-x aria-label="Close">${icon('x')}</button></div><div class="acw">${accFace()}<div><b>${esc(accName())}</b><small>${esc(ACC.user.email || '')}</small></div></div><p id="accl" role="status">${esc(accLine())}</p>
-    <button type="button" class="btn pri full" data-s>${icon('refresh-cw')}Sync now</button><button type="button" class="btn out full" data-o>Sign out</button><p class="hint2">After you sign out, the designs stay on this device${typeof premForm === 'function' ? ', and the app asks to sign in again' : ''}.</p><p class="err" role="alert"></p><button type="button" class="lnk red" data-d>Delete account</button>`, () => { });
+    <button type="button" class="btn pri full" data-s>${icon('refresh-cw')}Sync now</button>${typeof adminForm === 'function' && isOwner() ? `<button type="button" class="btn out full" data-adm>${icon('users')}Admins</button>` : ''}<button type="button" class="btn out full" data-o>Sign out</button><p class="hint2">After you sign out, the designs stay on this device${typeof premForm === 'function' ? ', and the app asks to sign in again' : ''}.</p><p class="err" role="alert"></p><button type="button" class="lnk red" data-d>Delete account</button>`, () => { });
   m.classList.add('acc');
   m.addEventListener('click', async e => {
     const b = e.target.closest('button'), D = b?.dataset; if (!b) return; const err = m.querySelector('.err'), end = () => m.querySelector('[data-x]').click();
     if ('s' in D) accSync();
+    else if ('adm' in D) { end(); adminForm(); }
     else if ('o' in D) { b.disabled = true; try { if (navigator.onLine) await Promise.race([accSync(), new Promise(r => setTimeout(r, 8000))]); const S = await accSDK(); clearTimeout(ACC.t); await S.u.signOut(S.auth); end(); toast('You are signed out'); } catch (x) { err.textContent = accErr(x); b.disabled = false; } }
     else if ('d' in D) {
       if (!D.sure) { D.sure = 1; b.textContent = 'Yes, delete the account and its copies for good'; err.textContent = 'Designs on this device stay. This cannot be undone.'; return; }
@@ -4921,44 +4923,67 @@ if (accGet('naqsh-acc', 0)) setTimeout(() => accSDK().catch(() => { }), 1200); /
 addEventListener('online', () => accSoon(1500)); document.addEventListener('visibilitychange', () => { if (ACC.user && (document.hidden ? Object.keys(accBase().x).length || docs.some(d => accBase().d[d.id] !== d.u) : Date.now() - ACC.at > 120000)) accSoon(0); });
 
 /* Premium as a gift (Bahinza Studio online). The owner gives it for free to an e-mail address: gifts/{e-mail} { until, at, msg }.
-   Only the owner may write there and only the owner of that confirmed address may read it (see firestore.rules). until 0 = for ever. */
-const GIFT_FOR = [['m', '1 month', 30], ['y', '1 year', 365], ['f', 'Forever', 0]], isBoss = () => !!accGet('naqsh-prem', 0)?.o;
+   Only the owner of that confirmed address may read it (see firestore.rules). until 0 = for ever.
+   Admins are kept in admins/{e-mail} { at }: Premium is free for them and they give gifts too (by = their e-mail). Only the owner adds or removes admins. */
+const GIFT_FOR = [['m', '1 month', 30], ['y', '1 year', 365], ['f', 'Forever', 0]], isOwner = () => !!accGet('naqsh-prem', 0)?.o, isBoss = () => isOwner() || !!(accGet('naqsh-acc', 0) && accGet('naqsh-prem', 0)?.a), giftMe = () => (ACC.user?.email || '').trim().toLowerCase();
 const giftDay = t => t ? 'until ' + new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : 'forever';
 /* Is there a gift for the person who is signed in? Without internet the last answer stays */
 async function giftCheck(w = ACC.user) {
-  if (!w?.email || !w.emailVerified || isBoss()) return; try {
-    const S = await accSDK(), r = await S.f.getDoc(S.f.doc(S.db, 'gifts', w.email.trim().toLowerCase())); if (ACC.user?.uid !== w.uid) return;
-    const g = r.exists() ? r.data() : null, had = hasPrem(); accPut('naqsh-prem', g ? { u: w.uid, until: num(g.until), at: num(g.at) } : 0); if (!!$('#prem') && had !== hasPrem() && !$('#home').hidden) premHome();
+  if (!w?.email || !w.emailVerified || isOwner()) return; try {
+    const S = await accSDK(), [r, a] = await Promise.all(['gifts', 'admins'].map(c => S.f.getDoc(S.f.doc(S.db, c, w.email.trim().toLowerCase())))); if (ACC.user?.uid !== w.uid) return;
+    const g = r.exists() ? r.data() : null, had = hasPrem(), ad = a.exists() ? num(a.data().at) : 0; accPut('naqsh-prem', a.exists() ? { u: w.uid, a: 1 } : g ? { u: w.uid, until: num(g.until), at: num(g.at) } : 0); if (!!$('#prem') && had !== hasPrem() && !$('#home').hidden) premHome();
+    if (a.exists()) { if (accGet('naqsh-adm-' + w.uid, 0) !== ad) { accPut('naqsh-adm-' + w.uid, ad); adminGot(); } return; }
     if (g && hasPrem() && accGet('naqsh-gift-' + w.uid, 0) !== g.at) { accPut('naqsh-gift-' + w.uid, g.at); giftGot(g); }
   } catch (e) { console.warn('Gift', e?.code || e?.message); }
 }
 function giftWin(label, body) {
-  document.querySelector('.modal.prm')?.remove(); const last = document.activeElement, m = document.createElement('div'); m.className = 'modal prm gft'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', label);
-  m.innerHTML = '<form>' + body + '</form>'; const close = () => { m.remove(); last?.focus?.(); }; m.onclick = e => { if (e.target === m || e.target.closest('[data-x]')) close(); }; m.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') close(); }; m.querySelector('form').onsubmit = e => e.preventDefault(); document.body.append(m); return m;
+  const old = document.querySelector('.modal.prm'), last = old?.last || document.activeElement, m = document.createElement('div'); m.className = 'modal prm gft'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', label);
+  old?.remove(); m.last = last; m.innerHTML = '<form>' + body + '</form>'; const close = () => { m.remove(); last?.focus?.(); }; m.onclick = e => { if (e.target === m || e.target.closest('[data-x]')) close(); }; m.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') close(); }; m.querySelector('form').onsubmit = e => e.preventDefault(); document.body.append(m); return m;
 }
 const giftX = () => `<button type="button" class="icb" data-x title="Close" aria-label="Close">${icon('x')}</button>`;
-function giftGot(g) { const m = giftWin('A gift for you', `<div class="prs gtc">${giftX()}<span class="gbig">${icon('gift')}</span><h2>You got <i>Bahinza Premium</i></h2><p>It is a gift for you, ${giftDay(num(g.until))}.</p>${g.msg ? `<blockquote>${esc(String(g.msg).slice(0, 200))}</blockquote>` : ''}</div><div class="prf"><button type="button" class="btn pri full" data-x>Start using it</button></div>`); m.querySelector('.pri').focus(); }
+function giftGot(g) { const m = giftWin('A gift for you', `<div class="prs gtc">${giftX()}<span class="gbig">${icon('gift')}</span><h2>You got <i>Bahinza Premium</i></h2><p>It is a gift ${g.by ? 'from ' + esc(String(g.by)) : 'for you'}, ${giftDay(num(g.until))}.</p>${g.msg ? `<blockquote>${esc(String(g.msg).slice(0, 200))}</blockquote>` : ''}</div><div class="prf"><button type="button" class="btn pri full" data-x>Start using it</button></div>`); m.querySelector('.pri').focus(); }
+function adminGot() { const m = giftWin('You are an admin', `<div class="prs gtc">${giftX()}<span class="gbig">${icon('crown')}</span><h2>You are now an <i>admin</i></h2><p>Premium is free for you, and you can give it to your friends as a gift.</p></div><div class="prf"><button type="button" class="btn pri full" data-x>Start</button></div>`); m.querySelector('.pri').focus(); }
+const giftTabs = k => isOwner() ? `<div class="pseg" role="group" aria-label="What to share">${[['g', 'gift', 'Gifts'], ['a', 'users', 'Admins']].map(([t, i, n]) => `<button type="button" data-gtab="${t}" class="${t === k ? 'on' : ''}" aria-pressed="${t === k}">${icon(i)}<span>${n}</span></button>`).join('')}</div>` : '';
+function giftSay(m, title, say) {
+  const url = 'https://oficialbahintinez-create.github.io/studio/online/';
+  m.querySelector('#gfd').innerHTML = `<div class="gok" role="status">${icon('check')}<div><b>${esc(title)}</b><small>The app does not send a letter, so tell them yourself:</small><p><button type="button" class="btn" data-gcp>${icon('copy')}Copy a message</button><a class="btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(say)}">${icon('send')}Telegram</a></p></div></div>`;
+  m.querySelector('[data-gcp]').onclick = async () => { try { await navigator.clipboard.writeText(say + '\n' + url); toast('Message copied'); } catch { toast('Could not copy'); } }; m.querySelector('#gfd').scrollIntoView({ block: 'center' });
+}
 function giftForm() {
   const boss = isBoss(), rad = (l, name) => `<div class="prp ${boss ? 'three' : ''}" role="radiogroup" aria-label="How long">${l.map(([k, n, p, x], j) => `<label><input type="radio" name="${name}" value="${k}" ${j ? '' : 'checked'}><span><b>${n}</b>${boss ? '' : `<small>${p}</small>`}</span>${!boss && x ? `<em>${x}</em>` : ''}</label>`).join('')}</div>`;
-  const m = giftWin('Give Premium', `<div class="prs">${giftX()}<p class="prk">${icon('gift')}<span>${boss ? 'Your gifts are free.' : 'Make somebody happy.'}</span></p><h2>Give <i>Bahinza Premium</i></h2>
+  const m = giftWin('Give Premium', `<div class="prs">${giftX()}<p class="prk">${icon('gift')}<span>${boss ? 'Your gifts are free.' : 'Make somebody happy.'}</span></p><h2>Give <i>Bahinza Premium</i></h2>${giftTabs('g')}
     ${boss ? `<label class="glb" for="gfe">Their e-mail</label><input type="email" id="gfe" required maxlength="200" autocomplete="off" placeholder="friend@example.com"><p class="glb">For how long</p>` : ''}${rad(boss ? GIFT_FOR : PREM.plans, 'gfor')}
     ${boss ? `<label class="glb" for="gfm">A few words (optional)</label><input type="text" id="gfm" maxlength="200" autocomplete="off" placeholder="Happy birthday!"><p class="err" role="alert"></p><div id="gfd"></div><h3>Your gifts <span id="gfn"></span></h3><div id="gfl"><p class="glb">Loading…</p></div>` : ''}</div>
-    <div class="prf"><button class="btn pri full" ${boss ? '' : 'disabled'}>${boss ? 'Give for free' : 'Coming soon'}</button><p>${boss ? 'Premium opens by itself when they sign in with this e-mail.' : 'Payment is not open yet, so gifts cannot be bought today.'}</p></div>`);
+    <div class="prf"><button class="btn pri full" ${boss ? '' : 'disabled'}>${boss ? 'Give for free' : 'Coming soon'}</button><p>${boss ? 'Premium opens by itself when they sign in with this e-mail.' + (isOwner() ? '' : ' They will see that the gift is from you.') : 'Payment is not open yet, so gifts cannot be bought today.'}</p></div>`);
   (m.querySelector('#gfe') || m.querySelector('input')).focus(); if (!boss) return m;
-  const err = m.querySelector('.err'), btn = m.querySelector('.prf .btn'), fail2 = x => { console.warn('Gift', x?.code, x?.message); err.textContent = /permission/.test(x?.code || x?.message) ? 'The gift was not accepted. Sign out, sign in again and try once more' : accErr(x); };
-  const list = async () => { try { const S = await accSDK(), l = (await S.f.getDocs(S.f.collection(S.db, 'gifts'))).docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => b.at - a.at); m.querySelector('#gfn').textContent = l.length ? `(${l.length})` : ''; m.querySelector('#gfl').innerHTML = l.map(g => `<div class="grow"><span><b>${esc(g.id)}</b><small>${g.until && g.until < Date.now() ? 'ended' : giftDay(num(g.until))}</small></span><button type="button" class="lnk" data-gdel="${esc(g.id)}">Take back</button></div>`).join('') || '<p class="glb">No gifts yet.</p>'; } catch (x) { m.querySelector('#gfl').innerHTML = '<p class="glb">The list did not load.</p>'; console.warn('Gift', x?.code); } };
+  const err = m.querySelector('.err'), btn = m.querySelector('.prf .btn'), fail2 = x => { console.warn('Gift', x?.code, x?.message); err.textContent = /permission/.test(x?.code || x?.message) ? isOwner() ? 'The gift was not accepted. Sign out, sign in again and try once more' : 'Not accepted: this person already has a gift from someone else, or you are not an admin any more' : accErr(x); };
+  const list = async () => { try { const S = await accSDK(), c = S.f.collection(S.db, 'gifts'), l = (await S.f.getDocs(isOwner() ? c : S.f.query(c, S.f.where('by', '==', giftMe())))).docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => b.at - a.at); m.querySelector('#gfn').textContent = l.length ? `(${l.length})` : ''; m.querySelector('#gfl').innerHTML = l.map(g => `<div class="grow"><span><b>${esc(g.id)}</b><small>${g.until && g.until < Date.now() ? 'ended' : giftDay(num(g.until))}${g.by && isOwner() ? ', from ' + esc(String(g.by)) : ''}</small></span><button type="button" class="lnk" data-gdel="${esc(g.id)}">Take back</button></div>`).join('') || '<p class="glb">No gifts yet.</p>'; } catch (x) { m.querySelector('#gfl').innerHTML = '<p class="glb">The list did not load.</p>'; console.warn('Gift', x?.code); } };
   list();
   m.querySelector('form').onsubmit = async e => {
-    e.preventDefault(); const to = m.querySelector('#gfe').value.trim().toLowerCase(), k = m.querySelector('[name=gfor]:checked').value, days = GIFT_FOR.find(x => x[0] === k)[2]; err.textContent = ''; if (to === ACC.user?.email?.toLowerCase()) { err.textContent = 'Premium is already on in your own account'; return; } if (to.includes('/')) { err.textContent = 'Check the e-mail address'; return; }
+    e.preventDefault(); const to = m.querySelector('#gfe').value.trim().toLowerCase(), k = m.querySelector('[name=gfor]:checked').value, days = GIFT_FOR.find(x => x[0] === k)[2]; err.textContent = ''; if (to === giftMe()) { err.textContent = 'Premium is already on in your own account'; return; } if (to.includes('/')) { err.textContent = 'Check the e-mail address'; return; }
     btn.disabled = true; try {
-      const S = await accSDK(), at = Date.now(), until = days ? at + days * 864e5 : 0; await S.f.setDoc(S.f.doc(S.db, 'gifts', to), { until, at, msg: m.querySelector('#gfm').value.trim() });
-      const url = 'https://oficialbahintinez-create.github.io/studio/online/', say = `I gave you Bahinza Premium, ${giftDay(until)}! Sign in with ${to} to open it.`;
-      m.querySelector('#gfd').innerHTML = `<div class="gok" role="status">${icon('check')}<div><b>The gift is ready for ${esc(to)}</b><small>The app does not send a letter, so tell them yourself:</small><p><button type="button" class="btn" data-gcp>${icon('copy')}Copy a message</button><a class="btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(say)}">${icon('send')}Telegram</a></p></div></div>`;
-      m.querySelector('[data-gcp]').onclick = async () => { try { await navigator.clipboard.writeText(say + '\n' + url); toast('Message copied'); } catch { toast('Could not copy'); } };
-      m.querySelector('#gfe').value = m.querySelector('#gfm').value = ''; m.querySelector('#gfd').scrollIntoView({ block: 'center' }); list();
+      const S = await accSDK(), at = Date.now(), until = days ? at + days * 864e5 : 0; await S.f.setDoc(S.f.doc(S.db, 'gifts', to), { until, at, msg: m.querySelector('#gfm').value.trim(), ...(isOwner() ? {} : { by: giftMe() }) });
+      giftSay(m, 'The gift is ready for ' + to, `I gave you Bahinza Premium, ${giftDay(until)}! Sign in with ${to} to open it.`);
+      m.querySelector('#gfe').value = m.querySelector('#gfm').value = ''; list();
     } catch (x) { fail2(x); } btn.disabled = false;
   };
   m.addEventListener('click', async e => { const b = e.target.closest('[data-gdel]'); if (!b) return; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Really take back?'; return; } b.disabled = true; try { const S = await accSDK(); await S.f.deleteDoc(S.f.doc(S.db, 'gifts', b.dataset.gdel)); list(); } catch (x) { fail2(x); b.disabled = false; } });
+  return m;
+}
+/* The owner shares the admin role */
+function adminForm() {
+  if (!isOwner()) return; const m = giftWin('Admins', `<div class="prs">${giftX()}<p class="prk">${icon('users')}<span>Only you can add or remove admins.</span></p><h2>Share the <i>admin role</i></h2>${giftTabs('a')}
+    <ul class="gul"><li>${icon('check')}Premium is free for an admin</li><li>${icon('check')}An admin can give Premium as a gift</li><li>${icon('x')}An admin cannot add other admins or see your gifts</li></ul>
+    <label class="glb" for="gfe">Their e-mail</label><input type="email" id="gfe" required maxlength="200" autocomplete="off" placeholder="friend@example.com"><p class="err" role="alert"></p><div id="gfd"></div><h3>Your admins <span id="gfn"></span></h3><div id="gfl"><p class="glb">Loading…</p></div></div>
+    <div class="prf"><button class="btn pri full">Make admin</button><p>It starts when they sign in with this e-mail.</p></div>`);
+  m.querySelector('#gfe').focus(); const err = m.querySelector('.err'), btn = m.querySelector('.prf .btn'), bad = x => { console.warn('Admin', x?.code, x?.message); err.textContent = /permission/.test(x?.code || x?.message) ? 'Not accepted. Sign out, sign in again and try once more' : accErr(x); };
+  const list = async () => { try { const S = await accSDK(), l = (await S.f.getDocs(S.f.collection(S.db, 'admins'))).docs.map(d => ({ id: d.id, at: num(d.data().at) })).sort((a, b) => b.at - a.at); m.querySelector('#gfn').textContent = l.length ? `(${l.length})` : ''; m.querySelector('#gfl').innerHTML = l.map(g => `<div class="grow"><span><b>${esc(g.id)}</b><small>since ${giftDay(g.at).slice(6)}</small></span><button type="button" class="lnk" data-adel="${esc(g.id)}">Remove</button></div>`).join('') || '<p class="glb">No admins yet.</p>'; } catch (x) { m.querySelector('#gfl').innerHTML = '<p class="glb">The list did not load.</p>'; console.warn('Admin', x?.code); } };
+  list();
+  m.querySelector('form').onsubmit = async e => {
+    e.preventDefault(); const to = m.querySelector('#gfe').value.trim().toLowerCase(); err.textContent = ''; if (to === giftMe()) { err.textContent = 'You are the owner already'; return; } if (to.includes('/')) { err.textContent = 'Check the e-mail address'; return; }
+    btn.disabled = true; try { const S = await accSDK(); await S.f.setDoc(S.f.doc(S.db, 'admins', to), { at: Date.now() }); giftSay(m, to + ' is now an admin', `You are now an admin of Bahinza Studio online! Sign in with ${to}: Premium is free for you, and you can give it to friends.`); m.querySelector('#gfe').value = ''; list(); } catch (x) { bad(x); } btn.disabled = false;
+  };
+  m.addEventListener('click', async e => { const b = e.target.closest('[data-adel]'); if (!b) return; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Really remove?'; return; } b.disabled = true; try { const S = await accSDK(); await S.f.deleteDoc(S.f.doc(S.db, 'admins', b.dataset.adel)); list(); } catch (x) { bad(x); b.disabled = false; } });
   return m;
 }
 /* Whoever signed up with a password confirms the address first, so nobody can take a gift meant for someone else */
@@ -4968,7 +4993,7 @@ async function giftConfirm(b) {
     else { await S.u.reload(ACC.user); if (!ACC.user.emailVerified) p.textContent = 'Not confirmed yet. Open the link in the letter first.'; else { await S.u.getIdToken(ACC.user, true); if (await accOwner(ACC.user)) accPut('naqsh-prem', { u: ACC.user.uid, o: 1 }); else await giftCheck(); if (!hasPrem()) p.textContent = 'Your e-mail is confirmed. There is no gift for it yet.'; else if (b.isConnected) b.closest('.modal').remove(); } }
   } catch (x) { p.textContent = accErr(x); } b.disabled = false;
 }
-document.addEventListener('click', e => { const b = e.target.closest?.('[data-gift],[data-gcfm]'); if (!b) return; if ('gift' in b.dataset) giftForm(); else giftConfirm(b); });
+document.addEventListener('click', e => { const b = e.target.closest?.('[data-gift],[data-gcfm],[data-gtab]'); if (!b) return; if (b.dataset.gtab === 'a') adminForm(); else if ('gift' in b.dataset || b.dataset.gtab) giftForm(); else giftConfirm(b); });
 
 /* Only in Bahinza Studio online: shortcuts on the home page and the opening picture */
 {
