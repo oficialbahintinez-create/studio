@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bahinza Studio</title><link rel="canonical" href="https://oficialbahintinez-create.github.io/studio/">
+<title>Bahinza Studio</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='bzg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%234983ff'/%3E%3Cstop offset='.5' stop-color='%237c28b3'/%3E%3Cstop offset='1' stop-color='%23910093'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='28' fill='url(%23bzg)'/%3E%3Cpath fill='%23fff' fill-rule='evenodd' transform='translate(50 50) scale(.66) translate(-319.7 -263.2)' d='M285 227H321C338 227 347.5 235 347.5 246.5C347.5 254 344 259.5 337.5 262.5C348 265 354.5 271.5 354.5 280.5C354.5 292.5 344 299.5 326 299.5H285ZM303 239.7V257.2H318.5C325.5 257.2 329 254 329 248.5C329 242.8 325.5 239.7 318.5 239.7ZM303 269.2V286.8H323C331 286.8 336.5 284 336.5 278C336.5 272 331 269.2 323 269.2Z'/%3E%3C/svg%3E">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#4f46e5"><script>navigator.serviceWorker?.register("sw.js").catch(() => { })</script><style>:root{--ink:#0f172a;--mut:#5b667a;--line:#e2e8f0;--bg:#f6f8fc;--pan:#fff;--ac:#7d2ae8;--ac2:#f1e9fe;--deep:#0f172a;--saf:#ffc93c;--red:#c8323c;--hov:#e9e3fb;--gr:linear-gradient(100deg,#00a8bd,#4f6bed 48%,#7d2ae8);--hero:linear-gradient(115deg,#00a8bd,#2f7fdc 28%,#4f46e5 56%,#7d2ae8);--hf:"Segoe UI Black","Segoe UI",system-ui,sans-serif;font:14px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink)}
+<link rel="canonical" href="https://oficialbahintinez-create.github.io/studio/"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#4f46e5"><script>navigator.serviceWorker?.register("sw.js").catch(() => { })</script><style>:root{--ink:#0f172a;--mut:#5b667a;--line:#e2e8f0;--bg:#f6f8fc;--pan:#fff;--ac:#7d2ae8;--ac2:#f1e9fe;--deep:#0f172a;--saf:#ffc93c;--red:#c8323c;--hov:#e9e3fb;--gr:linear-gradient(100deg,#00a8bd,#4f6bed 48%,#7d2ae8);--hero:linear-gradient(115deg,#00a8bd,#2f7fdc 28%,#4f46e5 56%,#7d2ae8);--hf:"Segoe UI Black","Segoe UI",system-ui,sans-serif;font:14px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink)}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg)}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -190,6 +190,18 @@ html.app{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-s
 @media(max-width:820px){#toast{width:max-content;max-width:calc(100vw - 32px)}}
 @media(max-width:820px){#rail,#bar,#pages,#foot,.sgr,.chips.fm{scrollbar-width:none}#home{scrollbar-width:none}}
 .bot p{white-space:pre-line;overflow-wrap:anywhere}.oaq{display:flex;gap:10px;align-items:center;margin:14px 0;min-height:44px;font-weight:600}.oaq input{width:20px;height:20px;flex:none}
+/* Account button and windows (both apps) */
+.accb b{font-weight:600}.accb.in{padding:3px;border-radius:50%;width:42px;height:42px;flex:none;background:none;position:relative}.accb.in img,.accb.in>span,.acw img,.acw>span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--gr,linear-gradient(100deg,#4983ff,#7c28b3 58%,#910093));color:#fff;font-weight:700;object-fit:cover}
+.accb.in::after{content:"";position:absolute;right:0;bottom:1px;width:11px;height:11px;border-radius:50%;border:2px solid var(--pan);background:#1f9d55}.accb.in.sync::after{background:#2f6fdc}.accb.in.err::after{background:#d9822b}
+.acc form{width:400px}.acc label{display:block;margin:12px 0 5px;font-weight:600;font-size:14px}.acc input{width:100%}.acc .full{width:100%;justify-content:center;margin-top:10px}.acc p{margin:0 0 12px}.acc .err{margin:10px 0 0;min-height:0}.acc .hint2{margin:14px 0 0}
+.ggl{border:1px solid var(--line);background:#fff;color:#1f1f1f;gap:10px;min-height:44px}.ggl:hover{background:#f6f7f9}.ggl svg{width:20px;height:20px;fill:initial;stroke:none}
+.or{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:13px;margin:14px 0 0}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.acs{display:flex;justify-content:space-between;gap:12px;margin:12px 0 0!important}.lnk{background:none;border:0;padding:6px 0;color:var(--ac);font-weight:600;cursor:pointer;text-align:left}.lnk:hover{text-decoration:underline}.lnk.red{color:#c8323c;margin-top:12px}[data-theme=dark] .lnk.red{color:#ff8a90}
+.acw{display:flex;gap:12px;align-items:center;margin:0 0 14px}.acw>div{min-width:0}.acw b,.acw small{display:block;overflow:hidden;text-overflow:ellipsis}.acw small{color:var(--mut)}
+@media(max-width:820px){.accb.out b{display:none}}
+.acc input{height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--pan);color:var(--ink);font:inherit}
+@media(max-width:820px){#home header{flex-wrap:wrap}#home header .logo{margin-right:auto}#home header #hq{order:9;flex:1 0 100%;max-width:none}}
+@media(max-width:1180px){#home header .lbl,.accb.out b{display:none}}
 </style>
 </head>
 <body>
@@ -2832,7 +2844,7 @@ function settings(tabId = 'general') {
     export: () => se('fmt', 'Default format', 'Preselected in the Download window', [['png', 'PNG'], ['jpg', 'JPG'], ['pdf', 'PDF'], ['svg', 'SVG'], ['mp4', 'MP4 video'], ['gif', 'GIF'], ['html', 'HTML'], ['site', 'Website'], ['naqsh', 'Project file']]) + se('quality', 'Default quality', 'Size of PNG, JPG and PDF files', [[1, 'Standard'], [2, 'High'], [3, 'Very high']]),
     keys: () => `<input type="search" id="kq" placeholder="Search shortcuts" aria-label="Search shortcuts" style="width:100%"><p class="hint2">Click a shortcut, then press the new keys. Press Esc to cancel.</p><div id="kl">${[...new Set(KEYS.map(k => k[1]))].map(g => `<h4>${g}</h4>` + KEYS.filter(k => k[1] === g).map(k => `<div class="krow" data-s="${esc(k[2].toLowerCase())}"><span>${esc(k[2])}</span><button type="button" class="kbd ${wait === k[0] ? 'on' : ''}" data-key="${k[0]}">${wait === k[0] ? 'Press keys…' : esc(keyFor(k) || 'None')}</button></div>`).join('')).join('')}<h4>Mouse</h4>${[['Zoom', 'Ctrl + wheel'], ['Pan', 'Space + drag'], ['Stretch freely', 'Shift + drag corner'], ['Add to selection', 'Shift + click'], ['Edit text or crop image', 'Double-click']].map(x => `<div class="krow"><span>${x[0]}</span><i>${x[1]}</i></div>`).join('')}</div><button type="button" class="btn out" data-do="keysreset" style="margin-top:14px">Reset all shortcuts</button>`,
     storage: () => `<div class="set"><span><b>Space used</b><small id="use">Calculating…</small></span></div><div class="set"><span><b>Back up everything</b><small>One file with all ${docs.length} projects and their images</small></span><button type="button" class="btn out" data-do="backup">Save backup</button></div><div class="set"><span><b>Restore a backup</b><small>Adds the saved projects to your current ones</small></span><button type="button" class="btn out" data-do="restore">Choose file</button></div><div class="set"><span><b>Unused images</b><small>Uploads that no project uses</small></span><button type="button" class="btn out" data-do="clean">Remove unused</button></div>`,
-    about: () => `<p><b>Bahinza Studio 3</b><br>${WEB ? 'Your designs stay in this browser on this device.' : 'Works completely offline. Your designs stay on this ${PLACE}.'}</p><p>${(Math.floor(ALL_N / 1000) * 1000).toLocaleString('en')}+ elements in ${CATS.length} categories, ${SCENE_N} pictures, ${FLAGS.length} flags, ${SND_N} sounds, ${TEMPLATES.length.toLocaleString('en')} templates, ${Object.keys(FONTS).length} fonts.</p><p>The pictures are illustrations drawn by the app, and the other graphics are generated from shape recipes. The AI assistant is a built-in rule engine: it understands design requests and simple conversation in English and Uzbek, but it is not a large language model and cannot create photographs. What it remembers about you stays on this device.</p><p>Flags are drawn in a simplified way. App icons are general symbols, not company logos. Portraits of historical figures are stylised drawings. The ${Object.keys(PHOTOS).length} real photographs come from Wikimedia Commons and are public domain or CC0: ${Object.values(PHOTOS).map(p => esc(p[0] + ' (' + p[3] + ')')).join('; ')}. Music and sound effects are computed by the app and free to use.</p><p>Icons: Lucide, ISC licence.</p><button type="button" class="btn out" data-do="reset">Reset settings</button>`,
+    about: () => `<p><b>Bahinza Studio 3</b><br>${WEB ? 'Your designs stay in this browser on this device.' : 'Works completely offline. Your designs stay on this ${PLACE}. If you sign in, a copy is also kept in your account; that part needs the internet.'}</p><p>${(Math.floor(ALL_N / 1000) * 1000).toLocaleString('en')}+ elements in ${CATS.length} categories, ${SCENE_N} pictures, ${FLAGS.length} flags, ${SND_N} sounds, ${TEMPLATES.length.toLocaleString('en')} templates, ${Object.keys(FONTS).length} fonts.</p><p>The pictures are illustrations drawn by the app, and the other graphics are generated from shape recipes. The AI assistant is a built-in rule engine: it understands design requests and simple conversation in English and Uzbek, but it is not a large language model and cannot create photographs. What it remembers about you stays on this device.</p><p>Flags are drawn in a simplified way. App icons are general symbols, not company logos. Portraits of historical figures are stylised drawings. The ${Object.keys(PHOTOS).length} real photographs come from Wikimedia Commons and are public domain or CC0: ${Object.values(PHOTOS).map(p => esc(p[0] + ' (' + p[3] + ')')).join('; ')}. Music and sound effects are computed by the app and free to use.</p><p>Icons: Lucide, ISC licence.</p><button type="button" class="btn out" data-do="reset">Reset settings</button>`,
   };
   const m = modal(`<div class="shead"><h2>Settings</h2><button type="button" class="icb" data-x aria-label="Close">${icon('x')}</button></div><div class="stabs" role="tablist">${Object.entries(T5).map(([k, v]) => `<button type="button" role="tab" class="chip" data-st="${k}">${v}</button>`).join('')}</div><div id="sbody"></div>`, () => { }); m.classList.add('wide');
   const draw = () => { m.querySelectorAll('[data-st]').forEach(b => { b.classList.toggle('on', b.dataset.st === cur); b.setAttribute('aria-selected', b.dataset.st === cur); }); const q = m.querySelector('#kq')?.value, y = m.querySelector('form').scrollTop; m.querySelector('#sbody').innerHTML = body[cur](); if (cur === 'keys') { const k = m.querySelector('#kq'); k.oninput = () => m.querySelectorAll('.krow[data-s]').forEach(r => r.hidden = !r.dataset.s.includes(k.value.toLowerCase())); if (q) { k.value = q; k.oninput(); } m.querySelector('form').scrollTop = y; } if (cur === 'storage') navigator.storage?.estimate?.().then(e => { const u = m.querySelector('#use'); if (u) u.textContent = (e.usage / 1048576).toFixed(1) + ' MB used by projects and images'; }).catch(() => { }); };
@@ -3359,7 +3371,7 @@ function renderHome() {
   $('#ed').hidden = true; $('#home').hidden = false; document.title = 'Bahinza Studio';
   $('#home').innerHTML = `<header><div class="logo">${LOGO}<span><b>Bahinza Studio</b><small>${icon('wifi-off')}100% offline · ${(Math.floor(ALL_N / 1000) * 1000).toLocaleString('en')}+ elements · ${TEMPLATES.length.toLocaleString('en')} templates</small></span></div><input type="search" id="hq" placeholder="Search your projects and templates" aria-label="Search" value="${esc(homeQ)}"><button class="btn out" id="hopen">${icon('folder-open')}<span class="lbl">Open file</span></button><button class="btn out" id="hset">${icon('settings')}<span class="lbl">Settings</span></button><button class="btn pri" id="hnew">${icon('plus')}<span class="lbl">New design</span></button></header>
   <div class="wrap"><section class="start"><svg class="deco" viewBox="0 0 100 100">${ORN.girih12[1]('#ffffff', '#ffffff', '#ffffff')}</svg><div class="hero"><div><h1>What will you create today?</h1><p>Pick a format below, or describe your idea and get a design offline.</p></div><form id="hai"><input type="text" maxlength="600" autocomplete="off" placeholder="Poster for a jazz concert in dark blue" aria-label="Describe a design"><button class="btn pri">${icon('wand-sparkles')}AI Generate</button></form></div><div class="sgr">${Object.keys(SZG).map(g => `<button data-sg="${g}" class="${g === szG ? 'on' : ''}">${g}</button>`).join('')}</div><div class="sizes">${SIZES.filter(s => !SZG[szG] || SZG[szG].split(' ').includes(s.k)).map(s => { return `<button class="size" data-size="${s.k}"><span class="box" style="background:linear-gradient(135deg,${s.c.join()})">${icon(s.i)}</span>${s.n}<small>${s.w} × ${s.h}</small></button>`; }).join('')}<button class="size" id="custom"><span class="box" style="background:linear-gradient(135deg,#475569,#94a3b8)">${icon('ruler')}</span>Custom size<small>your own</small></button></div></section>
-  <div class="hd"><h2>My projects <span id="hc"></span></h2><small>Saved automatically on this ${PLACE}</small></div><div class="cards" id="hp"></div><div class="hd"><h2>Templates <span id="tn"></span></h2><small>Choose a format and a topic</small></div><div class="chips fm">${fmtChips(homeFmt)}</div><div class="chips">${cats().map(c => `<button class="chip ${c === homeCat ? 'on' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="cards" id="ht"></div></div>`;
+  <div class="hd"><h2>My projects <span id="hc"></span></h2><small>Saved automatically on this ${PLACE}${ACC.user ? " and in your account" : ""}</small></div><div class="cards" id="hp"></div><div class="hd"><h2>Templates <span id="tn"></span></h2><small>Choose a format and a topic</small></div><div class="chips fm">${fmtChips(homeFmt)}</div><div class="chips">${cats().map(c => `<button class="chip ${c === homeCat ? 'on' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="cards" id="ht"></div></div>`;
   homeLists(); let t; $('#hq').oninput = e => { homeQ = e.target.value; clearTimeout(t); t = setTimeout(homeLists, 160); };
   $('#hai').onsubmit = e => { e.preventDefault(); const q = e.target.querySelector('input').value.trim(); if (!q) return; aiLog = []; const r = aiAsk(q); if (r?.docs) { create(r.docs[0]); openTab('ai'); } else if (r) { create({ n: 'Untitled design', w: 1080, h: 1080, dpi: 96, pages: [] }); openTab('ai'); } };
 }
@@ -4143,7 +4155,7 @@ async function askGem(q, past, hint) { // returns { reply, command }
 const openQ = s => (/\?\s*$/.test(s) || /^(?:how|what|why|where|which|when|who|whose|is|are|does|do|did|was|were|explain|tell me)\b/.test(s) || /(?:^|\s)(?:qanday|qanaqa|nima|nimaga|nega|qayer\S*|qaysi|qachon|kim|kimning|necha|nechta|qancha)(?=\s|$|[?.,])/.test(s)) && !/(?:^|\s)(?:create|make|add|design|generate|change|remove|delete|animate|yasa|yasab|yarat|chiz|qo'sh|o'zgartir|o'chir|almashtir|qilib|qil)(?=\s|$|[?.,])/.test(s);
 const aiState = () => eea() || !RCK ? '' : `<button class="btn out" data-oai aria-pressed="${OA.on}">${icon('globe')}Online AI: ${OA.on ? 'on' : 'off'}</button>`;
 function askConsent() {
-  const m = modal(`<h2>Turn on online AI?</h2><p>It can talk about almost anything, in Uzbek and English.</p><ul><li>Your chat messages are sent to Google Gemini. Google may use them to improve its products, and people may read them.</li><li>Do not write names, phone numbers, passwords or other private details.</li><li>Answers can be wrong. Check important facts.</li></ul><label class="oaq"><input type="checkbox" id="oa18" required> I am 18 or older and I agree</label>${actRow('Turn on')}`, (f, close) => { close(); OA.on = true; try { localStorage.setItem('naqsh-onai', '1'); } catch { } renderPanel(); toast('Online AI is on'); });
+  const m = modal(`<h2>Turn on online AI?</h2><p>It can talk about almost anything, in Uzbek and English.</p><ul><li>What you write to the AI is sent to Google Gemini. Google may use them to improve its products, and people may read them.</li><li>Do not write names, phone numbers, passwords or other private details.</li><li>Answers can be wrong. Check important facts.</li></ul><label class="oaq"><input type="checkbox" id="oa18" required> I am 18 or older and I agree</label>${actRow('Turn on')}`, (f, close) => { close(); OA.on = true; try { localStorage.setItem('naqsh-onai', '1'); } catch { } renderPanel(); toast('Online AI is on'); });
   return m;
 }
 if (NET) {
@@ -4165,6 +4177,153 @@ if (NET) {
   };
   $('#panel').addEventListener('click', e => { if (!e.target.closest('[data-oai]')) return; e.stopImmediatePropagation(); if (!OA.on) return askConsent(); OA.on = false; try { localStorage.removeItem('naqsh-onai'); } catch { } renderPanel(); toast('Online AI is off'); }, true);
 }
+
+/* Accounts (required in Bahinza Studio online, optional in the offline app): sign in with Google or e-mail, and the designs follow the account to every device.
+   Firebase Authentication and Cloud Firestore; each account can only reach its own folder (see firestore.rules). Nothing is loaded before it is needed. */
+const ACC = { user: null, sdk: null, state: '', at: 0, busy: null, again: false, t: 0 };
+const accGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, accPut = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } };
+const accKey = () => 'naqsh-sync-' + ACC.user.uid, accBase = () => ({ t: 0, d: {}, a: {}, x: {}, z: 0, ...accGet(accKey(), {}) });
+/* d: design -> last time both sides agreed; a: uploaded pictures; x: deleted here, not yet there; z: bytes of pictures sent */
+const accSet = f => { const b = accBase(); f(b); accPut(accKey(), b); return b; };
+const ACC_ROOM = 25e6, ACC_DOC = 9e5, bytesOf = s => new Blob([s]).size;
+function accSDK() {
+  return ACC.sdk ||= Promise.all(['app', 'auth', 'firestore-lite'].map(m => import(FB_V + m + '.js'))).then(async ([a, u, f]) => {
+    const app = a.initializeApp(FBC, 'account'), auth = u.getAuth(app); auth.languageCode = 'en';
+    u.onAuthStateChanged(auth, async w => { const was = ACC.user?.uid; if (!w || w.uid !== was) accPut('naqsh-prem', 0); ACC.user = w; accPut('naqsh-acc', w ? 1 : 0); accGate(); if (w) accOwner(w).then(y => { if (ACC.user === w) accPut('naqsh-prem', y ? 1 : 0); }); if (!w) ACC.state = ''; accUI(); if (w && w.uid !== was) accSync(); });
+    await auth.authStateReady?.(); return { u, f, auth, db: f.getFirestore(app) };
+  }).catch(e => { ACC.sdk = null; throw e; });
+}
+/* Premium for the owner: the address is compared as a fingerprint, and only after Google or a letter has confirmed it */
+const accOwner = async w => { try { if (!w.email || !w.emailVerified) return false; const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('bahinza:' + w.email.trim().toLowerCase())); return [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, '0')).join('') === '0ac76c595ef8480064eb5d118e044fc0fe532ac3a1ff6e37a1e7979a0edf4eca'; } catch { return false; } };
+const accErr = e => { const c = String(e?.code || ''); console.warn('Account', c, e?.message);
+  return /popup-closed|cancelled-popup|user-cancelled/.test(c) ? '' : /invalid-credential|wrong-password|user-not-found/.test(c) ? 'The e-mail or the password is not right' : /email-already/.test(c) ? 'This e-mail already has an account. Sign in instead' : /weak-password|password-does-not/.test(c) ? 'Choose a longer password, at least 8 characters' : /invalid-email/.test(c) ? 'Check the e-mail address' : /too-many/.test(c) ? 'Too many tries. Wait a few minutes' : /popup-blocked/.test(c) ? 'The browser blocked the Google window. Allow pop-ups for this site and try again' : /requires-recent/.test(c) ? 'For safety, sign out, sign in again and then delete the account' : /network|unavailable|Failed to fetch|import/i.test(c + e?.message) ? 'No connection. Check the internet and try again' : /resource-exhausted/.test(c) ? 'The storage is busy today. Your designs are safe on this device' : 'That did not work. Try again in a moment'; };
+
+/* ---------- Pictures of a design ---------- */
+async function accShrink(a) { // a copy small enough for one record
+  if (a.data.length < 6e5) return { data: a.data, w: a.w, h: a.h };
+  const img = await loadImg(a.data);
+  for (const [m, q] of [[1800, .85], [1400, .8], [1000, .75], [700, .7]]) { const k = Math.min(1, m / Math.max(a.w, a.h)), cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(a.w * k)); cv.height = Math.max(1, Math.round(a.h * k)); cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); let d = cv.toDataURL('image/webp', q); if (!d.startsWith('data:image/webp') && d.length > 6e5 && a.data.startsWith('data:image/jpeg')) d = cv.toDataURL('image/jpeg', q); if (d.length < 8e5) return { data: d, w: a.w, h: a.h }; }
+  return null;
+}
+async function accPushPics(S, d, uid) { // returns how many stayed only here
+  let left = 0;
+  for (const id of usedAssets(d)) {
+    const a = ASSETS[id], b = accBase(); if (b.a[id]) continue; if (!a.data) { left++; continue; }
+    const s = await accShrink(a); if (!s || b.z + s.data.length > ACC_ROOM) { left++; continue; }
+    await S.f.setDoc(S.f.doc(S.db, 'users', uid, 'assets', id), { data: s.data, w: s.w, h: s.h, name: String(a.name || 'image').slice(0, 120), at: a.at || Date.now() }); if (ACC.user?.uid !== uid) return left;
+    accSet(b => { b.a[id] = 1; b.z += s.data.length; });
+  }
+  return left;
+}
+async function accPullPics(S, d, uid) {
+  for (const id of new Set(d.pages.flatMap(p => p.els.map(e => e.src)).filter(s => s && !isScene(s) && !isSnd(s) && /^[\w-]+$/.test(s) && !Object.hasOwn(ASSETS, s)))) {
+    const s = await S.f.getDoc(S.f.doc(S.db, 'users', uid, 'assets', id)); if (!s.exists()) continue; const r = s.data();
+    if (!/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(r.data)) continue;
+    const a = { id, data: r.data, w: Math.max(1, num(r.w, 1)), h: Math.max(1, num(r.h, 1)), name: String(r.name || 'image'), at: num(r.at, Date.now()) }; await DB.put('assets', a); regAsset(a); accSet(b => b.a[id] = 1);
+  }
+}
+
+/* ---------- Designs ---------- */
+const accDB = { put: DB.put, del: DB.del }; // the originals, without a new round of syncing
+const othersDoc = id => { const me = accKey(); for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('naqsh-sync-') && k !== me && accGet(k, {}).d?.[id]) return true; } return false; }; // belongs to another account used on this device
+async function accKeep(d) { const i = docs.findIndex(x => x.id === d.id); if (i < 0) docs.push(d); else docs[i] = d; await accDB.put('docs', d); }
+async function accPull(S, uid) {
+  const f = S.f, b0 = accBase(), all = await f.getDocs(f.query(f.collection(S.db, 'users', uid, 'docs'), f.where('s', '>', f.Timestamp.fromMillis(Math.max(0, b0.t - 5000))))); let t = b0.t;
+  for (const s of all.docs) {
+    const r = s.data(), id = s.id, base = accBase().d[id], loc = docs.find(d => d.id === id); if (ACC.user?.uid !== uid) return; t = Math.max(t, r.s?.toMillis?.() || 0);
+    if (r.u === base || !/^[\w-]+$/.test(id)) continue;
+    if (loc && doc === loc) { t = 0; continue; } // open now: looked at again on the next visit home
+    if (r.del) { if (loc && loc.u === base) { docs = docs.filter(d => d !== loc); await accDB.del('docs', id); accSet(b => { delete b.d[id]; delete b.x[id]; }); } continue; }
+    if (accBase().x[id]) continue; // deleted here
+    let d; try { d = cleanDoc(JSON.parse(r.j)); } catch { continue; } d.id = id; d.u = r.u; await accPullPics(S, d, uid);
+    if (loc && loc.u !== base) { // changed on both sides: keep both
+      if (loc.u >= r.u) { const c = cleanDoc(d); c.n = (c.n + ' (other device)').slice(0, 120); await accKeep(c); accSet(b => b.d[id] = r.u); continue; }
+      const c = cleanDoc(loc); c.n = (c.n + ' (this device)').slice(0, 120); await accKeep(c);
+    }
+    await accKeep(d); accSet(b => b.d[id] = r.u);
+  }
+  if (t) accSet(b => b.t = t);
+}
+async function accPush(S, uid) {
+  const f = S.f, ref = id => f.doc(S.db, 'users', uid, 'docs', id); let left = 0, big = 0;
+  for (const id of Object.keys(accBase().x)) { await f.setDoc(ref(id), { u: Date.now(), s: f.serverTimestamp(), del: true, j: '', n: '' }); accSet(b => { delete b.x[id]; delete b.d[id]; }); }
+  for (const d of docs.slice()) {
+    if (ACC.user?.uid !== uid) return; if (accBase().d[d.id] === d.u || othersDoc(d.id)) continue;
+    const j = JSON.stringify({ n: d.n, w: d.w, h: d.h, dpi: d.dpi, pages: d.pages }), u = d.u; if (bytesOf(j) > ACC_DOC) { big++; continue; }
+    left += await accPushPics(S, d, uid); if (ACC.user?.uid !== uid) return; await f.setDoc(ref(d.id), { u, s: f.serverTimestamp(), del: false, j, n: d.n }); accSet(b => b.d[d.id] = u);
+  }
+  ACC.left = left + big;
+}
+async function accSync() {
+  if (!ACC.user) return; if (ACC.busy) { ACC.again = true; return ACC.busy; } clearTimeout(ACC.t); const uid = ACC.user.uid; ACC.state = 'sync'; accUI();
+  ACC.busy = (async () => { await accReady; const S = await accSDK(); if (!$('#ed').hidden && dirty) await save(); await accPull(S, uid); await accPush(S, uid); })();
+  try { await ACC.busy; if (ACC.user?.uid === uid) { ACC.state = 'ok'; ACC.at = Date.now(); } } catch (e) { ACC.state = 'err'; ACC.msg = accErr(e); }
+  ACC.busy = null; if (!doc && !$('#home').hidden) homeLists(); accUI(); if (ACC.again) { ACC.again = false; accSoon(500); }
+}
+function accSoon(ms) { if (!ACC.user) return; clearTimeout(ACC.t); ACC.t = setTimeout(accSync, ms); }
+const accReady = new Promise(ok => { const w = setInterval(() => { if ($('#home .start')) { clearInterval(w); ok(); } }, 50); }); // the designs on this device are loaded
+DB.put = async (st, v) => { const r = await accDB.put(st, v); if (st === 'docs' && ACC.user) { if (accBase().x[v.id]) accSet(b => delete b.x[v.id]); accSoon(doc ? 9000 : 1500); } return r; };
+DB.del = async (st, id) => { const r = await accDB.del(st, id); if (st === 'docs' && ACC.user && accBase().d[id]) { accSet(b => b.x[id] = 1); accSoon(8000); } return r; };
+
+/* ---------- Windows ---------- */
+const accName = () => ACC.user.displayName || (ACC.user.email || '').split('@')[0] || 'Account';
+const accFace = () => { const u = ACC.user, p = u.photoURL; return p && /^https:\/\/lh3\.googleusercontent\.com\//.test(p) && !APP ? `<img src="${esc(p)}" alt="" referrerpolicy="no-referrer">` : `<span>${esc(accName()[0].toUpperCase())}</span>`; };
+const accLine = () => ACC.state === 'sync' ? 'Saving to your account…' : ACC.state === 'err' ? ACC.msg || 'Not saved to the account yet' : ACC.at ? 'Everything is saved to your account' + (ACC.left ? `. ${ACC.left} large file${ACC.left > 1 ? 's' : ''} only on this device` : '') : 'Signed in';
+function accUI() {
+  const h = $('#home header'), s = $('#hset'); if (h && s) { h.querySelector('.accb')?.remove(); const on = !!ACC.user, wait = !on && accGet('naqsh-acc', 0);
+    h.insertAdjacentHTML('beforeend', `<button class="btn accb ${on ? 'in' : 'out'} ${ACC.state}" data-acc aria-label="${on ? 'Account: ' + esc(accName()) : 'Sign in'}" title="${on ? esc(accLine()) : 'Sign in'}">${on ? accFace() : icon('circle-user') + (wait ? '' : '<b>Sign in</b>')}</button>`); }
+  const l = $('#accl'); if (l) l.textContent = accLine();
+}
+const GLOGO = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.9 24.6c0-1.6-.1-3.1-.4-4.6H24v9h12.9c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 7.1-10.300 7.100-17.600z"/><path fill="#FBBC05" d="M10.500 28.600A14.500 14.500 0 0 1 9.700 24c0-1.600.300-3.100.800-4.600l-7.900-6.200A24 24 0 0 0 0 24c0 3.900.900 7.500 2.600 10.800l7.900-6.200z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.500-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-7.900 6.200C6.500 42.600 14.600 48 24 48z"/></svg>';
+function accForm(mode = 'in', gate = false) { // gate: the app stays closed until somebody signs in
+  document.querySelector('.modal.acc,.gate')?.remove(); const up = mode === 'up', pre = accSDK(); pre.catch(() => { });
+  const m = modal(`<div class="shead"><h2>${up ? 'Create an account' : 'Sign in'}</h2><button type="button" class="icb" data-x aria-label="Close">${icon('x')}</button></div><p>${typeof premForm === 'function' ? '' : 'You can also go on without an account. '}Your designs are saved to your account and open on every device.</p>
+    ${APP || location.protocol === 'file:' ? '' : `<button type="button" class="btn full ggl" data-g>${GLOGO}Continue with Google</button><div class="or"><span>or</span></div>`}
+    <label for="ace">E-mail</label><input type="email" id="ace" name="e" autocomplete="email" required maxlength="200"><label for="acp">Password</label><input type="password" id="acp" name="p" autocomplete="${up ? 'new-password' : 'current-password'}" required minlength="${up ? 8 : 6}" maxlength="200">
+    <p class="err" role="alert"></p><button class="btn pri full" data-ok>${up ? 'Create account' : 'Sign in'}</button>
+    <p class="acs"><button type="button" class="lnk" data-m="${up ? 'in' : 'up'}">${up ? 'I already have an account' : 'Create an account'}</button>${up ? '' : '<button type="button" class="lnk" data-f>Forgot the password?</button>'}</p>
+    <p class="hint2">Designs on this device, with the pictures in them, are copied to Bahinza Studio's Google Firebase storage. Videos and sounds stay on this device. You can delete the account and its copies at any time.</p>`, f => go(S => S.u[up ? 'createUserWithEmailAndPassword' : 'signInWithEmailAndPassword'](S.auth, f.get('e').trim(), f.get('p'))));
+  m.classList.add('acc'); const bye = () => gate ? m.remove() : m.querySelector('[data-x]')?.click();
+  if (gate) { m.className = 'gate acc'; m.onpointerdown = null; m.onkeydown = e => e.stopPropagation(); m.querySelector('[data-x]').remove(); m.querySelector('h2').insertAdjacentHTML('beforebegin', `<span class="glg">${LOGO}</span>`); m.querySelector('h2 + *, .shead + p').textContent = 'Sign in to use Bahinza Studio online. It is free, and your designs open on every device.'; for (const x of ['#home', '#ed']) $(x).inert = true; }
+  const err = m.querySelector('.err'), lock = v => m.querySelectorAll('[data-g],[data-ok],[data-f]').forEach(b => b.disabled = v);
+  async function go(fn) { err.textContent = ''; lock(true); try { await fn(await accSDK()); bye(); accGate(); toast('You are signed in'); } catch (e) { err.textContent = accErr(e); lock(false); } }
+  m.addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b) return; if (b.dataset.m) { const v = m.querySelector('#ace').value; bye(); accForm(b.dataset.m, gate).querySelector('#ace').value = v; }
+    else if ('g' in b.dataset) go(S => { const p = new S.u.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' }); return S.u.signInWithPopup(S.auth, p); });
+    else if ('f' in b.dataset) { const i = m.querySelector('#ace'); if (!i.value || !i.checkValidity()) { err.textContent = 'Write your e-mail first'; return i.focus(); } lock(true); try { const S = await accSDK(); await S.u.sendPasswordResetEmail(S.auth, i.value.trim()); err.textContent = ''; toast('If this e-mail has an account, a letter is on its way'); } catch (x) { err.textContent = accErr(x); } lock(false); }
+  });
+  return m;
+}
+/* Signing in is required. Whoever signed in before on this device also gets in without internet */
+function accGate() {
+  if (typeof premForm !== 'function') return; // the offline app works without an account
+  const g = document.querySelector('.gate'), need = !accGet('naqsh-acc', 0); if (need) { if (!g) { document.querySelector('.modal.acc')?.remove(); accForm('in', true); } return; }
+  if (g) g.remove(); for (const x of ['#home', '#ed']) $(x).inert = false;
+}
+function accInfo() {
+  const m = modal(`<div class="shead"><h2>Account</h2><button type="button" class="icb" data-x aria-label="Close">${icon('x')}</button></div><div class="acw">${accFace()}<div><b>${esc(accName())}</b><small>${esc(ACC.user.email || '')}</small></div></div><p id="accl" role="status">${esc(accLine())}</p>
+    <button type="button" class="btn pri full" data-s>${icon('refresh-cw')}Sync now</button><button type="button" class="btn out full" data-o>Sign out</button><p class="hint2">After you sign out, the designs stay on this device${typeof premForm === 'function' ? ', and the app asks to sign in again' : ''}.</p><p class="err" role="alert"></p><button type="button" class="lnk red" data-d>Delete account</button>`, () => { });
+  m.classList.add('acc');
+  m.addEventListener('click', async e => {
+    const b = e.target.closest('button'), D = b?.dataset; if (!b) return; const err = m.querySelector('.err'), end = () => m.querySelector('[data-x]').click();
+    if ('s' in D) accSync();
+    else if ('o' in D) { b.disabled = true; try { if (navigator.onLine) await Promise.race([accSync(), new Promise(r => setTimeout(r, 8000))]); const S = await accSDK(); clearTimeout(ACC.t); await S.u.signOut(S.auth); end(); toast('You are signed out'); } catch (x) { err.textContent = accErr(x); b.disabled = false; } }
+    else if ('d' in D) {
+      if (!D.sure) { D.sure = 1; b.textContent = 'Yes, delete the account and its copies for good'; err.textContent = 'Designs on this device stay. This cannot be undone.'; return; }
+      b.disabled = true; try {
+        const S = await accSDK(), u = ACC.user, f = S.f; clearTimeout(ACC.t); await ACC.busy?.catch(() => { });
+        if (Date.now() - Date.parse(u.metadata?.lastSignInTime || 0) > 24e4) throw { code: 'auth/requires-recent-login' }; // otherwise the copies would go and the account would stay
+        for (const c of ['docs', 'assets']) for (const s of (await f.getDocs(f.collection(S.db, 'users', u.uid, c))).docs) await f.deleteDoc(s.ref);
+        const k = accKey(); await S.u.deleteUser(u); try { localStorage.removeItem(k); } catch { } end(); toast('The account is deleted');
+      } catch (x) { err.textContent = accErr(x); b.disabled = false; }
+    }
+  });
+}
+$('#home').addEventListener('click', e => { if (e.target.closest('[data-acc]')) { e.stopImmediatePropagation(); ACC.user ? accInfo() : accForm(); } }, true);
+new MutationObserver(l => { if (l.some(x => x.target === $('#home'))) { accUI(); if (ACC.user && !doc && Date.now() - ACC.at > 60000) accSoon(800); } }).observe($('#home'), { childList: true });
+accReady.then(accGate);
+if (accGet('naqsh-acc', 0)) setTimeout(() => accSDK().catch(() => { }), 1200); // signed in before: go on quietly
+addEventListener('online', () => accSoon(1500)); document.addEventListener('visibilitychange', () => { if (ACC.user && (document.hidden ? Object.keys(accBase().x).length || docs.some(d => accBase().d[d.id] !== d.u) : Date.now() - ACC.at > 120000)) accSoon(0); });
 </script>
 </body>
 </html>
