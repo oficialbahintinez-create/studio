@@ -36,6 +36,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid #ffb300;outline-offset:3
 .ph{position:absolute;left:0;bottom:-34px;width:37%;border-radius:26px;overflow:hidden;border:7px solid #160a2c;background:#160a2c;box-shadow:0 24px 50px #22003a99}.ph img{border-radius:19px}
 .sec{padding-block:clamp(44px,6vw,84px)}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:0}.facts b{display:block;font-size:clamp(26px,3.2vw,40px);font-weight:800;line-height:1.1;color:var(--pur)}.facts span{color:var(--mut);font-size:16px;line-height:1.4;display:block;margin-top:6px}
+.on{background:linear-gradient(120deg,#4983ff,#7c28b3 55%,#910093);color:#fff}.onl{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}.onl img{width:100%;border-radius:22%;box-shadow:0 0 0 2px #ffffff40,0 24px 50px #22003a80}.onl p{margin:14px 0 24px;font-size:19px;max-width:34em}
 .tp{background:var(--pale)}.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:0 16px;margin-top:30px}.wall img{width:100%;margin-bottom:16px;border-radius:10px;box-shadow:0 4px 14px #3b125a26}
 .two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,80px);align-items:center}
 .two .ph2{width:min(300px,78vw);margin:auto;border:8px solid #160a2c;border-radius:34px;overflow:hidden;box-shadow:0 20px 44px #3b125a40}
@@ -45,7 +46,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid #ffb300;outline-offset:3
 details{border-top:1px solid #e3d6f0}details:last-child{border-bottom:1px solid #e3d6f0}summary{cursor:pointer;font-weight:700;padding:18px 0;font-size:18px}details p{padding:0 0 20px;color:var(--mut);max-width:44em}
 .faq{max-width:820px!important}.faq h2{margin-bottom:26px}
 footer{background:var(--pale);font-size:15px;color:var(--mut)}footer>div{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-@media(max-width:860px){.duo,.two,.cols{grid-template-columns:minmax(0,1fr)}.say{padding-bottom:4px}.pic{margin-top:14px}.facts{grid-template-columns:1fr 1fr}.wall{grid-template-columns:1fr 1fr;gap:0 12px}.wall img{margin-bottom:12px}.b{flex:1 1 100%}.cols .b{align-self:stretch}.cols div+div{border-top:1px solid #ffffff2e;padding-top:26px}.two .ph2{order:2}}
+@media(max-width:860px){.duo,.two,.cols{grid-template-columns:minmax(0,1fr)}.say{padding-bottom:4px}.pic{margin-top:14px}.facts{grid-template-columns:1fr 1fr}.wall{grid-template-columns:1fr 1fr;gap:0 12px}.wall img{margin-bottom:12px}.b{flex:1 1 100%}.cols .b{align-self:stretch}.cols div+div{border-top:1px solid #ffffff2e;padding-top:26px}.two .ph2{order:2}.onl{grid-template-columns:minmax(0,1fr)}.onl img{width:168px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -58,7 +59,7 @@ footer{background:var(--pale);font-size:15px;color:var(--mut)}footer>div{padding
       <p>Post, plakat, taklifnoma, logotip, taqdimot va video. Tayyor shablonni oching, yozuvini almashtiring va saqlang.</p>
       <div class="btns" id="btns">
         <a class="b" data-os="android" href="bahinza-studio.apk" download>Android uchun yuklab olish<small>APK, 10 MB, Android 8 va yangisi</small></a>
-        <a class="b o" data-os="ios" href="ilova/">Onlayn ochish<small>Brauzerda, 1 000 000+ element</small></a>
+        <a class="b o" data-os="ios" href="ilova/">Brauzerda ochish<small>iPhone va kompyuter uchun</small></a>
         <a class="b o" data-os="win" href="bahinza-studio-windows.zip" download>Windows uchun<small>ZIP, 8 MB</small></a>
       </div>
     </div>
@@ -67,8 +68,9 @@ footer{background:var(--pale);font-size:15px;color:var(--mut)}footer>div{padding
 </header>
 <main>
   <section class="w sec"><div class="facts">
-    <div><b>3 167</b><span>tayyor shablon</span></div><div><b>1 000 000+</b><span>element onlayn versiyada, 145 000 tasi internetsiz ham</span></div><div><b>PNG, PDF, MP4</b><span>va yana 6 xil fayl</span></div><div><b>0 so‘m</b><span>hisob ochish ham kerak emas</span></div>
+    <div><b>3 167</b><span>tayyor shablon</span></div><div><b>1 000 000+</b><span>element onlayn ilovada, 145 000 tasi internetsiz ham</span></div><div><b>PNG, PDF, MP4</b><span>va yana 6 xil fayl</span></div><div><b>0 so‘m</b><span>hisob ochish ham kerak emas</span></div>
   </div></section>
+  <section class="w sec on" id="online"><div class="onl"><img src="img/online-512.png" width="512" height="512" alt="Bahinza online belgisi"><div><h2>Yangi: Bahinza Studio online</h2><p>Alohida ilova. 1 000 000+ onlayn element va deyarli har qanday mavzuda gaplashadigan AI, o‘zbekcha ham. Internet kerak.</p><div class="btns"><a class="b" href="online/">Brauzerda ochish<small>iPhone, Android va kompyuter</small></a><a class="b o" href="bahinza-studio-online.apk" download>Android uchun yuklab olish<small>APK, 10 MB, Android 8 va yangisi</small></a></div></div></div></section>
   <section class="w sec tp"><h2>Shablonlardan bir nechtasi</h2><div class="wall"><div><img src="img/t3.webp" alt="Konsert plakati" loading="lazy"><img src="img/t8.webp" alt="Novvoyxona posti" loading="lazy"></div><div><img src="img/t2.webp" alt="Yoga darsi storisi" loading="lazy"><img src="img/t5.webp" alt="O‘yin turniri muqovasi" loading="lazy"></div><div><img src="img/t7.webp" alt="To‘y taklifnomasi" loading="lazy"><img src="img/t1.webp" alt="Qahvaxona posti" loading="lazy"></div><div><img src="img/t4.webp" alt="Samarqand sayohati posti" loading="lazy"><img src="img/t6.webp" alt="Futbol o‘yini posti" loading="lazy"></div></div></section>
   <section class="w sec"><div class="two">
     <div class="ph2"><img src="img/telefon-ai.webp" width="760" height="1600" alt="AI yordamchi qahvaxona uchun olti xil dizayn taklif qilmoqda" loading="lazy"></div>
@@ -82,9 +84,9 @@ footer{background:var(--pale);font-size:15px;color:var(--mut)}footer>div{padding
   </div></section>
   <section class="w sec"><div class="faq"><h2>Savollar</h2>
     <details open><summary>Nega telefon “noma’lum manba” deb ogohlantiradi?</summary><p>Android buni Play Market’dan tashqaridan o‘rnatilgan har bir ilova uchun ko‘rsatadi. Bahinza Studio hozircha Play Market’da yo‘q. APK’ni faqat shu sahifadan oling.</p></details>
-    <details><summary>Internet kerakmi?</summary><p>Android ilovasiga kerak emas, unda internet ruxsati umuman yo‘q. Onlayn versiyaga birinchi ochilishda, Online bo‘limidan qidirganda va Online AI bilan gaplashganda kerak. Qidirgan so‘zingiz Iconify, Wikimedia Commons yoki Openverse kutubxonasiga yuboriladi.</p></details>
+    <details><summary>Internet kerakmi?</summary><p>Bahinza Studio’ning Android ilovasiga kerak emas, unda internet ruxsati umuman yo‘q. Bahinza Studio online va brauzer versiyasiga birinchi ochilishda, Online bo‘limidan qidirganda va Online AI bilan gaplashganda kerak. Qidirgan so‘zingiz Iconify, Wikimedia Commons yoki Openverse kutubxonasiga yuboriladi.</p></details>
     <details><summary>Loyihalarim qayerda saqlanadi?</summary><p>Faqat o‘z qurilmangizda. Ilovani o‘chirsangiz, loyihalar ham o‘chadi. Oldin Settings → Storage → Save backup orqali nusxa oling.</p></details>
-    <details><summary>Yordamchi ChatGPT’ga o‘xshaydimi?</summary><p>Onlayn versiyada ha: AI bo‘limida <b>Online AI</b> ni yoqsangiz, deyarli har qanday mavzuda o‘zbekcha va inglizcha gaplashadi. U Google Gemini bilan ishlaydi, 18 yoshdan kattalar uchun, bepul limiti bor va ba’zan xato qilishi mumkin. Yevropa Ittifoqi, Buyuk Britaniya va Shveytsariyada mavjud emas. Android va Windows ilovalaridagi yordamchi esa internetsiz ishlaydi: dizayn buyruqlarini va oddiy suhbatni tushunadi.</p></details>
+    <details><summary>Yordamchi ChatGPT’ga o‘xshaydimi?</summary><p>Bahinza Studio online ilovasida ha: AI bo‘limida <b>Online AI</b> ni yoqsangiz, deyarli har qanday mavzuda o‘zbekcha va inglizcha gaplashadi. U Google Gemini bilan ishlaydi, 18 yoshdan kattalar uchun, bepul limiti bor va ba’zan xato qilishi mumkin. Yevropa Ittifoqi, Buyuk Britaniya va Shveytsariyada mavjud emas. Oddiy Bahinza Studio’dagi yordamchi esa internetsiz ishlaydi: dizayn buyruqlarini va oddiy suhbatni tushunadi.</p></details>
     <details><summary>Online AI’ga yozganlarim qayerga ketadi?</summary><p>Xabarlaringiz Google Gemini’ga yuboriladi. Google ulardan mahsulotlarini yaxshilashda foydalanishi va ularni odamlar o‘qishi mumkin. Shuning uchun ism, telefon raqami, parol kabi shaxsiy ma’lumotlarni yozmang. So‘rovlar Google reCAPTCHA bilan himoyalangan. Online AI’ni yoqmasangiz, hech narsa yuborilmaydi.</p></details>
     <details><summary>Ilova qaysi tilda?</summary><p>Tugmalari ingliz tilida. Yordamchiga o‘zbekcha yoki inglizcha yozish mumkin.</p></details>
   </div></section>
