@@ -1,5 +1,3 @@
-// Birinchi ochilgandan keyin ilova internetsiz ham ochiladi
-const C = 'bahinza-9f77503c7d';
-self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest'])).then(() => self.skipWaiting())));
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('bahinza-') && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
-self.addEventListener('fetch', e => { if (e.request.method === 'GET' && new URL(e.request.url).origin === location.origin) e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request))); });
+// Alohida internetsiz ilova yopildi: eski nusxa o'chadi va ochiq oynalar yangi ilovaga o'tadi. Dizaynlarga tegilmaydi
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', e => e.waitUntil((async () => { for (const k of await caches.keys()) if (/^bahinza-[0-9a-f]{10}$/.test(k)) await caches.delete(k); await self.registration.unregister(); for (const c of await self.clients.matchAll({ type: 'window' })) c.navigate(new URL('../online/', self.registration.scope).href).catch(() => { }); })()));
