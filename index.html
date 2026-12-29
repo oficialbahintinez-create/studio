@@ -59,9 +59,12 @@ a:focus-visible,summary:focus-visible{outline:3px solid #ffb300;outline-offset:3
 details{border-top:1px solid #e3d6f0}details:last-child{border-bottom:1px solid #e3d6f0}summary{cursor:pointer;font-weight:700;padding:18px 0;font-size:18px}details p{padding:0 0 20px;color:var(--mut);max-width:44em}
 .faq{max-width:820px!important}.faq h2{margin-bottom:26px}
 footer{background:var(--pale);font-size:15px;color:var(--mut)}footer>div{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@keyframes siljish{0%,12%{transform:none}88%,100%{transform:translateX(var(--uz))}}@keyframes suzish{50%{transform:translateY(-14px)}}
+.pc img{--uz:-35.4%;animation:siljish 16s ease-in-out infinite alternate}.ph,.two .ph2{animation:suzish 6s ease-in-out infinite}.onl img{animation:suzish 5s ease-in-out infinite}
+.wall.jon{height:min(720px,130vw);overflow:hidden;-webkit-mask:linear-gradient(#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(#0000,#000 9%,#000 91%,#0000)}.jon>div{align-self:start;animation:oqish 26s linear infinite}.jon>div:nth-child(2n){animation-direction:reverse;animation-duration:32s}.jon:hover>div{animation-play-state:paused}@keyframes oqish{to{transform:translateY(-50%)}}
 @media(max-width:620px){.top{white-space:nowrap;font-size:18px}.top .nw{display:none}}@media(max-width:350px){.lg a{min-width:32px}}
-@media(max-width:860px){.duo,.two,.cols{grid-template-columns:minmax(0,1fr)}.say{padding-bottom:4px}.pic{margin-top:14px}.facts{grid-template-columns:1fr 1fr}.wall{grid-template-columns:1fr 1fr;gap:0 12px}.wall img{margin-bottom:12px}.b{flex:1 1 100%}.cols .b{align-self:stretch}.cols div+div{border-top:1px solid #ffffff2e;padding-top:26px}.two .ph2{order:2}.onl{grid-template-columns:minmax(0,1fr)}.onl img{width:168px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:860px){.wall.jon{height:min(620px,150vw)}.duo,.two,.cols{grid-template-columns:minmax(0,1fr)}.say{padding-bottom:4px}.pic{margin-top:14px}.facts{grid-template-columns:1fr 1fr}.wall{grid-template-columns:1fr 1fr;gap:0 12px}.wall img{margin-bottom:12px}.b{flex:1 1 100%}.cols .b{align-self:stretch}.cols div+div{border-top:1px solid #ffffff2e;padding-top:26px}.two .ph2{order:2}.onl{grid-template-columns:minmax(0,1fr)}.onl img{width:168px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pc img,.ph,.two .ph2,.onl img{animation:none}}
 .facts b{white-space:nowrap}@media(max-width:480px){.facts b{font-size:23px}}</style>
 </head>
 <body>
@@ -104,6 +107,13 @@ footer{background:var(--pale);font-size:15px;color:var(--mut)}footer>div{padding
 </main>
 <footer class="w"><div><span>Bahinza Studio</span><a href="#ornatish">O‘rnatish yo‘riqnomasi</a></div></footer>
 <script>
+{ // shablonlar devori: ustunlar to'xtovsiz oqadi. Harakatni yoqtirmaydiganlarda (telefon sozlamasi) joyida turadi
+  const d = document.querySelector('.wall'); if (d && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    if (innerWidth <= 860) { const [a, b, c, e] = d.children; a.append(...c.children); b.append(...e.children); c.remove(); e.remove(); }
+    for (const u of d.children) for (let n = u.children.length < 4 ? 2 : 1, q = [...u.children]; n--;) { if (n) { u.append(...q.map(x => x.cloneNode())); q = [...u.children]; } else u.append(...q.map(x => x.cloneNode())); }
+    d.querySelectorAll('img').forEach((x, i) => { x.loading = 'eager'; }); for (const u of d.children) [...u.children].slice(innerWidth <= 860 ? 4 : 2).forEach(x => { x.alt = ''; }); d.classList.add('jon');
+  }
+}
 { // qurilmaga mos tugma birinchi va asosiy bo'ladi
   const u = navigator.userAgent, os = /Android/i.test(u) ? 'android' : /iPhone|iPad|iPod/i.test(u) || /Mac/.test(u) && navigator.maxTouchPoints > 1 ? 'ios' : /Windows/i.test(u) ? 'win' : 'android', go = box => { const me = box.querySelector(`[data-os=${os}]`); for (const a of box.children) a.classList.toggle('o', a !== me); box.prepend(me); };
   go(document.getElementById('btns'));
